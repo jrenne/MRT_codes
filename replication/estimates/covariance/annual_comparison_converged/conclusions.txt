@@ -1,19 +1,18 @@
-Réestimation avant 2007 et comparaison annuelle à protocole figé
+Comparaison annuelle : paramètres estimés avant 2007
 
-Point final : results/US/deflator_calendar/dcc_covariance_oos_20261127/two_boundary_confirmation_1/fit.rds
+Paramètres : estimates/covariance/training_fit.rds
 MD5 : 7e816dadb5e86605d4c64419ec3cef95
-Critère avant 2007 : 585.582807112417 (candidat précédent : 596.164759642430 ; garde précédente : 0.06694661894).
+Critère avant 2007 : 585.582807112417.
 102 dates d’enquête : 1981-07-15 à 2006-10-15 ; dernière observation macro connue : 2006T3.
-Même modèle sans z5, 22 paramètres estimés, signes des delta libres, déflateur SPF 5Q–8Q. SPF calendaire 4Q exclu des paramètres et des états.
+Modèle estimé avant 2007, signes des delta libres, déflateur SPF 5Q–8Q. SPF calendaire 4Q exclu des paramètres et des états.
 Trois cibles exactes recalibrées avant 2007 : deux variances trimestrielles et kurtosis de l’inflation ; mêmes moyennes et bruits de mesure pré-2007.
-Le modèle retenu sur échantillon complet et ses pointeurs de sélection restent inchangés.
 
 Convergence locale et frontières naturelles :
 Score maximal sur quatre pas de différences finies : 9.003997548e-05 ; désaccord entre pas : 6.366462912e-05.
 Gain maximal des sondes de descente/curbure : 2.743945515e-09 ; garde numérique : 0.
 KKT unilatéral pour Gamma.Y0.r1 et Gamma.Y0.r2 estimées à zéro : TRUE
 Dérivées vers le domaine positif : 448.77899654,  25.44140898
-20 paramètres intérieurs, deux variances estimées à leur frontière naturelle ; aucun facteur z supprimé et aucun plafond économique ajouté.
+20 paramètres intérieurs, deux variances estimées à leur frontière naturelle.
 Persistance libre de z2 : 0.999999994132 ; très faible identification dans cette direction.
 Les formules stables sont algébriquement identiques : moments gamma en coordonnées redimensionnées, variances trimestrielles explicites et solution analytique de Lyapunov.
 Contrôle indépendant de la récurrence gamma à 75 chiffres ; résidus des équations de stationnarité et des trois contraintes vérifiés.
@@ -22,7 +21,7 @@ La Hessienne très locale reste sensible aux pas et aux changements de projectio
 Évaluation :
 Cumul des QUATRE trimestres futurs, en taux de croissance logarithmiques ; ce n’est ni le taux trimestriel à t+4 ni une année calendaire SPF.
 71 fenêtres principales, origines 2007T1 à 2024T3. États filtrés, paramètres figés ; aucune sélection du candidat à partir des pertes hors échantillon.
-Dates, réalisations, moyennes communes (MRT ou VAR) et matrices DCC strictement figées par rapport au premier essai.
+Dates, réalisations, moyennes communes (MRT ou VAR) et matrices DCC strictement figées dans toutes les comparaisons.
 Les prévisions de covariance comprennent l’incertitude sur les états et les bruits de mesure macro.
 Somme des taux des millésimes contemporains en cible principale ; même millésime terminal en sensibilité (73 fenêtres).
 Tableau des quatre combinaisons de variances et de corrélation : scores.csv ; avant/après : before_after.csv.
@@ -35,5 +34,4 @@ Les contributions des variances et de la corrélation dépendent de l’autre co
 Les sensibilités avec moyennes VAR communes et cibles terminales maintiennent une baisse d’EQM d’environ 29–34 %, sans significativité HAC à 95 %.
 
 Audits : comparison_audit.csv, information_audit.csv, training_convergence.csv ; empreintes des sources et résultats : reproducibility_checksums.csv.
-Reproduction de l’évaluation : source RScripts/US/reproduce_converged_annual_comparison.R puis reproduce_converged_annual_comparison(chemin_de_dossier_neuf).
-Les anciens essais non convergés sont conservés séparément pour traçabilité ; ne pas les substituer au point final.
+Reproduction : python3 reproduce.py --recompute depuis le dossier du package.

@@ -1,8 +1,8 @@
-Premier essai Känzig : réponses des cumulants reconstruits par projections locales
+Känzig : réponses des cumulants reconstruits par projections locales
 
-Modèle : results/US/deflator_calendar/no_z5_convergence_20261127/converged_boundary/fit.rds
+Modèle : estimates/retained/fit.rds
 Empreinte : bcefbc9ed535067dd46807950fabafb2
-Version retenue sur échantillon complet : 22 paramètres, quatre Y et quatre z, déflateur 5Q–8Q, 4Q calendaire exclu. Aucun paramètre du modèle réestimé.
+Modèle estimé sur échantillon complet : déflateur 5Q–8Q, 4Q calendaire exclu. Aucun paramètre du modèle réestimé.
 États recalculés avec le filtre uniquement ; aucune passe de lissage. Invariance des états passés à la troncature des données futures vérifiée.
 Les cumulants économiques sont les fonctions affines de l’état évaluées à sa moyenne filtrée, comme les moments ajustés des équations de mesure. Ils ne sont pas les cumulants d’un mélange intégrant l’incertitude postérieure sur les états.
 À 1 an : somme des quatre taux trimestriels de Q à Q+3. À 2 ans : somme des quatre taux de Q+4 à Q+7. Les deux cibles ont la même longueur annuelle ; il ne s’agit pas d’un cumul sur huit trimestres.
@@ -12,7 +12,7 @@ Les erreurs de mesure macro constantes ne sont pas ajoutées aux cumulants écon
 Choc et calendrier :
 Fichier Känzig stocké : oilSupplyNewsShocks_2023M12.xlsx. Feuille Daily, colonne PC, dont la somme mensuelle reproduit la colonne Oil supply surprise series à la précision machine.
 La série Oil supply news shock de la feuille Monthly provient du VAR de Känzig et constitue un objet distinct. Elle n’est pas utilisée comme surprise quotidienne.
-Ce premier essai est une LP de forme réduite sur les surprises OPEP de Känzig, et non une LP-IV normalisée à 1 % du prix du pétrole.
+Cet exercice est une LP de forme réduite sur les surprises OPEP de Känzig, et non une LP-IV normalisée à 1 % du prix du pétrole.
 Une unité représente un écart-type des surprises cumulées entre deux dates de clôture SPF ; le signe positif correspond à une surprise orientée vers la hausse des prix du pétrole.
 Les dates véritables de clôture sont celles publiées par la Fed de Philadelphie ; elles sont inconnues avant 1990Q2. Le faux temps réel de 1990Q2 est exclu ; première clôture utilisable : 1990Q3.
 Pour l’enquête t, surprise = somme des annonces strictement après la clôture t-1 et au plus tard à la clôture t.
@@ -30,7 +30,7 @@ Les contrôles macro datés de l’enquête précédente précèdent la fenêtre
 Les bandes sont conditionnelles au modèle estimé et aux cumulants reconstruits. Elles ne propagent ni l’incertitude sur ses paramètres ni celle de la reconstruction des états. Elles ne sont pas des bandes simultanées sur les 108 coefficients.
 Un coefficient ponctuellement significatif ne constitue pas à lui seul une validation globale de la courbe de réponse.
 
-Lecture du premier essai :
+Résultats :
 La moyenne d’inflation à un an augmente d’environ 0.034 pp à la première enquête et de 0.073 pp un trimestre après la surprise. Les réponses de la moyenne du PIB sont moins précises et varient selon l’échéance.
 Aucune réponse de variance n’est nettement séparée de zéro à 90 % dans les graphes principaux.
 Le troisième cumulant du PIB baisse à la première enquête : environ -0.356 pp^3 à un an et -0.316 pp^3 à deux ans. Le signal reste négatif un trimestre plus tard.
@@ -39,7 +39,6 @@ Le signe et la séparation ponctuelle de zéro à 90 % pour le troisième cumula
 Sensibilité pré-Covid : 101 origines 1991Q4–2017Q4, toutes les réponses au plus tard en 2019Q4 ; mêmes paramètres du modèle complet et même unité de surprise.
 Ces résultats sont exploratoires, conditionnels à la reconstruction affine et aux hypothèses d’identification des surprises OPEP.
 
-Fichiers : lp_responses_68_90.csv et robustness_responses_68_90.csv pour les bandes affichées ; early_response_summary.csv, filtered_cumulants.csv et numerical_checks.csv. Les fichiers bruts initiaux et leurs bornes à 95 % restent conservés pour traçabilité.
-Figures principales : lp_deflator.png et lp_real_output.png ; figures pré-Covid : lp_deflator_pre_covid.png et lp_real_output_pre_covid.png.
-Reproduction depuis MRT_codes : source RScripts/US/run_kanzig_cumulant_lp.R ; appeler run_kanzig_cumulant_lp avec un dossier neuf ; exécuter robustness_kanzig_cumulant_lp puis report_kanzig_cumulant_lp sur ce dossier.
-Sources : https://github.com/dkaenzig/oilsupplynews ; https://doi.org/10.1257/aer.20190964 ; https://www.philadelphiafed.org/-/media/frbp/assets/surveys-and-data/survey-of-professional-forecasters/spf-release-dates.txt
+Fichiers : lp_responses_68_90.csv et robustness_responses_68_90.csv pour les bandes affichées ; early_response_summary.csv, filtered_cumulants.csv et numerical_checks.csv.
+Reproduction : python3 reproduce.py --recompute depuis le dossier du package.
+Sources : https://github.com/dkaenzig/oilsupplynews ; https://doi.org/10.1257/aer.20190964

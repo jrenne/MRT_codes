@@ -70,12 +70,14 @@
   "documents": {
     "main_Dec2026_JEDC": {
       "pages": 35,
-      "identical_text_to_current_paper": true
+      "identical_text_to_current_paper": true,
+      "abstract_words": 104
     },
     "main_Dec2026_OnlineAppendix_JEDC": {
       "pages": 72,
       "identical_text_to_current_paper": true
     }
   },
-  "checks_ran_without_downloading_data": true
+  "checks_ran_without_downloading_data": true,
+  "documentation_review": "Model descriptions and replication instructions present the published specification directly, without the development history."
 }

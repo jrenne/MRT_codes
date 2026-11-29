@@ -1,7 +1,7 @@
 Covariance inflation–PIB à un an : exclusion des fenêtres recouvrant 2020
 
 Recalcul des pertes uniquement. Aucune nouvelle estimation, aucun nouveau filtrage et aucune nouvelle simulation DCC.
-Même candidat avant 2007, mêmes états filtrés, moyennes communes, réalisations et quatre matrices de covariance que annual_comparison_converged.
+Mêmes paramètres estimés avant 2007, mêmes états filtrés, moyennes communes, réalisations et quatre matrices de covariance que annual_comparison_converged.
 Le trimestre économique Q est prévu lors de l’enquête Q à partir des données macro du trimestre Q-1.
 Une fenêtre annuelle couvre donc Q à Q+3, et sa vérification terminale intervient à l’enquête Q+4.
 Exclusion : au moins un des quatre trimestres économiques prévus appartient à 2020.
@@ -12,7 +12,7 @@ L’exclusion ne retire pas les observations de 2020 de l’information utilisé
 HAC à 8 trimestres ; les fenêtres retirées conservent leur place dans le calendrier, avec influence nulle. Aucune concaténation artificielle de 2019 et 2021.
 Contrôles indépendants : anciens scores et anciens HAC reproduits ; formule Bartlett directe selon les distances calendaires ; dates et frontières vérifiées.
 
-Comparaison principale (moyennes communes figées du premier essai) :
+Comparaison principale (moyennes communes identiques dans toutes les comparaisons) :
 DCC complet : EQM 9.15601060 ; modèle complet : 7.74801633 ; gain relatif 15.3778 %.
 Variances du modèle + corrélation DCC : EQM 6.99190392.
 Variances DCC + corrélation du modèle : EQM 11.19278306.
@@ -31,4 +31,4 @@ Les sensibilités en millésime terminal confirment le rôle dominant des varian
 
 Résultats : before_after_exclusion.csv, mean_sensitivity.csv, score_comparisons.csv, gain_contributions.csv.
 Dates retirées : excluded_windows.csv ; vérifications : audit.csv ; sources figées : input_checksums.csv.
-Reproduction : depuis MRT_codes, source RScripts/US/compare_annual_covariance_excluding_2020.R et appeler compare_annual_covariance_excluding_2020 avec un dossier neuf ; source ce rapport puis appeler report_annual_covariance_excluding_2020 sur ce dossier.
+Reproduction : python3 reproduce.py --recompute depuis le dossier du package.

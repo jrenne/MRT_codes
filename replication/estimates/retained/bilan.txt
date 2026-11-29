@@ -1,13 +1,11 @@
-Spécification retenue : persistance de Y4 fixée
+Model specification
 
-Phi.Y.r16 = 0.9999 ; exclu de l'optimisation.
-22 autres paramètres libres ; ordre rho3 <= rho4 conservé pour les facteurs échangeables.
-Source : results/US/deflator_calendar/no_z5_convergence_20261127/natural_variance_01/fit.rds
-Critère : 1266.2621564509
-Filtre : historical ; contraintes : three ; variances : stationary
-Déflateur, 5Q–8Q, signes des delta libres, pénalité PIB continue ; 4Q hors estimation.
-Les reprises héritent du paramètre fixé et utilisent 22 paramètres libres.
-Essai sans z5 : Y3 et Y4 ont des innovations gaussiennes à variance constante.
-Les dérivées et une éventuelle inférence sont conditionnelles à cette valeur fixée.
-La convergence et les écarts-types ne sont pas validés par la fixation du paramètre.
-Temps de cette reprise : 55.558 secondes.
+Observables: GDP-deflator inflation, real GDP growth, and SPF density moments.
+Survey calendar horizons: 5Q–8Q; 4Q is a diagnostic outside estimation and filtering.
+The state contains four macroeconomic factors and four gamma factors.
+Estimated parameters: 22. Y4 persistence is fixed at 0.9999.
+Loadings are unrestricted in sign. Measurement-error standard deviations for
+variance and third-cumulant observations from adjusted survey bins are multiplied by three.
+The independent Gaussian innovation variance of Y1 is estimated at zero.
+Standard errors condition on this boundary and the fixed model restrictions.
+See resultat.txt and uncertainty/note_inference.txt for convergence and inference checks.

@@ -1,10 +1,11 @@
-Modèle retenu : AR1 sans z5, Theta initial, 22 paramètres estimés
-Candidat : results/US/deflator_calendar/no_z5_convergence_20261127/converged_boundary/fit.rds
-Critère : 1266.26215645088
-Déflateur, 5Q–8Q ; 4Q hors estimation ; pondérations inchangées.
-Gradient maximal sur quatre pas : 2.51e-5 ; dérivée unilatérale de variance positive : 376.26.
-Variance gaussienne indépendante de Y1 estimée à zéro ; aucun écart-type symétrique à cette frontière.
-21 paramètres intérieurs : écarts-types sandwich HAC conditionnels, cinq cibles empiriques et covariance des scores incluses.
-Hessiennes sans réparation spectrale ; écart maximal des écarts-types entre deux pas : 2.75% ; audit indépendant réussi.
-Fit RMSE : variations inférieures à 0.48% aux horizons estimés ; inférieures à 0.12% au diagnostic 4Q.
-Le pointeur global historique du papier est préservé ; le pointeur de travail de cette expérience vise le candidat convergé.
+Estimation and numerical verification
+
+Parameter estimates: estimates/retained/fit.rds
+Objective value: 1266.26215645088
+Maximum gradient over four finite-difference steps: 2.51e-5.
+One-sided derivative for the variance at zero: 376.26.
+The independent Gaussian innovation variance of Y1 is zero; no symmetric standard error is assigned to it.
+The 21 interior parameters have conditional HAC sandwich standard errors,
+including uncertainty in five empirical moment targets and their covariance with the scores.
+Hessians are used without spectral repair. The maximum relative standard-error
+difference across the two checked step sizes is 2.75%; an independent check passed.

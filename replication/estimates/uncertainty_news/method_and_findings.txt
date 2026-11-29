@@ -1,4 +1,4 @@
-Premier essai Piffer–Podstawski : instrument externe d’incertitude et cumulants filtrés
+Piffer–Podstawski : instrument externe d’incertitude et cumulants filtrés
 
 Source : Piffer et Podstawski (2018), Identifying Uncertainty Shocks Using the Price of Gold, Economic Journal, DOI 10.1111/ecoj.12545.
 Archive publique de l’auteur récupérée le 28 novembre 2026 ; les données internes et le fichier de calcul sont actualisés au 1er mai 2025, prix de l’or jusque fin avril 2025.
@@ -10,7 +10,7 @@ Exposition SPF : somme des rendements sélectionnés strictement après la clôt
 Employer le jour de l’événement plutôt que le jour de disponibilité du rendement donne ici exactement les mêmes expositions. Dates de clôture réelles, pas les étiquettes synthétiques du 15 janvier/avril/juillet/octobre.
 Une hausse du proxy correspond à une hausse de l’or autour des événements, interprétée comme une hausse d’incertitude sous les hypothèses des auteurs. Le signe intuitif n’est pas imposé événement par événement.
 Le rendement autour de la déclaration de pandémie de mars 2020 est négatif dans les fichiers ; celui du vaccin de novembre 2020 l’est aussi. Les conserver tels que publiés évite un ajustement ex post des signes.
-Même candidat à 22 paramètres sans z5, déflateur SPF 5Q–8Q, calendar 4Q hors estimation et filtrage ; paramètres et cumulants identiques à l’exercice Känzig, sans réestimation ni lissage.
+Modèle estimé sur échantillon complet, déflateur SPF 5Q–8Q, calendar 4Q hors estimation et filtrage ; paramètres et cumulants identiques à l’exercice Känzig, sans réestimation ni lissage.
 Cumulants économiques affines évalués aux moyennes filtrées ; pas de mélange intégrant l’incertitude postérieure des états.
 À l’enquête Q : cibles annuelles Q à Q+3 pour H=4, et Q+4 à Q+7 pour H=8. Les deux agrégations portent sur quatre trimestres.
 Projections de lead 0 à 8, avec constante, trois indicatrices saisonnières, quatre retards du proxy, des deux taux macro publiés et du cumulant dépendant ; 21 régresseurs.
@@ -28,7 +28,7 @@ leave_event_out_68_90.csv : retrait individuel de chacune des 25 expositions act
 Les retraits conjoints excluent les origines et leurs quatre utilisations en retard. Les variables dépendantes et les lignes de contrôle restantes ne sont pas reconstruites ; les unités restent fixes.
 Les rangs sont calculés sur les rendements de l’or, indépendamment des réponses des cumulants. Les trois dominants pré-Covid sont 11-Septembre, Brexit et Lehman/AIG.
 
-Première lecture :
+Résultats :
 Le troisième cumulant du PIB baisse initialement : -0,338 pp³ à un an, intervalle 90 % [-0,548 ; -0,128] ; -0,256 à deux ans, [-0,415 ; -0,097].
 Avant Covid : -0,173 et -0,127 pp³ ; les deux intervalles à 90 % excluent zéro. L’asymétrie standardisée baisse également dans les deux échantillons.
 Sur échantillon complet, la baisse initiale du troisième cumulant conserve son signe et une borne supérieure à 90 % négative après chacun des 25 retraits individuels, aux deux maturités, même en retirant aussi les quatre retards.
@@ -37,4 +37,4 @@ La hausse initiale de la variance d’inflation est séparée de zéro à 90 % a
 Le troisième cumulant de l’inflation augmente initialement ; sa moyenne diminue ensuite. Ne pas assimiler une variation du troisième cumulant seul à une probabilité de queue précise.
 Le signal est principalement initial ; certaines réponses ultérieures s’inversent. La significativité ponctuelle n’établit pas la significativité d’une courbe entière ni l’exogénéité parfaite du proxy.
 
-Reproduction : depuis MRT_codes, exécuter run_piffer_cumulant_lp.R avec un dossier neuf, puis report_piffer_cumulant_lp.R et check_piffer_cumulant_lp.R.
+Reproduction : python3 reproduce.py --recompute depuis le dossier du package.

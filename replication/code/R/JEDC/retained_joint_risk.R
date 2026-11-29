@@ -115,7 +115,7 @@ for(first in seq.int(1L,N,by=batch_size)) {
    for(j in 1:5)moment_sq[,hi,j] <- moment_sq[,hi,j]+colSums(matrix(v[,j]^2,nrow=nb))
   }
  }
- if((first+nb-1L)%%1250L==0L)message('Retained model: ',first+nb-1L,'/',N,
+ if((first+nb-1L)%%1250L==0L)message('Simulation: ',first+nb-1L,'/',N,
   ' paths per date; ',round(as.numeric(difftime(Sys.time(),started,units='secs')),1),' s')
 }
 stopifnot(rolling_error<1e-9)
@@ -157,13 +157,13 @@ write.csv(data.frame(path=inputs,md5=unname(hash)),file.path(out,'input_checksum
 write.csv(data.frame(check=c('gamma_drivers','estimated_coordinates','cgf_variance_error','minimum_covariance_eigenvalue',
  'annual_rolling_identity_error','simulation_paths_per_date'),value=c(m$q,length(f$estimated_parameters),cg_error,min_eigen,rolling_error,N)),
  file.path(out,'numerical_checks.csv'),row.names=FALSE)
-writeLines(c('Retained 22-parameter model, no z5; fixed saved parameters and full-sample smoothed states.',
+writeLines(c('Joint-risk calculations at saved parameter estimates and full-sample smoothed states.',
  'Dates are survey quarters Q; the state and latest published macroeconomic quarter are Q-1.',
  'Horizon h is the endpoint relative to Q-1; annual windows contain the last four quarters through h.',
  'No macroeconomic measurement noise or posterior parameter/state uncertainty is added.',
  'Stagflation thresholds are annual log growth in percentage points; joint and marginal events use identical paired draws.',
  'Noncentral gamma transitions are drawn by a Poisson mixture, followed by conditionally Gaussian Y innovations.',
- 'Correlation uses the exact affine transition covariance recursion; the historical elementwise matrix-power code is not used.',
+ 'Correlation uses the exact affine transition covariance recursion; the covariance recursion is evaluated directly.',
  'Term premium is the frozen 2026-11-26 FRED THREEFYTP10 vintage, averaged within survey quarter and converted to basis points.',
  'This is a descriptive comparison using smoothed states and full-quarter term-premium observations, not a real-time forecast.',
  paste('Runtime seconds:',round(as.numeric(difftime(Sys.time(),started,units='secs')),2))),file.path(out,'method.txt'))

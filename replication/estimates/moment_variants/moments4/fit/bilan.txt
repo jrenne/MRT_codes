@@ -1,13 +1,8 @@
-Spécification retenue : persistance de Y4 fixée
+Estimation using 4 survey moments
 
-Phi.Y.r16 = 0.9999 ; exclu de l'optimisation.
-22 autres paramètres libres ; ordre rho3 <= rho4 conservé pour les facteurs échangeables.
-Source : ../Submission/JEDC/exercises/retained_moment_variants_20261128/moments4/prepared/fit.rds
-Critère : 3913.4819641627
-Filtre : historical ; contraintes : three ; variances : stationary
-Déflateur, 5Q–8Q, signes des delta libres, pénalité PIB continue ; 4Q hors estimation.
-Les reprises héritent du paramètre fixé et utilisent 22 paramètres libres.
-Essai sans z5 : Y3 et Y4 ont des innovations gaussiennes à variance constante.
-Les dérivées et une éventuelle inférence sont conditionnelles à cette valeur fixée.
-La convergence et les écarts-types ne sont pas validés par la fixation du paramètre.
-Temps de cette reprise : 600.027 secondes.
+Objective value: 3913.4819641627
+Y4 persistence: 0.9999, fixed during optimization.
+Survey calendar horizons: 5Q–8Q; 4Q is outside estimation and filtering.
+This specification is an exploratory robustness comparison. It has not passed
+the first-order convergence checks; no parameter standard errors are reported.
+Objective values across moment specifications are not directly comparable.
