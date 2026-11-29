@@ -8,6 +8,9 @@ model has 22 estimated parameters and four gamma drivers, without z5. It uses
 GDP-deflator inflation, real GDP growth, and SPF calendar horizons 5Q–8Q.
 Calendar 4Q is excluded from estimation and filtering and used as a diagnostic.
 
+All data used in the paper are publicly available from the original providers
+or the authors' public replication files. No restricted-access data are required. Source links are listed in [`DATA_SOURCES.md`](DATA_SOURCES.md).
+
 ## Start here
 
 Use Python 3.10 or later. From this folder:

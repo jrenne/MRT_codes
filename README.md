@@ -6,6 +6,8 @@ The **current paper's replication package** is in [`replication/`](replication/R
 It is self-contained: data vintages, the retained 22-parameter model without z5,
 publication code, numerical replay, and the paper's active LaTeX sources.
 
+All data used in the paper are publicly available; no restricted-access data are required.
+
 ```sh
 cd replication
 python3 -m pip install -r requirements.txt
