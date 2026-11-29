@@ -1,0 +1,22 @@
+\begin{prop} \label{prop:computeLambdas}
+
+In the context of the model defined in Section~\ref{sec:model}, we have (consistently with eq.~\ref{eq:Lambdas}):
+$$
+vec(\mathbb{V}_t(\mathbf{X}_{t+1})) = \boldsymbol{\Lambda}_0 + \boldsymbol{\Lambda}_1 \mathbf{X}_t,
+$$
+where
+\begin{eqnarray*}
+\boldsymbol{\Lambda}_0 &=& \mathcal{S}_1 \Big[(\boldsymbol{\Theta} \otimes \boldsymbol{\Theta})\mathbf{S}_q\boldsymbol{\Gamma}_{z,0} + \mathbf{S}_n( \boldsymbol{\Gamma}_{Y,0} + \boldsymbol{\Gamma}_{Y,1}'\boldsymbol{\mu}_z)\Big]  + \\
+&& \mathcal{S}_2 (\boldsymbol{\Theta} \otimes \mathbf{Id}_{q}) \mathbf{S}_q\boldsymbol{\Gamma}_{z,0} +  \mathcal{S}_3 (\mathbf{Id}_{q}\otimes\boldsymbol{\Theta}) \mathbf{S}_q\boldsymbol{\Gamma}_{z,0} + \mathcal{S}_4 \mathbf{S}_q\boldsymbol{\Gamma}_{z,0},
+\end{eqnarray*}
+ $\mathcal{S}_1$, $\mathcal{S}_2$, $\mathcal{S}_3$, and $\mathcal{S}_4$ being defined in Lemma \ref{lem:ABCD}, and
+\begin{eqnarray*}
+\boldsymbol{\Lambda}_1 &=& \Big(\mathcal{S}_1 \Big[(\boldsymbol{\Theta} \otimes \boldsymbol{\Theta})\mathbf{S}_q\boldsymbol{\Gamma}_{z,1}' + \mathbf{S}_n \boldsymbol{\Gamma}_{Y,1}'\boldsymbol{\Phi}_z \Big]+ \\
+&& \mathcal{S}_2 (\boldsymbol{\Theta} \otimes \mathbf{Id}_{q}) \mathbf{S}_q\boldsymbol{\Gamma}_{z,1}' + \mathcal{S}_3 (\mathbf{Id}_{q}\otimes\boldsymbol{\Theta}) \mathbf{S}_q\boldsymbol{\Gamma}_{z,1}' + \mathcal{S}_4 \mathbf{S}_q\boldsymbol{\Gamma}_{z,1}'\Big) \boldsymbol{\Pi},
+\end{eqnarray*}
+where $\boldsymbol{\Pi}$ is such that $\mathbf{z}_t = \boldsymbol{\Pi} \mathbf{X}_t$, that is $\boldsymbol{\Pi} =
+\begin{pmatrix}
+\bv{0}_{q \times n} & \mathbf{Id}_{q}
+\end{pmatrix}
+$.
+\end{prop}

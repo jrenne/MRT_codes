@@ -1,0 +1,239 @@
+\documentclass[12pt,reqno]{amsart}
+\usepackage[latin1]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage{subcaption}
+
+\usepackage{amssymb}
+\usepackage{natbib}
+\usepackage{setspace}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{tabularx} 
+\usepackage{threeparttable}
+\usepackage{multirow}\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage{colortbl}
+\usepackage{comment}
+\usepackage{longtable}
+\usepackage{eurosym}
+\usepackage{makecell}
+\usepackage{mathtools}
+\usepackage{amsfonts}
+\usepackage{rotating}
+\usepackage{mathrsfs}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,amsfonts,dsfont} 
+%\usepackage[tight]{subfigure} 
+\usepackage{color}
+\usepackage{geometry}
+\usepackage{times,mathpazo}
+%\usepackage[colorlinks,pdfborder=false]{hyperref}
+%\usepackage[colorlinks,pdfborder=false, citecolor=black, urlcolor=black]{hyperref}
+%\usepackage[colorlinks=true, linkcolor=black]{hyperref}
+
+\usepackage{pict2e}
+\usepackage{tikz}
+\usepackage{lscape}
+\usepackage{longtable}
+\usepackage{nicematrix}
+%\usepackage{subfigure}
+\usepackage{tabu}
+\usepackage{setspace}
+\usepackage{threeparttable}
+\usepackage{multirow}
+\usepackage[capposition=top]{floatrow}
+\usepackage{ragged2e}
+\usepackage{pdfpages}
+\usepackage{chngcntr}
+\usepackage{float}
+\usepackage{footmisc}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{rotating}
+\usepackage{pgfplots}
+\pgfplotsset{cycle list name=black white}
+\usepackage{pgfplotstable}
+\usepackage{comment}
+
+%\usepackage{xr}
+%\externaldocument{main_June2026}
+
+
+
+% Now, use \hypersetup to force the color settings.
+% This will override any conflicting settings from other packages or the document class.
+
+
+\geometry{hmargin=2.2cm,vmargin=2.5cm}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\baselinestretch}{1.3}
+\renewcommand{\thesubfigure}{\Alph{subfigure}}
+%\setlength{\subfigcapskip}{-2em}
+\widowpenalty = 10000
+\clubpenalty = 10000
+\newcommand{\E}{\text{\textsf{E}}}
+\newcommand{\rlo}{\rule[-0.20in]{0.0in}{0.1in}}
+\newcommand{\rlobis}{\rule[-0.10in]{0.0in}{0.1in}}
+\newcommand{\rhi}{\rule{0.0in}{0.30in}}
+\newenvironment{proofcms}[1][Proof]{\noindent\textbf{#1.} }{\ \rule{0.5em}{0.5em}}
+\newcommand*{\footnotemarkcolor}{black}
+\makeatletter
+\renewcommand*{\@makefnmark}{\hbox{\@textsuperscript{%
+ \color{\footnotemarkcolor}\normalfont\@thefnmark}}}
+\makeatother
+\newcommand{\bv}[1]{\mathbf{#1}}
+\makeatletter
+\newcommand{\recallinput}[1]{%
+  \begingroup
+  \def\label##1{}%
+  \let\ltx@label\@gobble
+  \input{#1}%
+  \endgroup}
+\makeatother
+\newcommand{\multicell}[2][l]{\begin{tabular}{@{}#1@{}}#2\end{tabular}}
+\usepackage{placeins}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{multirow} % Required for multirows
+\usepackage{lscape}
+\usepackage{pdflscape}
+\usepackage{gensymb}
+\usepackage{adjustbox}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% SHORTCUTS TO BE INCLUDED
+\newcommand{\mbeq}{\overset{!}{=}}
+\newcommand{\of}[1]{\left(#1\right)}
+\newcommand{\off}[1]{\left[#1\right]}
+\newcommand{\offf}[1]{\left\{#1\right\}}
+\newcommand{\diff}{\mathrm{d}}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+
+\usepackage{mdframed}
+\mdfdefinestyle{theoremSty}
+{linewidth=0pt, innerleftmargin=1ex, innerrightmargin=1ex, innertopmargin=.1ex, innerbottommargin=1ex, innermargin =+0cm, outermargin =+0cm}
+%{backgroundcolor=yellow!10, 
+
+
+\mdfdefinestyle{DefSty}
+{linewidth=0pt, innerleftmargin=1ex, innerrightmargin=1ex, innertopmargin=.1ex, innerbottommargin=1ex, innermargin =+0cm, outermargin =+0cm}
+%{backgroundcolor=gray!10, 
+\newmdtheoremenv[style=theoremSty]{prop}{Proposition}
+\newmdtheoremenv[style=theoremSty]{corol}{Corollary}
+\newmdtheoremenv[style=theoremSty]{lem}{Lemma}
+\newmdtheoremenv[style=DefSty]{defin}{Definition}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=black, % Optional: change the color of URLs
+    citecolor=black % Optional: change the color of citations
+}
+
+% to call online appendix separately
+%\usepackage{xcite}
+\usepackage{xr-hyper}
+\externaldocument[MAIN-]{main_Dec2026_JEDC} 
+
+%\usepackage{appendix}
+
+\makeatletter
+\newcommand{\JEDCnumberedsection}[1]{%
+  \refstepcounter{section}%
+  \setcounter{subsection}{0}%
+  \par\clearpage
+  \phantomsection
+  \addcontentsline{toc}{section}{\thesection.\ #1}%
+  \begin{center}\normalfont\scshape \thesection.\ #1\end{center}%
+  \par\nobreak\medskip}
+\newcommand{\JEDCunnumberedsection}[1]{%
+  \par\clearpage\phantomsection
+  \addcontentsline{toc}{section}{#1}%
+  \begin{center}\normalfont\scshape #1\end{center}%
+  \par\nobreak\medskip}
+\renewcommand{\section}{\@ifstar{\JEDCunnumberedsection}{\JEDCnumberedsection}}
+\renewcommand{\subsection}[1]{%
+  \refstepcounter{subsection}%
+  \par\medskip
+  \phantomsection
+  \addcontentsline{toc}{subsection}{\thesubsection.\ #1}%
+  \noindent{\normalfont\bfseries \thesubsection.\ #1}\par\nobreak\smallskip}
+\renewcommand{\l@section}[2]{%
+  \par\noindent\bfseries #1\hfill #2\par}
+\renewcommand{\l@subsection}[2]{%
+  \par\noindent\hspace{1.5em}#1\hfill #2\par}
+\makeatother
+
+\newif\ifJEDCchanges
+\JEDCchangesfalse
+\DeclareRobustCommand{\JEDCrev}[1]{{\ifJEDCchanges\color{red}\hypersetup{citecolor=red,linkcolor=red,urlcolor=red}\fi#1}}
+
+\pdfstringdefDisableCommands{\def\JEDCrev#1{#1}}
+% Keep imported main-paper labels separate from local appendix labels/citations.
+\usepackage{etoolbox}
+\newcommand{\JEDCmainlabel}[1]{\ifcsundef{r@#1}{\csletcs{r@#1}{r@MAIN-#1}}{}}
+\AtBeginDocument{\forcsvlist{\JEDCmainlabel}{ProofProp5,ProofProp6,ProofProp7,app:exterior_bins,app:main_parameters,app:principal_cumulants,app:principal_transform,eq:ARGprocess,eq:Cycle,eq:EGFcsters_affine,eq:GDPfourq,eq:GDPtilde,eq:Lambdas,eq:Trend,eq:X,eq:Y1,eq:Y2,eq:Y3,eq:Y4,eq:dy_delta,eq:exterior_histogram_mean,eq:exterior_lower,eq:exterior_upper,eq:gdp_TC,eq:mathcalYdynamics,eq:p_TC,eq:pi_delta,eq:principal_augmented_transform,eq:principal_one_step,eq:principal_transform,eq:yoyInflation,eq:zVAR,fig:GDPdistri,fig:Infldistri,fig:exterior_bin_adjustment,fig:kanzig_lp_gdp,fig:piffer_lp_gdp,fig:proba_stagflation,fig:retained_densities,fig:retained_fit,fig:trend_cycle_growth,prop:3rd_cum,prop:Expectation,prop:Variance,prop:principal_transform,sec:conclusion,sec:data,sec:estimation,sec:intro,sec:model,sec:results,sub.sec:covariance_oos,sub.sec:decomposition,sub.sec:dynamic_y,sub.sec:identification_JEDC,sub.sec:kanzig_lp,sub.sec:piffer_lp,sub.sec:risks,sub.sec:spec_model,sub.sec:survey.data,sub.sec:tc_model,sub.sec:why_high_order,tab:retained_parameters,tab:standardized_loadings}}
+
+% Highlight references newly cited by the added external diagnostic.
+\makeatletter
+\expandafter\def\csname JEDCnewref@Baumeister_Hamilton_2019\endcsname{1}
+\expandafter\def\csname JEDCnewref@Baumeister_Korobilis_Lee_2022\endcsname{1}
+\expandafter\def\csname JEDCnewref@Kanzig_2021\endcsname{1}
+\expandafter\def\csname JEDCnewref@Engle_2002_DCC_JEDC\endcsname{1}
+\expandafter\def\csname JEDCnewref@Jorda_2005_JEDC\endcsname{1}
+\expandafter\def\csname JEDCnewref@Piffer_Podstawski_2018_JEDC\endcsname{1}
+\AtBeginEnvironment{thebibliography}{%
+  \let\JEDCoriginalbibitem\@lbibitem
+  \def\@lbibitem[#1]#2{%
+    \normalcolor\JEDCoriginalbibitem[#1]{#2}%
+    \ifJEDCchanges\ifcsname JEDCnewref@#2\endcsname\color{red}\fi\fi}}
+\makeatother
+
+\hypersetup{hidelinks}
+\begin{document}
+\raggedbottom
+
+
+\begin{center}
+\begin{Large}
+
+{\bf Online Appendix}
+\end{Large}
+
+\smallskip
+
+{\bf \large Supplemental material for Inflation and Growth Risk: Balancing the Scales with Surveys}
+
+Sarah \textsc{Mouabbi}, Jean-Paul \textsc{Renne}, Adrien \textsc{Tschopp}
+
+\end{center}
+
+\vspace{0.9cm}
+
+The main paper contains the principal affine-transform and cumulant-recursion formulas with their proofs, complete parameter estimates and standardized loadings, fitted distributions, the trend--cycle decomposition, and the exterior-bin adjustment with its graphical illustration. This Online Appendix provides survey transformations, expanded matrices and tensor expressions, supplementary proofs including the fourth-order extension, numerical inference diagnostics, complete maturity fits, latent factors, and the covariance and external-news robustness checks.
+
+\tableofcontents
+\addtocontents{toc}{~\hfill\textbf{Page}\par}
+
+
+
+\newpage
+
+
+
+\setcounter{section}{0}
+\renewcommand{\thesection}{\Alph{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\counterwithin{equation}{section}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\input{Inputs/oa_consolidated_technical.tex}
+\input{Inputs/oa_consolidated_diagnostics.tex}
+\input{Inputs/covariance_evaluation_appendix.tex}
+\input{Inputs/kanzig_lp_appendix.tex}
+\input{Inputs/piffer_lp_appendix.tex}
+\clearpage
+\bibliographystyle{apalike}
+\bibliography{references_MRT,references_JEDC_additions}
+\end{document}

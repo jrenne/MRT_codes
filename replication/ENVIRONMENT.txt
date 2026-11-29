@@ -1,0 +1,27 @@
+Tested environment -- 29 November 2026
+
+R version 4.5.1 (2025-06-13)
+Platform: aarch64-apple-darwin20
+Python 3.12.14
+NumPy 2.5.5
+Matplotlib 3.11.2
+
+Matrix 1.7.3
+zoo 1.8.14
+stringr 1.5.1
+RCurl 1.98.1.17
+Rcpp 1.1.0
+RcppEigen 0.3.4.0.2
+RcppArmadillo 15.2.2.1
+readxl 1.4.5
+dplyr 1.1.4
+
+Observed runs on this machine:
+- Saved-output rebuild: 18 seconds on the first measured run.
+- Saved-output rebuild and compilation of both documents: 18 seconds.
+- Full numerical replay, including fresh VAR/DCC fit and annual simulation: 76 seconds.
+- Parameter-inference calculations: 86.8 seconds, plus initial compilation and standardized-loadings calculation.
+- Optional estimation entry point tested with a one-second optimizer budget; published inputs unchanged.
+
+These are observed runtimes, not time limits. A first R run compiles the C++ routines.
+Numerical replay and inference condition on the saved affine estimates; --estimate is a separate optional run.

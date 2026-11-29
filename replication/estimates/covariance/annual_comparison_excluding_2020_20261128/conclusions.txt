@@ -1,0 +1,34 @@
+Covariance inflation–PIB à un an : exclusion des fenêtres recouvrant 2020
+
+Recalcul des pertes uniquement. Aucune nouvelle estimation, aucun nouveau filtrage et aucune nouvelle simulation DCC.
+Même candidat avant 2007, mêmes états filtrés, moyennes communes, réalisations et quatre matrices de covariance que annual_comparison_converged.
+Le trimestre économique Q est prévu lors de l’enquête Q à partir des données macro du trimestre Q-1.
+Une fenêtre annuelle couvre donc Q à Q+3, et sa vérification terminale intervient à l’enquête Q+4.
+Exclusion : au moins un des quatre trimestres économiques prévus appartient à 2020.
+Sept origines retirées : 2019T2, 2019T3, 2019T4, 2020T1, 2020T2, 2020T3, 2020T4.
+Exemples de frontières : 2019T1–2019T4 conservé ; 2019T2–2020T1 exclu ; 2020T4–2021T3 exclu ; 2021T1–2021T4 conservé.
+Échantillon principal : 64 fenêtres au lieu de 71. Sensibilité en millésime terminal : 66 au lieu de 73.
+L’exclusion ne retire pas les observations de 2020 de l’information utilisée pour prévoir après 2020. Les effets persistants de la crise sur le DCC peuvent donc subsister.
+HAC à 8 trimestres ; les fenêtres retirées conservent leur place dans le calendrier, avec influence nulle. Aucune concaténation artificielle de 2019 et 2021.
+Contrôles indépendants : anciens scores et anciens HAC reproduits ; formule Bartlett directe selon les distances calendaires ; dates et frontières vérifiées.
+
+Comparaison principale (moyennes communes figées du premier essai) :
+DCC complet : EQM 9.15601060 ; modèle complet : 7.74801633 ; gain relatif 15.3778 %.
+Variances du modèle + corrélation DCC : EQM 6.99190392.
+Variances DCC + corrélation du modèle : EQM 11.19278306.
+Gain moyen du modèle complet : 1.40799427 ; IC HAC8 à 95 % [-2.99378240 ; 5.80977094] ; non significatif.
+QLIKE du modèle : 4.11367862 ; du DCC : 3.32714797 ; plus faible est meilleur.
+Les sept fenêtres retirées représentent 87.0935 % de la SOMME des gains quadratiques initiaux ; ce pourcentage ne compare pas les gains relatifs de 34 % et 15 %.
+Hors des fenêtres recouvrant 2020, la corrélation du modèle dégrade les scores dans le protocole principal ; le gain restant provient des variances. Les intervalles des contributions restent larges.
+
+Sensibilité aux moyennes communes VAR, elles aussi figées avant cette exclusion :
+DCC : EQM 6.40089945 ; modèle : 3.84571506 ; gain relatif 39.9191 %.
+Variances modèle + corrélation DCC : EQM 4.12187658 ; variances DCC + corrélation modèle : 6.10859358.
+La corrélation devient légèrement favorable (gain 0.29230587 aux variances DCC, 0.27616152 aux variances modèle), sans significativité. Le gain reste essentiellement porté par les variances.
+Avec ces moyennes VAR communes, les sept fenêtres représentent 71.8769 % du gain cumulé initial.
+Les scores de covariance utilisent les produits des erreurs de prévision ; leur interprétation dépend donc de la qualité de la moyenne commune choisie. Cette sensibilité empêche de conclure à une supériorité robuste de la corrélation du modèle.
+Les sensibilités en millésime terminal confirment le rôle dominant des variances et la fragilité de celui de la corrélation.
+
+Résultats : before_after_exclusion.csv, mean_sensitivity.csv, score_comparisons.csv, gain_contributions.csv.
+Dates retirées : excluded_windows.csv ; vérifications : audit.csv ; sources figées : input_checksums.csv.
+Reproduction : depuis MRT_codes, source RScripts/US/compare_annual_covariance_excluding_2020.R et appeler compare_annual_covariance_excluding_2020 avec un dossier neuf ; source ce rapport puis appeler report_annual_covariance_excluding_2020 sur ce dossier.

@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\caption{\JEDCrev{Covariance-loss reductions excluding windows overlapping 2020}}
+\label{tab:covariance_evaluation_gains}
+\JEDCrev{
+\small
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Comparison & Common survey-model means & Common VAR means \\
+\midrule
+Complete model relative to DCC & \multicell[c]{$1.408$\\$[-2.994,\ 5.810]$} & \multicell[c]{$2.555$\\$[-1.535,\ 6.645]$} \\[0.4em]
+Correlation, holding DCC variances & \multicell[c]{$-2.037$\\$[-10.716,\ 6.642]$} & \multicell[c]{$0.292$\\$[-3.923,\ 4.508]$} \\[0.4em]
+Correlation, holding survey-model variances & \multicell[c]{$-0.756$\\$[-3.141,\ 1.629]$} & \multicell[c]{$0.276$\\$[-1.149,\ 1.701]$} \\[0.4em]
+Variances, holding DCC correlation & \multicell[c]{$2.164$\\$[-2.351,\ 6.679]$} & \multicell[c]{$2.279$\\$[-1.768,\ 6.326]$} \\[0.4em]
+Variances, holding survey-model correlation & \multicell[c]{$3.445$\\$[-3.236,\ 10.126]$} & \multicell[c]{$2.263$\\$[-1.597,\ 6.122]$} \\[0.4em]
+\bottomrule
+\end{tabularx}
+\par\medskip
+\footnotesize\textit{Notes}: Mean paired reductions in covariance squared error on the same 64 windows. Positive numbers favor the complete model or the component replacing its DCC counterpart. Brackets contain 95\% confidence intervals based on Bartlett HAC estimates with eight quarterly lags, preserving calendar gaps. These contributions hold the other component fixed and are not additive across rows.
+}
+\end{table}

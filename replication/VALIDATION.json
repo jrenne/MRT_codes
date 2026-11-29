@@ -1,0 +1,81 @@
+{
+  "package_date": "2026-11-29",
+  "retained_fit_md5": "bcefbc9ed535067dd46807950fabafb2",
+  "figures_with_identical_drawing_streams": 29,
+  "table_sources_matching_paper": 8,
+  "numerical_replay": [
+    {
+      "file": "output/recomputed/descriptives/states.csv",
+      "maximum_error": "0",
+      "tolerance": "1e-08"
+    },
+    {
+      "file": "output/recomputed/descriptives/densities/densities.csv",
+      "maximum_error": "0",
+      "tolerance": "1e-08"
+    },
+    {
+      "file": "output/recomputed/joint_risk/stagflation_diagnostics.csv",
+      "maximum_error": "0",
+      "tolerance": "1e-08"
+    },
+    {
+      "file": "output/recomputed/oil_news/lp_responses_68_90.csv",
+      "maximum_error": "0",
+      "tolerance": "1e-08"
+    },
+    {
+      "file": "output/recomputed/oil_news/robustness_responses_68_90.csv",
+      "maximum_error": "0",
+      "tolerance": "1e-08"
+    },
+    {
+      "file": "output/recomputed/uncertainty_news/lp_responses_68_90.csv",
+      "maximum_error": "0",
+      "tolerance": "1e-08"
+    },
+    {
+      "file": "output/recomputed/uncertainty_news/leave_event_out_68_90.csv",
+      "maximum_error": "0",
+      "tolerance": "1e-08"
+    },
+    {
+      "file": "output/recomputed/covariance_forecasts/forecasts.csv",
+      "maximum_error": "0",
+      "tolerance": "1e-08"
+    },
+    {
+      "file": "output/recomputed/covariance/scores.csv",
+      "maximum_error": "0",
+      "tolerance": "1e-08"
+    }
+  ],
+  "benchmark_reestimation": [
+    {
+      "check": "refitted_VAR_DCC_annual_covariances",
+      "maximum_error": "3.41060513164848e-13"
+    }
+  ],
+  "conditional_inference": [
+    {
+      "check": "parameter_standard_errors",
+      "maximum_error": "8.5265128291212e-14"
+    },
+    {
+      "check": "standardized_loading_standard_errors",
+      "maximum_error": "0"
+    }
+  ],
+  "optional_estimation_entry_point": "one-second optimizer smoke run completed; published inputs unchanged",
+  "documents": {
+    "main_Dec2026_JEDC": {
+      "pages": 35,
+      "identical_text_to_current_paper": true
+    },
+    "main_Dec2026_OnlineAppendix_JEDC": {
+      "pages": 72,
+      "identical_text_to_current_paper": true
+    }
+  },
+  "checks_ran_without_downloading_data": true
+}

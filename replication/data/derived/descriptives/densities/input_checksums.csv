@@ -1,0 +1,8 @@
+"path","md5"
+"results/US/deflator_calendar/no_z5_convergence_20261127/converged_boundary/fit.rds","bcefbc9ed535067dd46807950fabafb2"
+"data/US/updates/20261126/raw/Individual_PRPGDP.xlsx","02d59e2f29ebeb0a5409d41126e376cc"
+"data/US/updates/20261126/raw/Individual_PRGDP.xlsx","74e31272cdd30378d3fff939c1c46eda"
+"data/processed/survey.DATA.US.with.param.xlsx","c1c11b2e35c3d93e7242e45b44ed06fb"
+"RScripts/make_figures/make_figure_distributions_deflator.R","12875669a97b0c4ddc5ccd598b30b1b7"
+"RScripts/US/deflator_rts_gain.R","8f604ebbfcca42784ed029ed608f7673"
+"results/US/deflator_calendar/no_z5_convergence_20261127/converged_boundary/fitted_states.rds","eaa1965c20d4041802f36048c7ad9911"

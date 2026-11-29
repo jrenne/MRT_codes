@@ -1,0 +1,14 @@
+\subsection{\JEDCrev{Parsimonious specification and statistical identification}}\label{sub.sec:spec_model}\label{sub.sec:identification_JEDC}
+
+\JEDCrev{The retained specification has four $\mathcal Y$ factors and four gamma drivers, with 22 estimated parameters. Write $d_{j,t}=z_{j,t}-\bar z_j$ for centered gamma drivers. Opposite coefficients within each pair generate conditional asymmetry \citep{Bekaert_Engstrom_2010,Bekaert_Engstrom_Ermolov_2020}:}
+\begin{align}
+\mathcal Y_{1,t}&=\phi_{1,1}\mathcal Y_{1,t-1}+\theta_1(d_{1,t}-d_{2,t})+\sqrt{\Gamma_{1,\mathcal Y,0}}\varepsilon_{1,\mathcal Y,t},\label{eq:Y1}\\
+\mathcal Y_{2,t}&=\phi_{2,2}\mathcal Y_{2,t-1}+\theta_2(d_{3,t}-d_{4,t})+\sqrt{\Gamma_{2,\mathcal Y,0}}\varepsilon_{2,\mathcal Y,t},\label{eq:Y2}\\
+\mathcal Y_{3,t}&=\phi_{3,3}\mathcal Y_{3,t-1}+\sqrt{\Gamma_{3,\mathcal Y,0}}\varepsilon_{3,\mathcal Y,t},\label{eq:Y3}\\
+\mathcal Y_{4,t}&=\phi_{4,4}\mathcal Y_{4,t-1}+\sqrt{\Gamma_{4,\mathcal Y,0}}\varepsilon_{4,\mathcal Y,t}.\label{eq:Y4}
+\end{align}
+\JEDCrev{All four factors may enter cycles; only $\mathcal Y_3$ and $\mathcal Y_4$ enter trend increments. Their Gaussian innovation variances are constant. The persistence of $\mathcal Y_4$ is fixed at 0.9999; cross-variable loading signs are unrestricted. Factor indices describe statistical roles, without identifying economic disturbances.}
+
+\JEDCrev{Independent innovations, gamma dynamics, restrictions on factor participation, and scale and moment normalizations restrict the representation. Variation across maturities and in non-Gaussian moments helps distinguish components. The SPF supplies marginal moments, so cross-variable dependence is inferred under these restrictions. Factor signs and units can change together with their loadings; some parameter combinations remain imprecisely estimated. Appendix~\ref{app:main_parameters} reports the estimates and standardized loadings with conditional standard errors; Online Appendix~\ref{OA-app:retained_estimates} gives their numerical diagnostics.}
+
+\JEDCrev{Online Appendix~\ref{OA-app:matrixRepresentMathcalY} gives the retained matrices and normalizations. All descriptive figures, the main fit, and the external-surprise exercises use the retained four-driver estimate. The covariance evaluation estimates the same specification through 2006.}

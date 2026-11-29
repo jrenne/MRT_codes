@@ -1,0 +1,67 @@
+\section{Affine transforms and one-period cumulants}\label{app:principal_transform}
+
+This appendix gives the transform underlying the retained four-driver model and the one-period quantities used by the cumulant recursions. Appendix~\ref{app:principal_cumulants} provides the recursions and their proofs; Appendix~\ref{app:main_parameters} reports the complete estimates. Expanded state matrices and tensor formulas are in the Online Appendix.
+
+Let $G=\operatorname{diag}(\Gamma_{1,\mathcal Y,0},\ldots,\Gamma_{m,\mathcal Y,0})$. In the retained specification, Gaussian innovation variances are constant and
+\[
+\mathcal Y_{t+1}=\Phi_{\mathcal Y}\mathcal Y_t+
+\Theta_{\mathcal Y}(z_{t+1}-\bar z)+G^{1/2}\varepsilon_{t+1}.
+\]
+Write $\lambda_{j,t}=\varphi_j'z_t$ for the noncentrality of gamma driver $j$. Gaussian innovations are independent of the gamma draws, whose components are conditionally independent.
+
+\begin{prop}[Affine transform of the retained factors]\label{prop:principal_transform}
+For $u\in\mathbb R^m$, $v\in\mathbb R^q$, set $w=v+\Theta_{\mathcal Y}'u$. Whenever $1-\mu_jw_j>0$ for every $j$, the conditional cumulant-generating function is
+\begin{align}
+K_t(u,v)
+&:=\log\mathbb E_t\exp(u'\mathcal Y_{t+1}+v'z_{t+1})\nonumber\\
+&=u'\Phi_{\mathcal Y}\mathcal Y_t-u'\Theta_{\mathcal Y}\bar z+\tfrac12u'Gu
+ -\sum_{j=1}^q\nu_j\log(1-\mu_jw_j)\nonumber\\
+&\quad+\sum_{j=1}^q\lambda_{j,t}\frac{\mu_jw_j}{1-\mu_jw_j}.
+\label{eq:principal_transform}
+\end{align}
+In particular, it is affine in the current factors $(\mathcal Y_t,z_t)$.
+\end{prop}
+\begin{proof}
+Conditional on $z_{t+1}$, Gaussian integration gives the factor
+\[
+\exp\big(u'\Phi_{\mathcal Y}\mathcal Y_t-u'\Theta_{\mathcal Y}\bar z+\tfrac12u'Gu\big)
+\]
+times $\exp(w'z_{t+1})$. The non-centered gamma transform is
+\[
+\mathbb E_t e^{w_jz_{j,t+1}}=(1-\mu_jw_j)^{-\nu_j}
+\exp\left(\lambda_{j,t}\frac{\mu_jw_j}{1-\mu_jw_j}\right).
+\]
+Conditional independence permits multiplication over $j$. Taking logarithms yields~\eqref{eq:principal_transform}; each $\lambda_{j,t}$ is linear in $z_t$.
+\end{proof}
+
+Adding the deterministic lag shifts defining $X_t$ preserves the affine transform. Thus, for the augmented state, write
+\begin{equation}\label{eq:principal_augmented_transform}
+\log\mathbb E_t e^{b'X_{t+1}}=a(b)+B(b)'X_t.
+\end{equation}
+For a scalar projection $\gamma'X_{t+1}$, differentiating~\eqref{eq:principal_augmented_transform} along $b=s\gamma$ at zero gives
+\begin{align}
+\mathbb E_t(\gamma'X_{t+1})&=\alpha_1(\gamma)+\beta_1(\gamma)'X_t,\nonumber\\
+\mathbb V_t(\gamma'X_{t+1})&=\dot\alpha_1(\gamma)+\dot\beta_1(\gamma)'X_t,\label{eq:principal_one_step}\\
+\kappa_{3,t}(\gamma'X_{t+1})&=\ddot\alpha_1(\gamma)+\ddot\beta_1(\gamma)'X_t.\nonumber
+\end{align}
+Here $(\alpha_1,\beta_1)$, $(\dot\alpha_1,\dot\beta_1)$, and $(\ddot\alpha_1,\ddot\beta_1)$ are the first, second, and third directional derivatives of $(a,B)$; dots denote cumulant order, rather than time derivatives. The third cumulant is also denoted $\mu_{3,t}$ below. The affine covariance coefficients satisfy
+\[
+\operatorname{vec}\mathbb V_t(X_{t+1})=\Lambda_0+\Lambda_1X_t,
+\]
+so $\dot\alpha_1(\gamma)=(\gamma\otimes\gamma)'\Lambda_0$ and $\dot\beta_1(\gamma)=\Lambda_1'(\gamma\otimes\gamma)$. Their expanded expressions and the analogous third- and fourth-order tensors are given in Online Appendix~\ref{OA-sub:MHCumulantXt}.
+
+\section{Conditional cumulants across forecast maturities}\label{app:principal_cumulants}
+
+Consider a future weighted growth rate $S_{t,h}=\sum_{i=1}^h\gamma_i'X_{t+i}$. The loadings $\gamma_i$ incorporate the calendar weights of the survey target. Published past growth adds a known constant, affecting only the first cumulant. The propositions below derive affine recursions for the conditional mean, variance, and third cumulant from~\eqref{eq:principal_one_step}. The initial conditions are the one-period coefficients. The fourth-order extension and further model-specific derivations remain in the Online Appendix.
+
+\input{Inputs/principal_cumulant_proofs.tex}
+
+\section{Parameter estimates and standardized loadings}\label{app:main_parameters}
+
+The retained estimate has 22 estimated coordinates and four gamma drivers, without $z_5$. It uses GDP-deflator inflation, real GDP growth, and SPF calendar horizons 5Q--8Q through 2026Q4; calendar 4Q enters neither estimation nor filtering. The persistence of $\mathcal Y_4$ is fixed at 0.9999. Table~\ref{tab:retained_parameters} gives all estimated coordinates together with fixed and derived quantities. Table~\ref{tab:standardized_loadings} expresses the trend-increment and cycle loadings per unconditional standard deviation of each factor.
+
+\input{Tables/retained_parameters_compact.tex}
+\input{Tables/retained_standardized_loadings.tex}
+\FloatBarrier
+
+\input{Inputs/main_exterior_bins_appendix.tex}

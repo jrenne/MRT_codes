@@ -1,0 +1,8 @@
+"check","error"
+"filter_prefix_invariance",0
+"annual_growth_representation",0
+"variance_forward_recursion",6.66133814775094e-16
+"independent_cgf_derivatives",2.28375993380214e-07
+"daily_monthly_Kanzig_identity",2.22044604925031e-16
+"OLS_FWL_identity",4.9960036108132e-16
+"HAC_calendar_identity",2.77555756156289e-17

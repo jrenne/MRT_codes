@@ -1,0 +1,17 @@
+\subsection{\JEDCrev{Uncertainty-related events and forecast distributions}}\label{sub.sec:piffer_lp}
+
+\JEDCrev{We complement the oil-news exercise with the external uncertainty instrument of \citet{Piffer_Podstawski_2018_JEDC}, based on gold-price changes around selected events. The same 22-parameter model and filtered states provide the first three cumulants of annual inflation and GDP growth at constant one- and two-year maturities. We estimate reduced-form local projections on the proxy accumulated between SPF deadlines, holding the affine parameters fixed. One unit is a sample standard deviation of the proxy. These responses do not reproduce the authors' structural identification of uncertainty and news shocks.}
+
+\JEDCrev{Figure~\ref{fig:piffer_lp_gdp} shows a negative initial response of GDP's third cumulant: $-0.338$ and $-0.256$ percentage points cubed at one and two years, with pointwise 90\% intervals excluding zero. Standardized skewness also decreases, while GDP mean and variance responses are less precise at the first survey. Inflation variance and its third cumulant increase initially, and its mean generally declines thereafter; inflation responses are reported in Online Appendix~\ref{OA-app:piffer_lp}. The subsequent GDP asymmetry responses change sign, so the initial effect does not describe the entire response path.}
+
+\JEDCrev{The initial third-cumulant decline remains significant at 90\% before Covid and after each individual event deletion in the full sample. However, four large events account for 88\% of squared proxy exposures. Removing the three largest jointly preserves negative point estimates but makes their 90\% intervals include zero. Online Appendix~\ref{OA-app:piffer_checks} presents these checks and the 68\% and 90\% bands. The evidence suggests a shift in forecast asymmetry associated with uncertainty-related events, with precision limited by event concentration and inference conditional on reconstructed cumulants.}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{Figures_JEDC/piffer_lp_gdp.pdf}
+\caption{\JEDCrev{Uncertainty proxy and real GDP growth cumulants}}\label{fig:piffer_lp_gdp}
+\begin{minipage}{\textwidth}\footnotesize
+\JEDCrev{Reduced-form responses to a one-standard-deviation increase in the Piffer--Podstawski proxy: gold returns around selected uncertainty-related events, summed between SPF deadlines. Each column concerns a four-quarter growth rate at a constant one- or two-year maturity. Lead zero is the first exposed survey. Dark and light shading show pointwise 68\% and 90\% intervals using calendar Bartlett HAC8 standard errors and Student-$t$ critical values. There are 129 origins, 1991Q4--2024Q4, with 25 nonzero exposures. The affine model and filtered cumulants are fixed; their reconstruction uncertainty is not propagated.}
+\end{minipage}
+\end{figure}
+\clearpage

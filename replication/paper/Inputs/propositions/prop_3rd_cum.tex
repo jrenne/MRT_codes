@@ -1,0 +1,27 @@
+\begin{prop} \label{prop:3rd_cum}
+Consider a vector affine process $\mathbf{X}_t$ that is such that
+\begin{eqnarray*}
+\mathbb{E}_t(u'\mathbf{X}_{t+1}) &=& \alpha_1(u) + \boldsymbol{\beta}_1(u)'\mathbf{X}_t,\\
+\mathbb{V}_t(u'\mathbf{X}_{t+1}) &=& \dot{\alpha}_1(u) + \dot{\boldsymbol{\beta}}_1(u)'\mathbf{X}_t,\\
+\mu_{3,t}(u'\mathbf{X}_{t+1}) &=& \ddot{\alpha}_1(u) + \ddot{\boldsymbol{\beta}}_1(u)'\mathbf{X}_t.
+\end{eqnarray*}
+We also use the following notation:
+\begin{equation}\label{eq:Lambdas}
+ vec\Big(\mathbb{V}_t(\mathbf{X}_{t+1})\Big)= \boldsymbol{\Lambda}_0 +\boldsymbol{\Lambda}_1\mathbf{X}_t.
+\end{equation}
+
+Then, for $h \ge 2$:
+$$
+\mu_{3,t}\left(\sum_{i=1}^h \boldsymbol{\gamma}_i'\mathbf{X}_{t+i}\right) = \ddot{\alpha}_h(\boldsymbol{\gamma}_1,\dots,\boldsymbol{\gamma}_h) + \ddot{\boldsymbol{\beta}}_h(\boldsymbol{\gamma}_1,\dots,\boldsymbol{\gamma}_h)'\mathbf{X}_t,
+$$
+with
+\begin{equation*}
+\left\{ \begin{aligned} 
+  \ddot{\alpha}_h(\boldsymbol{\gamma}_1, \dots , \boldsymbol{\gamma}_h) &= \ddot{\alpha}_{h-1}(\boldsymbol{\gamma}_2, \dots , \boldsymbol{\gamma}_h) +
+    \alpha_1(\ddot{\boldsymbol{\beta}}_{h-1}(\boldsymbol{\gamma}_2, \dots , \boldsymbol{\gamma}_h)) + \ddot{\alpha}_{1}(\boldsymbol{\beta}_{h-1}(\boldsymbol{\gamma}_2, \dots , \boldsymbol{\gamma}_h) + \boldsymbol{\gamma}_1)  \\
+    &\phantom{=} + 3 \Bigg( \dot{\boldsymbol{\beta}}_{h-1}(\boldsymbol{\gamma}_2, \dots , \boldsymbol{\gamma}_h) \otimes \Big[\boldsymbol{\gamma}_1 + \boldsymbol{\beta}_{h-1}(\boldsymbol{\gamma}_2, \dots , \boldsymbol{\gamma}_h)\Big]\Bigg)'\boldsymbol{\Lambda}_0 \\
+ \ddot{\boldsymbol{\beta}}_h(\boldsymbol{\gamma}_1, \dots , \boldsymbol{\gamma}_h) &= \boldsymbol{\beta}_1(\ddot{\boldsymbol{\beta}}_{h-1}(\boldsymbol{\gamma}_2, \dots , \boldsymbol{\gamma}_h)) + \ddot{\boldsymbol{\beta}}_{1}(\boldsymbol{\beta}_{h-1}(\boldsymbol{\gamma}_2, \dots , \boldsymbol{\gamma}_h) + \boldsymbol{\gamma}_1) \\
+ &\phantom{=} + 3 \boldsymbol{\Lambda}_1'  \Bigg( \dot{\boldsymbol{\beta}}_{h-1}(\boldsymbol{\gamma}_2, \dots , \boldsymbol{\gamma}_h) \otimes \Big[\boldsymbol{\gamma}_1 + \boldsymbol{\beta}_{h-1}(\boldsymbol{\gamma}_2, \dots , \boldsymbol{\gamma}_h)\Big]\Bigg).
+\end{aligned} \right.
+\end{equation*}
+\end{prop}

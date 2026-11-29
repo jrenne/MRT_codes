@@ -1,0 +1,338 @@
+\documentclass[12pt,reqno]{amsart}
+\usepackage[latin1]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage{subcaption}
+
+\usepackage{amssymb}
+\usepackage{natbib}
+\usepackage{setspace}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{tabularx} 
+\usepackage{threeparttable}
+\usepackage{multirow}\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage{colortbl}
+\usepackage{comment}
+\usepackage{longtable}
+\usepackage{eurosym}
+\usepackage{makecell}
+\usepackage{mathtools}
+\usepackage{amsfonts}
+\usepackage{rotating}
+\usepackage{mathrsfs}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,amsfonts,dsfont} 
+%\usepackage[tight]{subfigure} 
+\usepackage{color}
+\usepackage{geometry}
+\usepackage{times,mathpazo}
+%\usepackage[colorlinks,pdfborder=false]{hyperref}
+%\usepackage[colorlinks,pdfborder=false, citecolor=black, urlcolor=black]{hyperref}
+\usepackage{pict2e}
+\usepackage{tikz}
+\usepackage{lscape}
+\usepackage{longtable}
+\usepackage{nicematrix}
+%\usepackage{subfigure}
+\usepackage{tabu}
+\usepackage{setspace}
+\usepackage{threeparttable}
+\usepackage{multirow}
+\usepackage[capposition=top]{floatrow}
+\usepackage{ragged2e}
+\usepackage{pdfpages}
+\usepackage{chngcntr}
+\usepackage{float}
+\usepackage{footmisc}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{rotating}
+\usepackage{pgfplots}
+\pgfplotsset{cycle list name=black white}
+\usepackage{pgfplotstable}
+\usepackage{comment}
+
+
+
+
+%\definecolor{citecol}{rgb}{0,0,1}
+%\definecolor{anchor}{rgb}{1,0,0}
+%\hypersetup{citecolor=citecol}
+%\hypersetup{anchorcolor=anchor}
+%\hypersetup{linkcolor=anchor}
+\geometry{hmargin=2.2cm,vmargin=2.5cm}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\baselinestretch}{1.3}
+\renewcommand{\thesubfigure}{\Alph{subfigure}}
+%\setlength{\subfigcapskip}{-2em}
+\widowpenalty = 10000
+\clubpenalty = 10000
+\newcommand{\E}{\text{\textsf{E}}}
+\newcommand{\rlo}{\rule[-0.20in]{0.0in}{0.1in}}
+\newcommand{\rlobis}{\rule[-0.10in]{0.0in}{0.1in}}
+\newcommand{\rhi}{\rule{0.0in}{0.30in}}
+\newenvironment{proofcms}[1][Proof]{\noindent\textbf{#1.} }{\ \rule{0.5em}{0.5em}}
+\newcommand*{\footnotemarkcolor}{black}
+\makeatletter
+\renewcommand*{\@makefnmark}{\hbox{\@textsuperscript{%
+ \color{\footnotemarkcolor}\normalfont\@thefnmark}}}
+\makeatother
+\newcommand{\bv}[1]{\mathbf{#1}}
+\newcommand{\multicell}[2][l]{\begin{tabular}{@{}#1@{}}#2\end{tabular}}
+\usepackage{placeins}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{multirow} % Required for multirows
+\usepackage{lscape}
+\usepackage{pdflscape}
+\usepackage{gensymb}
+\usepackage{adjustbox}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% SHORTCUTS TO BE INCLUDED
+\newcommand{\mbeq}{\overset{!}{=}}
+\newcommand{\of}[1]{\left(#1\right)}
+\newcommand{\off}[1]{\left[#1\right]}
+\newcommand{\offf}[1]{\left\{#1\right\}}
+\newcommand{\diff}{\mathrm{d}}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+
+\usepackage{mdframed}
+\mdfdefinestyle{theoremSty}
+{linewidth=0pt, innerleftmargin=1ex, innerrightmargin=1ex, innertopmargin=.1ex, innerbottommargin=1ex, innermargin =+0cm, outermargin =+0cm}
+%{backgroundcolor=yellow!10, 
+
+
+\mdfdefinestyle{DefSty}
+{linewidth=0pt, innerleftmargin=1ex, innerrightmargin=1ex, innertopmargin=.1ex, innerbottommargin=1ex, innermargin =+0cm, outermargin =+0cm}
+%{backgroundcolor=gray!10, 
+\newmdtheoremenv[style=theoremSty]{prop}{Proposition}
+\newmdtheoremenv[style=theoremSty]{corol}{Corollary}
+\newmdtheoremenv[style=theoremSty]{lem}{Lemma}
+\newmdtheoremenv[style=DefSty]{defin}{Definition}
+
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=black, % Optional: change the color of URLs
+    citecolor=black % Optional: change the color of citations
+}
+
+\usepackage{xr-hyper}
+\externaldocument[OA-]{main_Dec2026_OnlineAppendix_JEDC}
+
+
+% JEDC revision based on main_Sep2026_JME.tex (September 2026 submission).
+% Clean manuscript: revision markup is disabled.
+% All main figures use the retained four-driver specification; historical reference comparisons are confined to the Online Appendix.
+\usepackage{etoolbox}
+\newif\ifJEDCchanges
+\JEDCchangesfalse
+\DeclareRobustCommand{\JEDCrev}[1]{{\ifJEDCchanges\color{red}\hypersetup{citecolor=red,linkcolor=red,urlcolor=red}\fi#1}}
+
+
+% Highlight bibliography entries first cited in this revision.
+\makeatletter
+\expandafter\def\csname JEDCnewref@Bekaert_Engstrom_Ermolov_2021\endcsname{1}
+\expandafter\def\csname JEDCnewref@Campbell_Pflueger_Viceira_2020_JEDC\endcsname{1}
+\expandafter\def\csname JEDCnewref@Campbell_Sunderam_Viceira_2017_JEDC\endcsname{1}
+\expandafter\def\csname JEDCnewref@Diebold_Tay_Wallis_1999\endcsname{1}
+\expandafter\def\csname JEDCnewref@Song_2017_JEDC\endcsname{1}
+\expandafter\def\csname JEDCnewref@Engle_2002_DCC_JEDC\endcsname{1}
+\expandafter\def\csname JEDCnewref@Jorda_2005_JEDC\endcsname{1}
+\expandafter\def\csname JEDCnewref@Piffer_Podstawski_2018_JEDC\endcsname{1}
+\AtBeginEnvironment{thebibliography}{%
+  \let\JEDCoriginalbibitem\@lbibitem
+  \def\@lbibitem[#1]#2{%
+    \normalcolor\JEDCoriginalbibitem[#1]{#2}%
+    \ifJEDCchanges\ifcsname JEDCnewref@#2\endcsname\color{red}\fi\fi}}
+\makeatother
+
+\pdfstringdefDisableCommands{\def\JEDCrev#1{#1}}
+\newcommand{\JEDCoalabel}[1]{\ifcsundef{r@#1}{\ifcsdef{r@OA-#1}{\csletcs{r@#1}{r@OA-#1}}{}}{}}
+\AtBeginDocument{\forcsvlist{\JEDCoalabel}{ARG_OA,App:MatrixRepresent,Appendix:Smoothing,ProofProp10,ProofProp11,ProofProp12,ProofProp13,ProofProp14,ProofProp15,ProofProp16,ProofProp17,ProofProp18,ProofProp2,ProofProp20,ProofProp4,ProofProp8,ProofProp9,Useful_propositions,app:ARG,app:JEDC_diagnostics,app:SmoothingDetails,app:covariance_oos,app:external_lp_design,app:kanzig_lp,app:matrixRepresX,app:matrixRepresentDynY,app:matrixRepresentMathcalY,app:moment_parameterization_JEDC,app:piffer_checks,app:piffer_lp,app:reference_diagnostics,app:reference_fit,app:reference_identification,app:retained_estimates,app:retained_fit,app:survey_illustrations,app:survey_information,def:VARG,def:noncenteredGamma,def_mixture,eq:M0M1,eq:Sigmax,eq:Ydynamics,eq:defY,eq:measurIntro,eq:mixture_smoothing_objective,eq:muxPhix,eq:pdfMixture,eq:transitIntro,fig:JEDC_independence,fig:JEDC_thresholds,fig:correlation,fig:factors_Yt,fig:factors_zt,fig:fit_moments_growth,fig:fit_moments_inflation,fig:gdp_high_uncertainty,fig:illustrSmoothing,fig:infl_high_uncertainty,fig:kanzig_lp_gdp_pre_covid,fig:kanzig_lp_inflation,fig:kanzig_lp_inflation_pre_covid,fig:piffer_event_sensitivity,fig:piffer_lp_gdp_pre_covid,fig:piffer_lp_inflation,fig:piffer_lp_inflation_pre_covid,fig:retained_4q,fig:retained_fit_deflator,fig:retained_fit_output,lem:ABCD,prop:3Cum3Moments,prop:3CumulantsLTC,prop:3rd_cumulant_one_period_ahead,prop:4th_cum,prop:4th_cumulant_one_period_ahead,prop:ARG,prop:Cumulants_gamma,prop:Cumulants_z_t+1,prop:Expectation_h_period_ahead,prop:Expectation_one_period_ahead,prop:Properties.Cumulants,prop:Useful_propositions,prop:Varh,prop:Variance_Cum_4th_h_period_ahead,prop:Variance_one_period_ahead,prop:computeLambdas,prop:compute_Ms,prop:linearityCumulants,prop:logLTnoncentered,sub.sec:factors,sub:MHCumulantXt,sub:MHCumulantgeneralAffine,sub:cumulants,sub:extendedY,sub:robustness,tab:JEDC_stagflation,tab:JEDC_tail_summary,tab:covariance_evaluation_gains,tab:covariance_evaluation_scores,tab:distribution.divergence.VaR,tab:kanzig_lp_checks,tab:modelfactors,tab:piffer_dominant_events,tab:retained_moment_comparison,tab:retained_moment_comparison_convergence}}
+
+\hypersetup{hidelinks}
+\begin{document}
+
+
+%====================================
+%====================================
+%====================================
+\def\anonymous{0} % if is equal to 1, then suppress authors' names and acknowledgements
+%====================================
+%====================================
+%====================================
+
+\renewcommand{\today}{\ifcase \month \or January\or February\or March\or %
+April\or May \or June\or July\or August\or September\or October\or November\or %
+December\fi, \number \year} 
+
+\if\anonymous1
+\title[]{Inflation and Growth Risk: Balancing the Scales with Surveys}
+\author{}
+\fi
+
+\if\anonymous0
+\title[]{Inflation and Growth Risk: Balancing the Scales with Surveys}
+\author[]{Sarah Mouabbi}
+\author[]{Jean-Paul Renne}
+\author[]{Adrien Tschopp}
+\thanks{Mouabbi: Banque de France, Economic and International Research, 75049 Paris, France (email: \href{mailto:sarah.mouabbi@banque-france.fr}{sarah.mouabbi@banque-france.fr}); Renne (corresponding author): University of Lausanne, Quartier Chamberonne, CH-1015 Lausanne, Switzerland (email: \href{mailto:jean-paul.renne@unil.ch}{jean-paul.renne@unil.ch}); Tschopp: University of Lausanne (email: \href{mailto:adrien.tschopp@unil.ch}{adrien.tschopp@unil.ch}). The views expressed are those of the authors and should not be interpreted as reflecting those of the Banque de France or the Eurosystem. Previous versions circulated under the title ``The Dynamic Nature of Macroeconomic Risks''. The replication package, coded in R, is available at \href{https://github.com/jrenne/MRT_codes}{jrenne/MRT\_codes}. We thank Michael Bauer, Kenza Benhima, Lena Draeger, Michael Ehrmann, Chad Fulton, Erwan Gautier, Domenico Giannone, Pablo Guerron-Quintana, Stephane Guibaud, Marek Jarocinski, Bartosz Mackowiak, Catalina Martinez Hernandez, Julien Matheron, Elmar Mertens, Krisztina Molnar, Annette Vissing-Jorgensen, and seminar and conference participants at the US Federal Reserve Board, ETH KOF, National Bank of Slovakia, European Stability Mechanism, De Nederlandsche Bank, Bank of England, Banca d'Italia, National Bank of Belgium, European Central Bank, Macro x the Pond, the St. Louis Fed Econometrics Workshop, Padova Macro Talks 2023, Dolomiti Macro Meetings 2023, Annual Villa Research Workshop 2023, the 5th Biennial Conference on Uncertainty, Economic Activity, and Forecasting in a Changing Environment, CFE 2023, ESCB Research Cluster on Monetary Economics 7th Annual Workshop, ESSIM 2024, AMSE-BdF Workshop 2024, 4th Sailing the Macro Workshop, PSE Macro Days 2024, Economics of Risk Workshop, IAAE 2025, ESWC 2025, the 5th Rio-Sao Paulo Workshop of Econometrics and the EEA 2026 for useful comments.} 
+
+\fi
+
+
+\begin{abstract} \normalsize \setstretch{1.15}
+\JEDCrev{We develop an affine dynamic factor model combining realized inflation and GDP growth with the term structure of Survey of Professional Forecasters density moments. Recursive cumulant formulas incorporate time-varying means, variances, and asymmetry, and reconstruct distributions at maturities not observed in every survey. Factors describe statistical components with different persistence. A one-year covariance comparison against VAR--DCC-GARCH favors survey-informed forecasts in mean squared error, including outside annual windows overlapping 2020; most remaining gains reflect marginal variances, and statistical significance is limited. Local projections on OPEC oil-market surprises and an external uncertainty proxy show negative initial responses of GDP's third cumulant, including before Covid. Individual-event checks support the uncertainty-proxy result, while joint deletion of dominant events reduces precision. The framework connects forward-looking survey information to joint-risk measurement and the distributional effects of external news.}
+
+
+
+\begin{footnotesize}
+\vspace{.3cm}
+\noindent \textbf{JEL:} C32, E31, E32, E44.
+
+\vspace{.1cm}
+\noindent \textbf{Keywords:} density forecasts, inflation, output growth, uncertainty, conditional cumulants, tail risk
+
+\vspace{.1cm}
+\noindent \textbf{This version:} \today. \\
+
+\end{footnotesize}
+\end{abstract}
+
+\maketitle
+
+\doublespacing
+\onehalfspacing
+\begin{spacing}{1.7}
+
+%\vspace{.5cm}
+
+\newpage
+
+\input{Inputs/introduction_neutral.tex}
+
+\input{Inputs/data_compact.tex}
+
+\section{Model}\label{sec:model}
+
+In this section, we present our dynamic factor model, featuring time-varying uncertainty and asymmetry, to study the relationship between inflation and the real economy. Our model allows for a trend and cycle decomposition, which enables us to differentiate between transitory and persistent movements in inflation and real activity. Our model jointly estimates the dynamics of realized and expected inflation and GDP growth rates to fit the term structures of first-, second-, and third-order conditional moments. \JEDCrev{We describe the statistical restrictions and normalizations defining the factor representation, followed by the estimation strategy.} 
+
+\subsection{Trend Cycle Model}\label{sub.sec:tc_model}
+
+The quarterly price index and GDP are denoted, respectively, by $P_t$ and $GDP_t$, and their logarithms are denoted by $p_t$ and $gdp_t$. For each of these two variables, we consider a trend-cycle decomposition:
+ \begin{align}
+ p_t &= \log\left(P_t\right) = T_t^{(\pi)} + C_t^{(\pi)} \label{eq:p_TC}\\
+ gdp_t &= \log\left(GDP_t\right) = T_t^{(\Delta y)} + C_t^{(\Delta y)},\label{eq:gdp_TC}
+ %p_t^{(i)} = \log\left(P_t^{(i)}\right) = %T_t^{(i)} + C_t^{(i)}
+ \end{align}
+where the trends ($T_t$) are not covariance-stationary, contrary to the cycle components ($C_t$).\footnote{Unlike a large body of the literature that uses a trend-cycle decomposition for inflation \citep{Stock_Watson_2007,Mertens_2016,Bianchi_Nicolo_Song_2023}, we opt for a trend-cycle decomposition of the logarithm of the price index. We do so to preserve a symmetry between the modeling of the price index and GDP, and their respective SPF forecasts. We can draw a parallel with the definition implied by the forecasts of the SPF, where the GDP growth forecast is defined as $\tilde{y}_{t,t+h} = \log \left(\sum_{i=0}^{3} GDP_{t+h-i} \big/ \sum_{i=0}^{3} GDP_{t+h-4-i}  \right)$, and where the inflation target follows the exact same definition, replacing GDP by the price index $P_t$.}
+ 
+Taking the first differences of $p_t$ and $gdp_t$, we obtain the quarterly inflation ($\pi_{t-1,t}$) and the real output growth ($\Delta y_{t-1,t}$), respectively. Formally:
+ \begin{align}
+    \pi_{t-1,t} &= \Delta T_t^{(\pi)} + C_t^{(\pi)} - C_{t-1}^{(\pi)} \\
+    \Delta y_{t-1,t} &= \Delta T_t^{(\Delta y)} + C_t^{(\Delta y)} - C_{t-1}^{(\Delta y)}. 
+     %p_{t-1,t}^{(i)} &= \Delta T_t^{(i)} + C_t^{(i)} - C_{t-1}^{(i)}.
+ \end{align}
+
+We further assume that the cyclical components and the changes in trends are linear combinations of $m$ covariance-stationary factors collected in a vector $\mathcal{Y}_t = \begin{pmatrix}\mathcal{Y}_{1,t} & \dots & \mathcal{Y}_{m,t}\end{pmatrix}'$.\footnote{This implies in particular that the trend components are integrated of order one.} Factors $\mathcal{Y}_{j,t}$, $j \in \{1, \dots , m \}$, may be common to inflation and GDP growth; formally:
+\begin{eqnarray}
+    \Delta T_t^{(\pi)} = \rho^{(\pi)} + {\boldsymbol{\delta}_T^{(\pi)}}' \mathcal{Y}_t, \quad &\mbox{and}& \quad \Delta T_t^{(\Delta y)} = \rho^{(\Delta y)} + {\boldsymbol{\delta}_T^{(\Delta y)}}' \mathcal{Y}_t \label{eq:Trend}\\
+    C_t^{(\pi)} = {\boldsymbol{\delta}_C^{(\pi)}}' \mathcal{Y}_t \quad  &\mbox{and}&\quad C_t^{(\Delta y)} = {\boldsymbol{\delta}_C^{(\Delta y)}}' \mathcal{Y}_t.\label{eq:Cycle}
+\end{eqnarray}
+
+Together, eqs.~\eqref{eq:p_TC}-\eqref{eq:gdp_TC} and \eqref{eq:Trend}-\eqref{eq:Cycle} imply that quarterly inflation and GDP growth rates are given by:
+\begin{eqnarray}
+   \pi_{t-1,t} &=& \rho^{(\pi)} + {\boldsymbol{\delta}_T^{(\pi)}}' \mathcal{Y}_t + {\boldsymbol{\delta}_C^{(\pi)}}' (\mathcal{Y}_t - \mathcal{Y}_{t-1}) \label{eq:pi_delta}\\
+   \Delta y_{t-1,t} &=& \rho^{(\Delta y)} + {\boldsymbol{\delta}_T^{(\Delta y)}}' \mathcal{Y}_t + {\boldsymbol{\delta}_C^{(\Delta y)}}' (\mathcal{Y}_t - \mathcal{Y}_{t-1}).\label{eq:dy_delta}
+\end{eqnarray}
+If  $\mathbb{E}(\mathcal{Y}_t)=0$, which is the case in the context of the process presented in Subsection~\ref{sub.sec:dynamic_y}, we have $\mathbb{E}(\pi_{t-1,t})= \rho^{(\pi)}$ and $\mathbb{E}(\Delta y_{t-1,t})=\rho^{(\Delta y)}$.
+
+The variables $\pi_{t-1,t}$ and $\Delta y_{t-1,t}$ can be regarded as fundamental growth rates that allow the approximate reconstruction of any other growth rate for inflation and real output. Consider, for instance, the logarithmic annual inflation rate $\pi_{t-4,t} := \log P_t/P_{t-4}$. It is easily seen that it is given by:
+\begin{equation}\label{eq:yoyInflation}
+   \pi_{t-4,t} = 
+   p_t - p_{t-4} = \pi_{t-4,t-3} + \pi_{t-3,t-2} + \pi_{t-2,t-1} + \pi_{t-1,t}.
+\end{equation}
+
+Turn to GDP growth rates. The US SPF GDP forecasts are defined in terms of growth in annual-average GDP, that is,
+\begin{equation}\label{eq:GDPtilde}
+\Delta \widetilde{y}_{t-4,t}
+:=
+\log\left(\frac{ \widetilde{GDP}_t }{ \widetilde{GDP}_{t-4} } \right),
+\quad \mbox{where}\quad
+\widetilde{GDP}_t = \frac{1}{4}\sum_{i=0}^{3}GDP_{t-i}.
+\end{equation}
+In the state-space representation, we use the four-quarter log growth rate as the fundamental object. It is expressed as an exact linear combination of the lags of $\Delta y_{t-1,t}$:
+\begin{equation}\label{eq:GDPfourq}
+ \Delta y_{t-4,t} = 
+   gdp_t - gdp_{t-4} = \Delta y_{t-4,t-3} + \Delta y_{t-3,t-2} + \Delta y_{t-2,t-1} + \Delta y_{t-1,t}.
+\end{equation}
+The SPF-style annual-average object in \eqref{eq:GDPtilde} is then approximated in the measurement equations by averaging the corresponding four adjacent four-quarter growth rates, as detailed in Online Appendix~\ref{sub:extendedY}.
+
+\subsection{Dynamics of the state vector}\label{sub.sec:dynamic_y} 
+
+The dynamics of $\mathcal{Y}_t$ takes the form of a vector autoregressive process that is affected by $q$ non-negative exogenous factors stacked in vector $\mathbf{z}_t = \begin{pmatrix}z_{1,t} & \hdots & z_{q,t}\end{pmatrix}'$. Conditional on the histories $\underline{\mathcal{Y}_{t-1}}$ and $\underline{\mathbf{z}_t}$, its dynamics are:
+\begin{equation}\label{eq:mathcalYdynamics}
+\mathcal{Y}_t = \boldsymbol{\Phi}_{\mathcal{Y}} \mathcal{Y}_{t-1} + \boldsymbol{\Theta}_{\mathcal{Y}}(\mathbf{z}_t - \bar{\mathbf{z}}) + \mbox{diag}\left(\sqrt{\boldsymbol{\Gamma}_{\mathcal{Y},0} + \boldsymbol{\Gamma}_{\mathcal{Y},1}'\mathbf{z}_t}\right)\boldsymbol{\varepsilon}_{\mathcal{Y},t}, \quad \boldsymbol{\varepsilon}_{\mathcal{Y},t} \sim\,i.i.d.\, \mathcal{N}(\mathbf{0}_{m \times 1},\,\mathbf{Id}_{m}),
+\end{equation}
+where $\mbox{diag}(x)$ denotes a diagonal matrix whose diagonal entries are the components of vector $x$, and where $\bar{\mathbf{z}}$ is the unconditional mean of $\mathbf{z}_t$, $\boldsymbol{\Gamma}_{\mathcal{Y},0}$ is a $m \times 1$ vector and $\boldsymbol{\Gamma}_{\mathcal{Y},1}$ is a $m \times q$ matrix ($m$ is the dimension of $\mathcal{Y}_t$).
+
+We stress that the conditional and unconditional distributions of the components of \(\mathcal{Y}_t\) are symmetric when the matrix \(\boldsymbol{\Theta}_{\mathcal{Y}}\) is null because \(\boldsymbol{\varepsilon}_{\mathcal{Y},t}\) follows a symmetric (Gaussian) distribution. In contrast, if the factors \(\mathbf{z}_t\) exhibit asymmetric conditional distributions and \(\boldsymbol{\Theta}_{\mathcal{Y}}\) is non-null, then asymmetry will be present in the distributions of the components of \(\mathcal{Y}_t\).
+
+We close the model by defining the dynamics of $\mathbf{z}_t$. Conditionally on $\underline{\mathbf{z}_{t-1}}$, the different components of $\mathbf{z}_t$ are assumed to be independent and drawn from non-centered Gamma distributions:
+\begin{equation}\label{eq:ARGprocess}
+z_{i,t}|\underline{\mathbf{z}_{t-1}} \sim \gamma_{\nu_i}(\boldsymbol{\varphi}_i' \mathbf{z}_{t-1}, \mu_i),\quad i=1,\hdots,q.
+\end{equation}
+Hence, $\mathbf{z}_t$ follows a multivariate $ARG_{\boldsymbol{\nu}}(\boldsymbol{\varphi}, \boldsymbol{\mu})$ process \citep[e.g.,][]{Gourieroux_Jasiak_2006,Le_Singleton_Dai_2010,Monfort_Pegoraro_Renne_Roussellet_2017} where $\boldsymbol{\nu} = \begin{pmatrix}\nu_1 & \dots & \nu_q\end{pmatrix}'$, $\boldsymbol{\mu} = \begin{pmatrix}\mu_1 & \dots & \mu_q\end{pmatrix}'$, and $\boldsymbol{\varphi} = \begin{pmatrix}\boldsymbol{\varphi}_1 & \dots & \boldsymbol{\varphi}_q\end{pmatrix}$. In that situation, the dynamics of $\mathbf{z}_t$ admits the following (semi-strong) vector autoregressive representation:
+\begin{equation}\label{eq:zVAR}
+    \mathbf{z}_t = \boldsymbol{\mu}_z + \boldsymbol{\Phi}_z \mathbf{z}_{t-1} + \mbox{diag}\left(\sqrt{\boldsymbol{\Gamma}_{z,0} + \boldsymbol{\Gamma}_{z,1}'\mathbf{z}_{t-1}}\right)\boldsymbol{\varepsilon}_{z,t}, 
+\end{equation}
+where $\boldsymbol{\varepsilon}_{z,t}$ is a martingale difference sequence whose covariance, conditional on $\underline{\mathbf{z}_t}$, is the identity matrix, and where $\boldsymbol{\mu}_z$, $\boldsymbol{\Phi}_z$, $\boldsymbol{\Gamma}_{z,0}$ and $\boldsymbol{\Gamma}_{z,1}$ are matrices depending on $\boldsymbol{\nu}$, $\boldsymbol{\varphi}$, and $\boldsymbol{\mu}$  (see Proposition~\ref{prop:ARG}).
+
+In our model, the state vector is $\mathbf{X}_t=\begin{pmatrix}\mathbf{Y}_t' & \mathbf{z}_t'\end{pmatrix}'$, where $\mathbf{Y}_t$ is an $n$-dimensional vector stacked with $\mathcal{Y}_t$ and lagged values of $\pi_{t-1,t}$ and $\Delta y_t$. Lagged values of $\pi_{t-1,t}$ and $\Delta y_{t-1,t}$ are added to ensure that the year-on-year growth rate of GDP and the price index are affine functions of $\mathbf{X}_t$. This facilitates the writing of the measurement equations of the state-space model used at the estimation stage (see Online Appendix~\ref{sub:extendedY} for more details).
+
+We show in Online Appendix~\ref{app:matrixRepresX} that, in this context, $\mathbf{X}_t$ admits the following (semi-strong) vector autoregressive dynamics:
+\begin{align}\label{eq:X}
+    \mathbf{X}_t = \begin{pmatrix}
+\mathbf{Y}_t  \\
+\mathbf{z}_t 
+\end{pmatrix} = \boldsymbol{\mu}_X + \boldsymbol{\Phi}_X
+\mathbf{X}_{t-1}
++ \boldsymbol{\Sigma}_X(\mathbf{z}_{t-1})\boldsymbol{\varepsilon}_{X,t},
+\end{align}
+where $\boldsymbol{\varepsilon}_{X,t}$ is a $(n + q)$-dimensional unit-variance martingale difference sequence.
+
+The heteroskedastic nature of the process for \(\mathbf{X}_t\) results from the dependence of \(\boldsymbol{\Sigma}_X\) on \(\mathbf{z}_{t-1}\). Within this framework, the conditional higher-order moments of \(\mathbf{X}_t\) are also influenced by \(\mathbf{z}_t\). Notice that while $\boldsymbol{\varepsilon}_{X,t}$ is a martingale difference sequence, its distribution, conditional on $\underline{\mathbf{X}_{t-1}}=\{\mathbf{Y}_{t-1},\mathbf{z}_{t-1},\mathbf{Y}_{t-2},\mathbf{z}_{t-2},\dots\}$, depends on $\mathbf{z}_{t-1}$. In particular, as shown in Online Appendix~\ref{sub:MHCumulantXt}, the conditional mean of $\mathbf{X}_{t+h}$ is affine in $\mathbf X_t$, while its second- to fourth-order conditional cumulants are affine in $\mathbf z_t$. %Note however that the (conditional and unconditional) skewnesses of inflation and GDP growth is non-zero only if $\Theta$ is non-zero. Indeed, if all the entries of $\Theta$ are null, then the conditional and unconditional distributions of $\mathcal{Y}_t$ are symmetrical---since the innovation, which is therefore also the case for $\pi_{t-1,t}$ and $\Delta y_{t-1,t}$.
+
+\input{Inputs/model_spec_compact.tex}
+
+\input{Inputs/estimation_compact.tex}
+
+\input{Inputs/results_compact.tex}
+
+\input{Inputs/conclusion_neutral.tex}
+
+\newpage
+
+\appendix
+\numberwithin{equation}{section}
+\counterwithin{table}{section}
+\counterwithin{prop}{section}
+\begin{spacing}{1.2}
+\small
+\input{Inputs/main_principal_appendices.tex}
+\end{spacing}
+\normalsize
+\clearpage
+
+\bibliographystyle{apalike}
+\JEDCrev{\bibliography{references_MRT,references_JEDC_additions}} 
+
+\newpage
+ 
+\end{spacing}
+\end{document}

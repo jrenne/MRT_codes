@@ -1,0 +1,13 @@
+Spécification retenue : persistance de Y4 fixée
+
+Phi.Y.r16 = 0.9999 ; exclu de l'optimisation.
+22 autres paramètres libres ; ordre rho3 <= rho4 conservé pour les facteurs échangeables.
+Source : results/US/deflator_calendar/no_z5_convergence_20261127/converged_boundary/fit.rds
+Critère : 2466971.8698702
+Filtre : historical ; contraintes : three ; variances : stationary
+Déflateur, 5Q–8Q, signes des delta libres, pénalité PIB continue ; 4Q hors estimation.
+Les reprises héritent du paramètre fixé et utilisent 22 paramètres libres.
+Essai sans z5 : Y3 et Y4 ont des innovations gaussiennes à variance constante.
+Les dérivées et une éventuelle inférence sont conditionnelles à cette valeur fixée.
+La convergence et les écarts-types ne sont pas validés par la fixation du paramètre.
+Adoption seulement : aucune nouvelle optimisation.

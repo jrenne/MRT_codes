@@ -1,0 +1,2 @@
+# Preserve byte-identical inputs and their SHA256 fingerprints on every OS.
+* -text

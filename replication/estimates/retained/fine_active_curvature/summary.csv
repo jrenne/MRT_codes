@@ -1,0 +1,3 @@
+"step","minimum_eigenvalue","maximum_eigenvalue","negative_eigenvalues","clipping_changes","relative_difference","largest_probe_gain"
+1e-05,0.605855634224432,3.49700871167463,0,0,NA,2.86945578409359e-10
+5e-06,0.633731314626433,3.52008843155001,0,0,0.0238789236813003,2.85353962681256e-10

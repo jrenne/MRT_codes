@@ -1,0 +1,684 @@
+{
+  "fit_md5": "bcefbc9ed535067dd46807950fabafb2",
+  "estimated_parameters": 22,
+  "gamma_drivers": 4,
+  "inventory": [
+    {
+      "document": "main_Dec2026_JEDC",
+      "kind": "figure",
+      "labels": [
+        "fig:retained_fit"
+      ],
+      "origins": [
+        "retained full-sample 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": [
+        {
+          "path": "Figures_JEDC/retained_fit_main.pdf",
+          "sha256": "ef075cc37e889f79b630f3bef93bbe7a9ba4459419b247e07542891fe8fcb5b5"
+        }
+      ]
+    },
+    {
+      "document": "main_Dec2026_JEDC",
+      "kind": "figure",
+      "labels": [
+        "fig:retained_densities",
+        "fig:GDPdistri",
+        "fig:Infldistri"
+      ],
+      "origins": [
+        "retained full-sample 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": [
+        {
+          "path": "Figures_JEDC/retained_density_main.pdf",
+          "sha256": "fd3f7cd32676c8a8503f5b07e8ebee9aa4a1ba7ad00be547599c05d8edd6dd00"
+        }
+      ]
+    },
+    {
+      "document": "main_Dec2026_JEDC",
+      "kind": "figure",
+      "labels": [
+        "fig:trend_cycle_growth"
+      ],
+      "origins": [
+        "retained full-sample 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": [
+        {
+          "path": "Figures_JEDC/retained_trend_cycle.pdf",
+          "sha256": "a7c4c6f8446168dee52d607dc0f8b18ec64d1571cf81ca55af68a54e6d50c4c0"
+        }
+      ]
+    },
+    {
+      "document": "main_Dec2026_JEDC",
+      "kind": "figure",
+      "labels": [
+        "fig:proba_stagflation"
+      ],
+      "origins": [
+        "retained full-sample 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": [
+        {
+          "path": "Figures_JEDC/stagflation_main_gray.pdf",
+          "sha256": "7df461e01a792c89938bee9579c8d422c78937a8708dd595e794a7e0de05ac5a"
+        }
+      ]
+    },
+    {
+      "document": "main_Dec2026_JEDC",
+      "kind": "figure",
+      "labels": [
+        "fig:kanzig_lp_gdp"
+      ],
+      "origins": [
+        "filtered states of retained full-sample 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": [
+        {
+          "path": "Figures_JEDC/kanzig_lp_gdp.pdf",
+          "sha256": "c275abba05886e4e741522eccac368e69fe49b7668d4a8333d9c492780e8890c"
+        }
+      ]
+    },
+    {
+      "document": "main_Dec2026_JEDC",
+      "kind": "figure",
+      "labels": [
+        "fig:piffer_lp_gdp"
+      ],
+      "origins": [
+        "filtered states of retained full-sample 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": [
+        {
+          "path": "Figures_JEDC/piffer_lp_gdp.pdf",
+          "sha256": "5c6b23764ede0b4b5830d5483e1ea60e18a349d5b7973bbf2b4a8f6404a1f01c"
+        }
+      ]
+    },
+    {
+      "document": "main_Dec2026_JEDC",
+      "kind": "table",
+      "labels": [
+        "tab:retained_parameters"
+      ],
+      "origins": [
+        "retained 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": []
+    },
+    {
+      "document": "main_Dec2026_JEDC",
+      "kind": "table",
+      "labels": [
+        "tab:standardized_loadings"
+      ],
+      "origins": [
+        "retained 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": []
+    },
+    {
+      "document": "main_Dec2026_JEDC",
+      "kind": "figure",
+      "labels": [
+        "fig:exterior_bin_adjustment"
+      ],
+      "origins": [
+        "schematic illustration of mixture smoothing; no estimated dynamic model"
+      ],
+      "assets": []
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "figure",
+      "labels": [
+        "fig:illustrSmoothing"
+      ],
+      "origins": [
+        "schematic illustration of mixture smoothing; no estimated dynamic model"
+      ],
+      "assets": []
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "figure",
+      "labels": [
+        "fig:gdp_high_uncertainty"
+      ],
+      "origins": [
+        "SPF histograms and fixed Gaussian-mixture interpolation; no dynamic-model estimate"
+      ],
+      "assets": [
+        {
+          "path": "Figures_JEDC/survey_density_gdp_low.pdf",
+          "sha256": "21ef8d9e5b3b5d356175ba6b4a4be7f1a76365a8854191fa383db1ea41a194a6"
+        },
+        {
+          "path": "Figures_JEDC/survey_density_gdp_high.pdf",
+          "sha256": "cd46152581e8a9d6058502be46d6a5339c7675e5905f8cc49523e9014a0c7400"
+        }
+      ]
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "figure",
+      "labels": [
+        "fig:infl_high_uncertainty"
+      ],
+      "origins": [
+        "SPF histograms and fixed Gaussian-mixture interpolation; no dynamic-model estimate"
+      ],
+      "assets": [
+        {
+          "path": "Figures_JEDC/survey_density_deflator_low.pdf",
+          "sha256": "54573d298af38d645ecbf276861eb3f76da61029a1b0c5559a3ba9ffc7aea8c4"
+        },
+        {
+          "path": "Figures_JEDC/survey_density_deflator_high.pdf",
+          "sha256": "e951717de8fcf2f384f2371195a3b4a3af08ebc794d5a6d5f12978b6533e6c95"
+        }
+      ]
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "figure",
+      "labels": [
+        "fig:retained_fit_deflator"
+      ],
+      "origins": [
+        "retained full-sample 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": [
+        {
+          "path": "Figures_JEDC/retained_fit_deflator.pdf",
+          "sha256": "fb4c40e1df3626ba6a125d4c44d6bcad7fb738bfe69259beddef6a69e4383e6b"
+        }
+      ]
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "figure",
+      "labels": [],
+      "origins": [
+        "retained full-sample 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": [
+        {
+          "path": "Figures_JEDC/retained_fit_deflator_continued.pdf",
+          "sha256": "a4060d23d8311e1fc32e953f4c4ed9ca707ec81c7b55522d76e818dba14155f3"
+        }
+      ]
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "figure",
+      "labels": [
+        "fig:retained_fit_output"
+      ],
+      "origins": [
+        "retained full-sample 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": [
+        {
+          "path": "Figures_JEDC/retained_fit_output.pdf",
+          "sha256": "1414c8b2a085ce5a21842bec5e20573dd22b93784ae42e0e49ca6dbd7001334f"
+        }
+      ]
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "figure",
+      "labels": [],
+      "origins": [
+        "retained full-sample 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": [
+        {
+          "path": "Figures_JEDC/retained_fit_output_continued.pdf",
+          "sha256": "d824fc49cf359df1454efe8ec6e816e939e649e3c6298c749069b0eb5f718317"
+        }
+      ]
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "figure",
+      "labels": [
+        "fig:retained_4q"
+      ],
+      "origins": [
+        "retained full-sample 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": [
+        {
+          "path": "Figures_JEDC/retained_fit_4q.pdf",
+          "sha256": "f3d65ff96a88275b577e4e40dd7bfd5e3a93aa61c724728b6f59f2d012909720"
+        }
+      ]
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "table",
+      "labels": [
+        "tab:modelfactors"
+      ],
+      "origins": [
+        "retained 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": []
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "figure",
+      "labels": [
+        "fig:factors_Yt"
+      ],
+      "origins": [
+        "retained full-sample 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": [
+        {
+          "path": "Figures_JEDC/retained_Y_factors.pdf",
+          "sha256": "0e4004f1498913105c065bc330cf4e3ff167df19b4eeefcd757fc50fbfe383bf"
+        }
+      ]
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "figure",
+      "labels": [
+        "fig:factors_zt"
+      ],
+      "origins": [
+        "retained full-sample 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": [
+        {
+          "path": "Figures_JEDC/retained_z_factors.pdf",
+          "sha256": "06408dce6c531a51af084061f017933753ec8893f97af268c4ecd94be5239079"
+        }
+      ]
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "figure",
+      "labels": [
+        "fig:fit_moments_growth"
+      ],
+      "origins": [
+        "retained full-sample 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": [
+        {
+          "path": "Figures_JEDC/retained_moment_skewness_gdp.pdf",
+          "sha256": "aa03834a71a307bfaa03fa63b6e10ddea689b5201c4f74a18da0a70dd093eb17"
+        }
+      ]
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "figure",
+      "labels": [
+        "fig:fit_moments_inflation"
+      ],
+      "origins": [
+        "retained full-sample 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": [
+        {
+          "path": "Figures_JEDC/retained_moment_skewness_deflator.pdf",
+          "sha256": "8cb494b8e61fd93d1074088c88197a28d0d3ee2eea7b973a21e328f13247f4b3"
+        }
+      ]
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "figure",
+      "labels": [
+        "fig:correlation"
+      ],
+      "origins": [
+        "retained full-sample 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": [
+        {
+          "path": "Figures_JEDC/retained_correlations_gray.pdf",
+          "sha256": "967594793db822c6b24b6f1be233c0cb04d56dd06f7eb26a3adc9bab25943de8"
+        }
+      ]
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "table",
+      "labels": [
+        "tab:retained_moment_comparison_convergence"
+      ],
+      "origins": [
+        "new two-/three-/four-moment estimates of the retained four-driver architecture"
+      ],
+      "assets": []
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "table",
+      "labels": [
+        "tab:JEDC_tail_summary",
+        "tab:retained_moment_comparison"
+      ],
+      "origins": [
+        "new two-/three-/four-moment estimates of the retained four-driver architecture"
+      ],
+      "assets": []
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "table",
+      "labels": [
+        "tab:distribution.divergence.VaR"
+      ],
+      "origins": [
+        "new two-/three-/four-moment estimates of the retained four-driver architecture"
+      ],
+      "assets": []
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "table",
+      "labels": [
+        "tab:distribution.divergence.VaR (continued)"
+      ],
+      "origins": [
+        "new two-/three-/four-moment estimates of the retained four-driver architecture"
+      ],
+      "assets": []
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "table",
+      "labels": [
+        "tab:JEDC_stagflation"
+      ],
+      "origins": [
+        "retained 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": []
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "figure",
+      "labels": [
+        "fig:JEDC_independence"
+      ],
+      "origins": [
+        "retained full-sample 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": [
+        {
+          "path": "Figures_JEDC/stagflation_independence_JEDC.pdf",
+          "sha256": "85cf9e0fd063cd311cc33c82965a10f43a28c138a4cb0033935f311bc777d003"
+        }
+      ]
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "figure",
+      "labels": [
+        "fig:JEDC_thresholds"
+      ],
+      "origins": [
+        "retained full-sample 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": [
+        {
+          "path": "Figures_JEDC/stagflation_thresholds_JEDC.pdf",
+          "sha256": "e8192caa4f29d16d7bd78c43718cfcf5a66f10e08c20a9986d0bcdc823bb7f89"
+        }
+      ]
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "table",
+      "labels": [
+        "tab:covariance_evaluation_scores"
+      ],
+      "origins": [
+        "same 22-parameter four-driver architecture, parameters estimated through 2006"
+      ],
+      "assets": []
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "table",
+      "labels": [
+        "tab:covariance_evaluation_gains"
+      ],
+      "origins": [
+        "same 22-parameter four-driver architecture, parameters estimated through 2006"
+      ],
+      "assets": []
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "figure",
+      "labels": [
+        "fig:kanzig_lp_inflation"
+      ],
+      "origins": [
+        "filtered states of retained full-sample 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": [
+        {
+          "path": "Figures_JEDC/kanzig_lp_inflation.pdf",
+          "sha256": "0b29572c9c72f2621e40e8ffa9b96304c7cf6de462c920dac4f18cebb2f57f43"
+        }
+      ]
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "table",
+      "labels": [
+        "tab:kanzig_lp_checks"
+      ],
+      "origins": [
+        "external-shock diagnostics, retained filtered states"
+      ],
+      "assets": []
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "figure",
+      "labels": [
+        "fig:kanzig_lp_gdp_pre_covid"
+      ],
+      "origins": [
+        "filtered states of retained full-sample 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": [
+        {
+          "path": "Figures_JEDC/kanzig_lp_gdp_pre_covid.pdf",
+          "sha256": "812891257b6a0d064e63b4f53f226181c8f5c330fb8712230b562dc1b7dcfab4"
+        }
+      ]
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "figure",
+      "labels": [
+        "fig:kanzig_lp_inflation_pre_covid"
+      ],
+      "origins": [
+        "filtered states of retained full-sample 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": [
+        {
+          "path": "Figures_JEDC/kanzig_lp_inflation_pre_covid.pdf",
+          "sha256": "894e7c7c78c985e7a99a5c41b5d1ead07bdee59b40ab3af3084ed78beae4db24"
+        }
+      ]
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "figure",
+      "labels": [
+        "fig:piffer_lp_inflation"
+      ],
+      "origins": [
+        "filtered states of retained full-sample 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": [
+        {
+          "path": "Figures_JEDC/piffer_lp_inflation.pdf",
+          "sha256": "95b300499c0706da21efd77be8047dbaf45ea282c189551d3b9655acad929f50"
+        }
+      ]
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "table",
+      "labels": [
+        "tab:piffer_dominant_events"
+      ],
+      "origins": [
+        "external-shock diagnostics, retained filtered states"
+      ],
+      "assets": []
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "figure",
+      "labels": [
+        "fig:piffer_lp_gdp_pre_covid"
+      ],
+      "origins": [
+        "filtered states of retained full-sample 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": [
+        {
+          "path": "Figures_JEDC/piffer_lp_gdp_pre_covid.pdf",
+          "sha256": "20f31fab5ff9920d4e4e37ae484b1ed78e79635f08060092e85e9bccbd24c46c"
+        }
+      ]
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "figure",
+      "labels": [
+        "fig:piffer_lp_inflation_pre_covid"
+      ],
+      "origins": [
+        "filtered states of retained full-sample 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": [
+        {
+          "path": "Figures_JEDC/piffer_lp_inflation_pre_covid.pdf",
+          "sha256": "63dd03dd3e1047993752b11907ed9e3c7c87ca3605091572daf97019187f551d"
+        }
+      ]
+    },
+    {
+      "document": "main_Dec2026_OnlineAppendix_JEDC",
+      "kind": "figure",
+      "labels": [
+        "fig:piffer_event_sensitivity"
+      ],
+      "origins": [
+        "filtered states of retained full-sample 22-parameter fit bcefbc9ed535067dd46807950fabafb2"
+      ],
+      "assets": [
+        {
+          "path": "Figures_JEDC/piffer_lp_event_sensitivity.pdf",
+          "sha256": "c29dc4ab007a9c76eacccac510376586bc0cd8ec26a71376206eedcb0e8cb0f8"
+        }
+      ]
+    }
+  ],
+  "unique_pdf_figures_verified_grayscale": 29,
+  "live_source_sha256": {
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Inputs/introduction_neutral.tex": "b7ab37ee0bdb61971b370604f2c5741e95ad72e626dde9c45b1a6f60a4c33f15",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Inputs/data_compact.tex": "e9540c904dc8c4db4321bee3cae96c49a23be7e148cbc03c3769b06614ba6d32",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Inputs/model_spec_compact.tex": "598da14947ee8dc4b112335f9788c8a10f3edeca1ec5bc8ff94e4ae00736cd0a",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Inputs/estimation_compact.tex": "016220780e570da5c1bc71af6b80a092b16bfe13e727e76feed21d4ae62c7231",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Inputs/results_compact.tex": "db5847c61f709618023fd941da7116e24304dffaa8208db00e9e7a93c7635ce0",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Inputs/covariance_evaluation_main.tex": "ba3a8b40afa0b6d70de6341fa43856a9a2c7acdc2e337d8369366c66d8e8b954",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Inputs/kanzig_lp_main.tex": "635365d6b5249798c172dc9fb06da9258ba95a58d5667ad17f00a69d0887f076",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Inputs/piffer_lp_main.tex": "8a0cce1738fdaf2e95488613004c79a3239cf3686f21b9304dcd9cded7284d25",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Inputs/conclusion_neutral.tex": "ab636ed013b535237da3dd8f2898116e4660f79073cec2ff01cdb22ae51682b1",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Inputs/main_principal_appendices.tex": "7e171e556918863fb56fe82a4202e35bde69af2d202cc4263cf7aad9b032d743",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Inputs/principal_cumulant_proofs.tex": "a41a4ab827666a51eba3c23aa2e360b54abae565c2433b8faeee92cf6100589a",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Inputs/propositions/prop_Expectation.tex": "08e7ba9d6d344ef0acc07ac1ae649296a5b7cc7cfb0dba4d36cbe73d6c6fb94f",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Inputs/propositions/prop_Variance.tex": "98445cabc351314b181c1707611d59a0daa900efe20362fc49251643530fbcf1",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Inputs/propositions/prop_3rd_cum.tex": "3a3686e7813074ff3bdd9f237aba531b49df1af71f8dc7092b0ff9d0c1931ba0",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Tables/retained_parameters_compact.tex": "bd190b1a37f0203bdde8854f9b9a4fd4b7cfd1c4eed507ffcf3327d18a1975dd",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Tables/retained_standardized_loadings.tex": "2992e67b104e1c815c54731541128ab7878bf0ab008979c20fff15f376940126",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Inputs/main_exterior_bins_appendix.tex": "b019a77e9bd2a736c59d57cfd867b19751043af026b1d5c1c6bcf96346a4d0cd",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Inputs/figure_exterior_bins_main.tex": "0787da5d03434e5379d0f679eef1d3f94a00b4ddfe3103a16091ef6201d4c3ae",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Inputs/oa_consolidated_technical.tex": "143f2851f58296425c005a53e16a68a0a63183f7bf239fb0ef8e82e34fdc252f",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Overleaf/MRT Project/Inputs/propositions/prop_Cumulants_gamma.tex": "03e9788b535b0ffd8ca90768138b95e265a647a919fee256025dd12d1609ff45",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Overleaf/MRT Project/Inputs/propositions/prop_Cumulants_z_tp1.tex": "00c5e131d2adc2971263997281e784052659b5cc1604da8ecfe7aebea9c367fd",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Inputs/propositions/prop_4th_cum_consolidated.tex": "94c82e89b861de7e9e6e625c041dd38a404d71b3e7ceeb3b59137c5788a66479",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Overleaf/MRT Project/Inputs/propositions/prop_Expectation_h_period_ahead.tex": "047efbf653393669556ea0634cca603e38fb373f2134fab88f75bfc6baa91c40",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Overleaf/MRT Project/Inputs/propositions/prop_Variance_one_period_ahead.tex": "a4e68645101a17f02db6ae5925d6df6e9f1101cb934530c20ebc74b8691f51ab",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Overleaf/MRT Project/Inputs/propositions/prop_3rd_cumulant_one_period_ahead.tex": "6a0271cd5e4be41d695560a6350371a23ac8bb5cd1b63f69782d713a93bc5bf8",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Overleaf/MRT Project/Inputs/propositions/prop_4th_cumulant_one_period_ahead.tex": "bd30cc2b6356fedb92edbbe2b03221c6aae226dd62e1618633a755c17738eab0",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Overleaf/MRT Project/Inputs/propositions/lem_ABCD.tex": "21557d66544a9f3bf83379f5c877da7e75ce52de0968f3fe2422bf4c7b96fdc9",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Overleaf/MRT Project/Inputs/propositions/prop_computeLambdas.tex": "cbd9566b32c92048c4d6ac0558f694b3e401867c2faa77a9d74b517f12101464",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Overleaf/MRT Project/Inputs/propositions/prop_Varh.tex": "ee0581184cc7bea914f32987fb0abed4398ce394bae3f888314c80663e0b7c42",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Inputs/propositions/prop_compute_Ms_consolidated.tex": "a7425ed99a868cdc6f44cabfbfcb8d230323d05ee6c67a85b2a87d83bd551895",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Overleaf/MRT Project/Inputs/propositions/prop_Variance_Cum_4th_h_period_ahead.tex": "c50edd3acf1cb3ea83f2a0aeb9b98f7b6d6da757fce5f8906bd500d3c5bc483a",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Inputs/oa_consolidated_diagnostics.tex": "fb5c8a82b914b511d737e858f39d29444183fdeb6443e25bc760abe30b5f3066",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Tables/retained_moment_comparison.tex": "52466a26f54517c43b06014a177eda30a211dd10c5290ff113b8aa284a25846f",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Tables/retained_stagflation_summary.tex": "457ccaf63bc193eb512f9629f04cccd6d5349815376b2942d2ec1948e9f27e91",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Inputs/covariance_evaluation_appendix.tex": "86d12bdc1e7918377f41623e1a20d0d6517f3c8342d5510d9df87dabb87b84a3",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Tables/covariance_evaluation_scores.tex": "1d20c2f27a2cfc875a4aecfc879cd43577ea10dc243d043723d69213432c9a74",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Tables/covariance_evaluation_gains.tex": "bd9fc276892146c127f05c70f4b8deceab67b21056e59859334735d62719e4b3",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Inputs/kanzig_lp_appendix.tex": "24e55a4f17139c94e03662b6723b81b9b47c418befc81725206b14162f832142",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Tables/kanzig_lp_robustness.tex": "1842c86d5b6b77819c3252e536b11576c6bff11d4a0e53c582ab577b2641d730",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Inputs/piffer_lp_appendix.tex": "587b5ef9f3357138b681827ef4e3613573b4ec40905acf2fb3c8602d41193565",
+    "/Users/jrenne/Library/CloudStorage/Dropbox/Research/Indicator/MRT/Submission/JEDC/revision/Tables/piffer_lp_dominant_events.tex": "68651b6af880b32dad99f5b7be4002754420c28cc73b86ab961b12e76c8a3fcb"
+  },
+  "density_inversions_checked": 16,
+  "max_density_cumulant_error": 9.41634131779168e-11,
+  "model_source_checks": [
+    {
+      "exercise": "main",
+      "path": "MRT_codes/results/US/deflator_calendar/no_z5_convergence_20261127/converged_boundary/fit.rds",
+      "md5": "bcefbc9ed535067dd46807950fabafb2",
+      "parameters": "22",
+      "gamma_drivers": "4",
+      "sample_end": "2026-10-15"
+    },
+    {
+      "exercise": "kanzig",
+      "path": "MRT_codes/results/US/deflator_calendar/no_z5_convergence_20261127/converged_boundary/fit.rds",
+      "md5": "bcefbc9ed535067dd46807950fabafb2",
+      "parameters": "22",
+      "gamma_drivers": "4",
+      "sample_end": "2026-10-15"
+    },
+    {
+      "exercise": "piffer",
+      "path": "MRT_codes/results/US/deflator_calendar/no_z5_convergence_20261127/converged_boundary/fit.rds",
+      "md5": "bcefbc9ed535067dd46807950fabafb2",
+      "parameters": "22",
+      "gamma_drivers": "4",
+      "sample_end": "2026-10-15"
+    },
+    {
+      "exercise": "dcc_pre2007",
+      "path": "MRT_codes/results/US/deflator_calendar/dcc_covariance_oos_20261127/two_boundary_confirmation_1/fit.rds",
+      "md5": "7e816dadb5e86605d4c64419ec3cef95",
+      "parameters": "22",
+      "gamma_drivers": "4",
+      "sample_end": "2006-10-15"
+    }
+  ],
+  "moment_comparisons": "new 22-parameter variants; two/four-moment fits exploratory, not convergence-certified",
+  "fourth_cumulants_independently_checked_against_fourier": 16,
+  "term_premium_figure_absent": true,
+  "historical_five_driver_empirical_assets_absent": true
+}

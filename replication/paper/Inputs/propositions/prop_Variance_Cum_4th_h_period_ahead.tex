@@ -1,0 +1,14 @@
+\begin{prop} \label{prop:Variance_Cum_4th_h_period_ahead}
+
+In the context of the model defined in Section~\ref{sec:model}, the expectation and the variance of the fourth conditional cumulant of $\mathbf{X}_t$ are such that:
+\begin{align*}
+\mathbb{E}\bigg(\mu_{4,t}\left(\sum_{i=1}^h \boldsymbol{\gamma}_i'\mathbf{X}_{t+i}\right)\bigg) &= \dddot{\alpha}_h(\boldsymbol{\gamma}_1,\dots,\boldsymbol{\gamma}_h) + \dddot{\boldsymbol{\beta}}_h(\boldsymbol{\gamma}_1,\dots,\boldsymbol{\gamma}_h)'\mathbb{E}(\mathbf{X}_t) \\
+\mathbb{V}\bigg(\mu_{4,t}\left(\sum_{i=1}^h \boldsymbol{\gamma}_i'\mathbf{X}_{t+i}\right)\bigg) &= \dddot{\boldsymbol{\beta}}_h(\boldsymbol{\gamma}_1,\dots,\boldsymbol{\gamma}_h)'\mathbb{V} (\mathbf{X}_t) \dddot{\boldsymbol{\beta}}_h(\boldsymbol{\gamma}_1,\dots,\boldsymbol{\gamma}_h)
+\end{align*}
+where $\dddot{\boldsymbol{\beta}}_h(\boldsymbol{\gamma}_1,\dots,\boldsymbol{\gamma}_h)$, $\mathbb{E} (\mathbf{X}_t)$ and $\mathbb{V} (\mathbf{X}_t)$ are given by:
+\begin{align*}
+  \mathbb{E}(\mathbf{X}_t) &=  (\mathbf{Id}_{n+q}-\boldsymbol{\Phi}_X)^{-1}\boldsymbol{\mu}_X \\
+  vec(\mathbb{V}(\mathbf{X}_{t})) &= (\mathbf{Id}_{(n+q)^2}- \boldsymbol{\Phi}_X \otimes \boldsymbol{\Phi}_X )^{-1} vec\Big(\boldsymbol{\Sigma}_X \big(\mathbb{E}(\mathbf{z}_{t}) \big) \boldsymbol{\Sigma}_X' \big(\mathbb{E}(\mathbf{z}_{t}) \big)\Big)
+\end{align*}
+where $\boldsymbol{\mu}_X$ and $\boldsymbol{\Phi}_X$  are defined in \eqref{eq:muxPhix},  and $\boldsymbol{\Sigma}_X \big(\mathbb{E}(\mathbf{z}_{t}) \big) \boldsymbol{\Sigma}_X' \big(\mathbb{E}(\mathbf{z}_{t}) \big)$ is given in \eqref{eq:Sigmax}, using $\mathbb{E}(\mathbf{z}_t)$ instead of $\mathbf{z}_{t-1}$.
+\end{prop}

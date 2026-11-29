@@ -1,0 +1,2 @@
+"criterion","old_criterion","guard","max_active_score","gradient_step_disagreement","largest_descent_gain","estimated_parameters","interior_parameters","minimum_variance_right_derivative","z2_persistence","training_first","training_last"
+585.582807112417,596.16475964243,0,9.00399754755199e-05,6.3664629124105e-05,2.74394551524892e-09,22,20,25.4414089795318,0.999999994132154,"1981-07-15","2006-10-15"

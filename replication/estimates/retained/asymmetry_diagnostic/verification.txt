@@ -1,0 +1,6 @@
+Décomposition descriptive exacte, sans réestimation ni lissage ajouté aux cumulants.
+k3(h,t) = a(h) + somme_j b_j(h) z_j(t). Les chargements des états Y sont nuls.
+Les variations trimestrielles sont décomposées symétriquement : changement d'horizon et changement des états.
+Les parts de covariance somment à 1, mais peuvent être négatives ou dépasser 1 si les composantes se compensent.
+Elles décrivent une décomposition comptable et non une attribution causale.
+Les courbes à horizon constant sont des implications du modèle : elles ne portent pas sur la même année cible.

@@ -1,0 +1,10 @@
+Standardisation: delta_ij * sqrt(Var(Y_i)) avec variance inconditionnelle du modele.
+Tendance: chargement dans la VARIATION de tendance; cycle: chargement dans le NIVEAU du cycle.
+Les sorties restent dans leurs unites originales; aucune division par l ecart-type du prix/PIB.
+Propagation par la fonction d influence complete: HAC4, trois moments empiriques et deux moyennes avec leurs covariances.
+Les normalisations brutes non nulles ont un ecart-type standardise car la variance du facteur est estimee.
+Les zeros structurels ne sont pas des coefficients estimes precisement.
+Inference locale conditionnelle a rho4=0.9999, a la face Gamma1=0 et aux autres choix du modele de reference.
+Les rapports coefficient/ecart-type sont indicatifs de precision locale; ils ne prouvent pas une identification forte.
+Difference maximale des SE entre pas: 0.0281752100993077
+Erreur relative maximale du controle independant par produit: 3.05002289698367e-09

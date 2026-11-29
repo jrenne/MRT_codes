@@ -1,0 +1,17 @@
+\begin{prop} \label{prop:Expectation_h_period_ahead}
+
+In the context of the model defined in Section~\ref{sec:model}, $\mathbb{E}_t(\mathbf{X}_{t+h})$ is affine in $\mathbf{X}_t$, that is:
+$$
+\mathbb{E}_t(\mathbf{X}_{t+h}) = \mathbf{a}_h + \mathbf{B}_h\mathbf{X}_t,
+$$
+with:
+$$
+\left\{
+\begin{array}{cll}
+\mathbf{a}_h &=& (\mathbf{Id}_{n+q} - \boldsymbol{\Phi}_X)^{-1}(\mathbf{Id}_{n+q} - \boldsymbol{\Phi}_X^{h})\boldsymbol{\mu}_X\\
+\mathbf{B}_h &=& \boldsymbol{\Phi}_X^h,
+\end{array}
+\right.
+$$
+where $\boldsymbol{\mu}_X$ and $\boldsymbol{\Phi}_X$ are defined in \eqref{eq:muxPhix}.
+\end{prop}

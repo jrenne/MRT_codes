@@ -1,0 +1,13 @@
+"target_type","mean_source","group","n","total_loss_reduction","mean_loss_reduction","share_of_full_total_gain"
+"sum_quarterly_vintages","MRT","all_windows",71,698.1853852524,9.83359697538592,1
+"sum_quarterly_vintages","MRT","exclude_2020",64,90.1116332339,1.40799426927969,0.12906548194406
+"sum_quarterly_vintages","MRT","overlap_2020",7,608.0737520185,86.8676788597857,0.87093451805594
+"sum_quarterly_vintages","VAR","all_windows",71,581.485431487396,8.18993565475206,1
+"sum_quarterly_vintages","VAR","exclude_2020",64,163.531801181149,2.55518439345546,0.281231123474318
+"sum_quarterly_vintages","VAR","overlap_2020",7,417.953630306247,59.707661472321,0.718768876525682
+"verification_vintage","MRT","all_windows",73,764.874305498151,10.4777302123034,1
+"verification_vintage","MRT","exclude_2020",66,117.782195102155,1.78457871366902,0.15398895512047
+"verification_vintage","MRT","overlap_2020",7,647.092110395996,92.4417300565708,0.84601104487953
+"verification_vintage","VAR","all_windows",73,618.019745099332,8.4660239054703,1
+"verification_vintage","VAR","exclude_2020",66,168.113997720317,2.54718178364117,0.272020431472294
+"verification_vintage","VAR","overlap_2020",7,449.905747379014,64.2722496255735,0.727979568527706

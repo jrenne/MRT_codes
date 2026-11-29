@@ -1,0 +1,35 @@
+\begin{prop} \label{prop:4th_cum}\small
+Consider a vectorial affine process $\mathbf{X}_t$ that is such that
+\begin{eqnarray*}
+\mathbb{E}_t(u'\mathbf{X}_{t+1}) &=& \alpha_1(u) + \boldsymbol{\beta}_1(u)'\mathbf{X}_t,\\
+\mathbb{V}_t(u'\mathbf{X}_{t+1}) &=& \dot{\alpha}_1(u) + \dot{\boldsymbol{\beta}}_1(u)'\mathbf{X}_t,\\
+\mu_{3,t}(u'\mathbf{X}_{t+1}) &=& \ddot{\alpha}_1(u) + \ddot{\boldsymbol{\beta}}_1(u)'\mathbf{X}_t,\\
+\mu_{4,t}\left(u'\mathbf{X}_{t+1}\right) &=& \dddot{\alpha}_1(u) + \dddot{\boldsymbol{\beta}}_1(u)'\mathbf{X}_t.
+\end{eqnarray*}
+We also use the following notations:
+\begin{equation}\label{eq:M0M1}
+\left\{
+\begin{array}{cll}
+ vec\Big(\mathbb{V}_t(\mathbf{X}_{t+1})\Big)&=& \boldsymbol{\Lambda}_0 +\boldsymbol{\Lambda}_1\mathbf{X}_t\\
+ vec\Big(\mu_{3,t}(\mathbf{X}_{t+1})\Big) &=& \mathbf{M}_0 + \mathbf{M}_1\mathbf{X}_t.
+\end{array}
+ \right.
+\end{equation}
+
+Then, we have, for $h \ge 2$:
+$$
+\mu_{4,t}\left(\sum_{i=1}^h \boldsymbol{\gamma}_i'\mathbf{X}_{t+i}\right) = \dddot{\alpha}_h(\boldsymbol{\gamma}_1,\dots,\boldsymbol{\gamma}_h) + \dddot{\boldsymbol{\beta}}_h(\boldsymbol{\gamma}_1,\dots,\boldsymbol{\gamma}_h)'\mathbf{X}_t,
+$$
+with
+\begin{equation*}
+\left\{ \begin{aligned} 
+ \dddot{\alpha}_h(\boldsymbol{\gamma}_1, \dots , \boldsymbol{\gamma}_h) &= \dddot{\alpha}_{h-1}(\boldsymbol{\gamma}_2, \dots , \boldsymbol{\gamma}_h) +
+    \alpha_1(\dddot{\boldsymbol{\beta}}_{h-1}(\boldsymbol{\gamma}_2, \dots , \boldsymbol{\gamma}_h)) + \dddot{\alpha}_{1}(\boldsymbol{\beta}_{h-1}(\boldsymbol{\gamma}_2, \dots , \boldsymbol{\gamma}_h) + \boldsymbol{\gamma}_1) \\
+    &\phantom{=} + 4 \Bigg( \ddot{\boldsymbol{\beta}}_{h-1}(\boldsymbol{\gamma}_2, \dots , \boldsymbol{\gamma}_h) \otimes \Big[\boldsymbol{\beta}_{h-1}(\boldsymbol{\gamma}_2, \dots , \boldsymbol{\gamma}_h) + \boldsymbol{\gamma}_1 ] \Bigg)'\boldsymbol{\Lambda}_0 \\
+    &\phantom{=} + 3 \dot{\alpha}_1(\dot{\boldsymbol{\beta}}_{h-1}(\boldsymbol{\gamma}_2,\dots,\boldsymbol{\gamma}_h)) + 6 \Big((\boldsymbol{\beta}_{h-1} + \boldsymbol{\gamma}_1) \otimes (\dot{\boldsymbol{\beta}}_{h-1} \otimes  (\boldsymbol{\beta}_{h-1} + \boldsymbol{\gamma}_1)) \Big)' \mathbf{M}_0 \\
+ \dddot{\boldsymbol{\beta}}_h(\boldsymbol{\gamma}_1, \dots , \boldsymbol{\gamma}_h) &= \boldsymbol{\beta}_1(\dddot{\boldsymbol{\beta}}_{h-1}(\boldsymbol{\gamma}_2, \dots , \boldsymbol{\gamma}_h)) + \dddot{\boldsymbol{\beta}}_{1}(\boldsymbol{\beta}_{h-1}(\boldsymbol{\gamma}_2, \dots , \boldsymbol{\gamma}_h) + \boldsymbol{\gamma}_1) \\
+ &\phantom{=} + 4 \boldsymbol{\Lambda}_1'\Bigg( \ddot{\boldsymbol{\beta}}_{h-1}(\boldsymbol{\gamma}_2, \dots , \boldsymbol{\gamma}_h) \otimes \Big[\boldsymbol{\beta}_{h-1}(\boldsymbol{\gamma}_2, \dots , \boldsymbol{\gamma}_h) + \boldsymbol{\gamma}_1 ]\Bigg)\\
+ &\phantom{=} + 3 \dot{\boldsymbol{\beta}}_1(\dot{\boldsymbol{\beta}}_{h-1}(\boldsymbol{\gamma}_2,\dots,\boldsymbol{\gamma}_h)) + 6 \mathbf{M}_1' \Big((\boldsymbol{\beta}_{h-1} + \boldsymbol{\gamma}_1) \otimes (\dot{\boldsymbol{\beta}}_{h-1} \otimes  (\boldsymbol{\beta}_{h-1} + \boldsymbol{\gamma}_1))\Big).
+\end{aligned} \right.
+\end{equation*}
+\end{prop}

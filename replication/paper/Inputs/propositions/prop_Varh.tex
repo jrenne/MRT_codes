@@ -1,0 +1,15 @@
+\begin{prop} \label{prop:Varh}
+In the context of the model defined in Section~\ref{sec:model}, we have:
+$$
+vec(\mathbb{V}_t(\mathbf{X}_{t+h})) = \boldsymbol{\Lambda}_{0,h} + \boldsymbol{\Lambda}_{1,h} \mathbf{X}_t,
+$$
+where $\boldsymbol{\Lambda}_{0,1}=\boldsymbol{\Lambda}_0$ and $\boldsymbol{\Lambda}_{1,1}=\boldsymbol{\Lambda}_1$ (see Proposition \ref{prop:computeLambdas}), and where, for $h>1$:
+$$
+\left\{
+\begin{array}{cll}
+\boldsymbol{\Lambda}_{0,h} &=& (\boldsymbol{\Phi}_X^{h-1} \otimes \boldsymbol{\Phi}_X^{h-1}) \boldsymbol{\Lambda}_0 +  \boldsymbol{\Lambda}_{0,h-1}+\boldsymbol{\Lambda}_{1,h-1} \boldsymbol{\mu}_X \\
+\boldsymbol{\Lambda}_{1,h} &=& (\boldsymbol{\Phi}_X^{h-1} \otimes \boldsymbol{\Phi}_X^{h-1}) \boldsymbol{\Lambda}_1 + \boldsymbol{\Lambda}_{1,h-1} \boldsymbol{\Phi}_X.
+\end{array}
+\right.
+$$
+\end{prop}

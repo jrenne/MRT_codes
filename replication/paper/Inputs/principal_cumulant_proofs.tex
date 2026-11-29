@@ -1,0 +1,75 @@
+%%% Expectation
+\input{Inputs/propositions/prop_Expectation.tex}
+
+\phantomsection\label{ProofProp5}
+\begin{proof}
+We have:
+\begin{align*}
+    \mathbb{E}_t\left(\sum_{i=1}^h \boldsymbol{\gamma}_i'\mathbf{X}_{t+i}\right) &= \mathbb{E}_t\left( \mathbb{E}_{t+1}\left[\sum_{i=1}^h \boldsymbol{\gamma}_i'\mathbf{X}_{t+i}\right]\right) = \mathbb{E}_t\left( \boldsymbol{\gamma}_1' \mathbf{X}_{t+1} + \mathbb{E}_{t+1}\left[\sum_{i=2}^h \boldsymbol{\gamma}_i'\mathbf{X}_{t+i}\right]\right) \\ % 2nd Line
+    &= \mathbb{E}_t\left( \boldsymbol{\gamma}_1' \mathbf{X}_{t+1} + \alpha_{h-1}(\boldsymbol{\gamma}_2,\dots,\boldsymbol{\gamma}_h) + \boldsymbol{\beta}_{h-1}(\boldsymbol{\gamma}_2,\dots,\boldsymbol{\gamma}_h)'\mathbf{X}_{t+1} \right) \\ % 2rd Line
+    &= \alpha_{h-1}(\boldsymbol{\gamma}_2,\dots,\boldsymbol{\gamma}_h) + \alpha_1(\boldsymbol{\gamma}_1 + \boldsymbol{\beta}_{h-1}(\boldsymbol{\gamma}_2,\dots,\boldsymbol{\gamma}_h)) \\ &\phantom{=} + \boldsymbol{\beta}_1(\boldsymbol{\gamma}_1 + \boldsymbol{\beta}_{h-1}(\boldsymbol{\gamma}_2,\dots,\boldsymbol{\gamma}_h))'\mathbf{X}_t,
+\end{align*}
+which leads to the result.
+\end{proof}
+
+%%% Variance
+\input{Inputs/propositions/prop_Variance.tex}
+
+\phantomsection\label{ProofProp6}
+\begin{proof}
+We have:
+\begin{align*}
+    \mathbb{V}_t\left(\sum_{i=1}^h \gamma_i'X_{t+i}\right) &= \mathbb{
+    V}_t\left( \mathbb{E}_{t+1}\left[\sum_{i=1}^h \gamma_i'X_{t+i}\right]\right) + \mathbb{
+    E}_t\left( \mathbb{V}_{t+1}\left[\sum_{i=1}^h \gamma_i'X_{t+i}\right]\right) \\ % 1st Line
+    &= \mathbb{V}_t\left( \gamma_1' \mathbf{X}_{t+1} + \mathbb{E}_{t+1} \left[\sum_{i=2}^h \gamma_i'X_{t+i}\right]\right) + \mathbb{
+    E}_t\left( \mathbb{V}_{t+1}\left[\sum_{i=2}^h \gamma_i'X_{t+i}\right]\right).
+    \end{align*}
+    That is:
+    \begin{align*}
+    \mathbb{V}_t\left(\sum_{i=1}^h \gamma_i'X_{t+i}\right) &= \mathbb{V}_t\left( \gamma_1' \mathbf{X}_{t+1} + \alpha_{h-1}(\gamma_2,\dots,\gamma_h) + \beta_{h-1}(\gamma_2,\dots,\gamma_h)'\mathbf{X}_{t+1}\right) \\
+    &\phantom{=} + \mathbb{E}_t\left( \dot{\alpha}_{h-1}(\gamma_2,\dots,\gamma_h) + \dot{\beta}_{h-1}(\gamma_2,\dots,\gamma_h)'\mathbf{X}_{t+1}\right)  \\ % 3rd Line
+    &= \dot{\alpha}_1(\gamma_1 + \beta_{h-1}(\gamma_2,\dots,\gamma_h)) + \dot{\beta}_1(\gamma_1 + \beta_{h-1}(\gamma_2,\dots,\gamma_h))'\mathbf{X}_t \\ &\phantom{=} + \dot{\alpha}_{h-1}(\gamma_2,\dots,\gamma_h) + \alpha_1(\dot{\beta}_{h-1}(\gamma_2,\dots,\gamma_h))\\ 
+    &\phantom{=} + \boldsymbol{\beta}_{1}(\dot{\boldsymbol{\beta}}_{h-1}(\boldsymbol{\gamma}_2,\dots,\boldsymbol{\gamma}_h))'\mathbf{X}_{t},
+\end{align*}
+which leads to the result.
+\end{proof}
+
+
+%%% 3rd Cumulant
+\input{Inputs/propositions/prop_3rd_cum.tex}
+
+
+\phantomsection\label{ProofProp7}
+\begin{proof}
+By the law of total cumulance (see Online Appendix Prop.~\ref{OA-prop:3CumulantsLTC}), we have:
+\begin{align*}
+    \mu_{3,t} \left(\sum_{i=1}^h \gamma_i' X_{t+i} \right) &= \mathbb{E}_t\left( \mu_{3,t+1} \left[\sum_{i=1}^h \gamma_i' X_{t+i} \right]\right) + \mu_{3,t}\left( \mathbb{E}_{t+1} \left[\sum_{i=1}^h \gamma_i' X_{t+i} \right]\right) \\ % Line 1
+    &\phantom{=} + 3\mathbb{C}ov_t\left( \mathbb{E}_{t+1} \left[\sum_{i=1}^h \gamma_i' X_{t+i} \right], \mathbb{V}_{t+1} \left[\sum_{i=1}^h \gamma_i' X_{t+i} \right]\right).
+\end{align*}
+That is:
+\begin{align*}
+    \mu_{3,t} \left(\sum_{i=1}^h \gamma_i' X_{t+i} \right)&= \mathbb{E}_t\left( \mu_{3,t+1} \left[\sum_{i=2}^h \gamma_i' X_{t+i} \right]\right) + \mu_{3,t}\left( \gamma_1' \mathbf{X}_{t+1} + \mathbb{E}_{t+1} \left[ \sum_{i=2}^h \gamma_i' X_{t+i} \right]\right) \\ % Line 3
+    &\phantom{=} + 3\mathbb{C}ov_t\Bigg( \Big[\gamma_1'\mathbf{X}_{t+1} + \alpha_{h-1}(\gamma_2, \dots , \gamma_h) + \beta_{h-1}(\gamma_2, \dots , \gamma_h)'\mathbf{X}_{t+1}\Big],  \\ % Line 4
+    &\phantom{= + 3\mathbb{C}ov_t\Bigg(}
+    \Big[ \dot{\alpha}_{h-1}(\gamma_2, \dots , \gamma_h) + \dot{\beta}_{h-1}(\gamma_2, \dots , \gamma_h)'\mathbf{X}_{t+1} \Big]\Bigg) \\ % End Second equation; Line 5
+    &= \mathbb{E}_t\left( \ddot{\alpha}_{h-1}(\gamma_2, \dots , \gamma_h) + \ddot{\beta}_{h-1}(\gamma_2, \dots , \gamma_h)'\mathbf{X}_{t+1} \right) \\ % Line 6
+    &\phantom{=}+ \mu_{3,t}\Big( \gamma_1' \mathbf{X}_{t+1} + \alpha_{h-1}(\gamma_2, \dots , \gamma_h) + \beta_{h-1}(\gamma_2, \dots , \gamma_h)'\mathbf{X}_{t+1}\Big) \\ % Line 7
+    &\phantom{=} + 3 \Big(\gamma_1 + \beta_{h-1}(\gamma_2, \dots , \gamma_h)\Big)'\mathbb{V}_t(\mathbf{X}_{t+1})\dot{\beta}_{h-1}(\gamma_2, \dots , \gamma_h).
+    \end{align*}
+    Using $vec(PQR) = (R' \otimes P)vec(Q)$ for the last term (that is a scalar), we have:
+    \begin{align*}
+    &\Big(\gamma_1 + \beta_{h-1}(\gamma_2, \dots , \gamma_h)\Big)'\mathbb{V}_t(\mathbf{X}_{t+1})\dot{\beta}_{h-1}(\gamma_2, \dots , \gamma_h) \\ 
+    &=\Bigg( \dot{\beta}_{h-1}(\gamma_2, \dots , \gamma_h)' \otimes \Big[\gamma_1 + \beta_{h-1}(\gamma_2, \dots , \gamma_h)\Big]'\Bigg)vec\Big(\mathbb{V}_t(\mathbf{X}_{t+1})\Big).
+    \end{align*}
+    This gives:
+    \begin{align*}
+     \mu_{3,t} \left(\sum_{i=1}^h \gamma_i' X_{t+i} \right) &=  \ddot{\alpha}_{h-1}(\gamma_2, \dots , \gamma_h) +
+    \alpha_1(\ddot{\beta}_{h-1}(\gamma_2, \dots , \gamma_h)) + \beta_1(\ddot{\beta}_{h-1}(\gamma_2, \dots , \gamma_h))'\mathbf{X}_{t}  \\ % Line 9
+    &\phantom{=} + \ddot{\alpha}_{1}(\beta_{h-1}(\gamma_2, \dots , \gamma_h) + \gamma_1) + \ddot{\beta}_{1}(\beta_{h-1}(\gamma_2, \dots , \gamma_h) + \gamma_1)'\mathbf{X}_t \\ % Line 10
+    &\phantom{=} + 3 \Bigg( \dot{\beta}_{h-1}(\gamma_2, \dots , \gamma_h) \otimes \Big[\gamma_1 + \beta_{h-1}(\gamma_2, \dots , \gamma_h)\Big]\Bigg)'\Big(\boldsymbol{\Lambda}_0 + \boldsymbol{\Lambda}_1\mathbf{X}_t\Big),
+\end{align*}
+which leads to the result.
+\end{proof}
+
+

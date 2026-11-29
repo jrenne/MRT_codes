@@ -1,0 +1,13 @@
+Inférence locale pour le modèle AR1 sans z5 à 22 paramètres
+
+Validation numérique des deux pas : TRUE
+Spectre relatif des Hessiennes : 0.999373730375068 / 1.00024988891067
+Écart relatif maximal des écarts-types : 0.0274652839486899
+Gain de Newton local prévu : 1.49667430839655e-09
+Paramètres au bord, sans écart-type symétrique : Gamma.Y0.r1
+Sandwich Bartlett HAC : quatre trimestres, sensibilité 0/8/12.
+Incertitude des deux variances, de la kurtosis et des deux moyennes empiriques incluse, avec covariance des scores.
+Écarts-types conditionnels à rho4=0.9999, aux normalisations, aux erreurs de mesure et à la face de frontière éventuelle.
+Le critère conserve la pénalité historique des états négatifs ; la pénalité de cycle moyen est traitée comme régularisation déterministe.
+Aucune garde numérique, ridge ou réparation spectrale ne participe à la covariance.
+Ce calcul ne valide pas une couverture en petit échantillon ni une inférence inconditionnelle de frontière.

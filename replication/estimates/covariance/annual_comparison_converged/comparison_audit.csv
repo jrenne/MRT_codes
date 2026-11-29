@@ -1,0 +1,7 @@
+"check","passed","error"
+"identical_dates_and_targets",TRUE,0
+"identical_DCC_losses",TRUE,1.3926637620898e-12
+"identical_common_means",TRUE,0
+"convergence_verified",TRUE,0
+"no_numerical_guard",TRUE,0
+"annual_aggregation",TRUE,6.11954931173386e-13

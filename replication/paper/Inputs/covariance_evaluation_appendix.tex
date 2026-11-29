@@ -1,0 +1,31 @@
+\section{\JEDCrev{Predictive covariance evaluation}}\label{app:covariance_oos}
+\setcounter{table}{0}
+
+\subsection{\JEDCrev{Specification, timing, and benchmark}}
+\JEDCrev{This exercise uses a parsimonious variant of the affine model with four $\mathcal{Y}$ factors, four gamma drivers $z_1,\ldots,z_4$, and constant Gaussian innovation variances for $\mathcal{Y}_3$ and $\mathcal{Y}_4$. Loading signs are unrestricted and factors retain statistical labels. There are 22 estimated parameters and the persistence of $\mathcal{Y}_4$ is fixed at 0.9999. Estimation uses GDP-deflator inflation, real GDP growth, and SPF cumulants at calendar horizons 5Q--8Q; calendar 4Q observations are excluded from both parameter and state estimation. Two unconditional quarterly variances and inflation kurtosis are matched to their pre-2007 empirical counterparts. Survey measurement-error scales and mean growth rates are also calibrated before 2007. The exercise is pseudo out of sample, conditional on the maintained architecture and measurement design.}
+
+\JEDCrev{The training sample comprises 102 survey dates from 1981Q3 through 2006Q4. At survey quarter $Q$, the latest published quarterly macroeconomic observation refers to $Q-1$. The forecast target is $R_Q=\sum_{j=0}^{3}r_{Q+j}$, where $r_Q$ collects quarterly percentage log changes in the GDP deflator and real GDP. This rolling-year target differs from the SPF's calendar-year target. Parameters are held fixed after training; the affine model uses filtered states and their uncertainty, with macroeconomic measurement-error variances included in its predictions.}
+
+\JEDCrev{The benchmark fits a VAR(1) to quarterly macroeconomic growth rates and a Gaussian two-step DCC-GARCH(1,1) to its innovations \citep{Engle_2002_DCC_JEDC}, using the same training cutoff. The pre-2007 likelihood selects the constant-correlation boundary of the DCC recursion. Annual covariance forecasts aggregate four future innovation covariance matrices using the VAR responses $B_j=\sum_{\ell=0}^{j}A^\ell$, where $A$ is the VAR coefficient matrix. Expected innovation cross-covariances are evaluated with 100,000 Gaussian simulation paths and analytic GARCH marginal variance expectations. Annual aggregate correlations can vary even at the constant-correlation boundary because marginal volatilities and VAR propagation affect the aggregation.}
+
+\subsection{\JEDCrev{Losses and separation of variance and correlation contributions}}
+\JEDCrev{We compare the survey-model matrix $H_Q^S$, the benchmark matrix $H_Q^D$, and two hybrids with variances from one method and correlation from the other. With $v,c\in\{S,D\}$, hybrid diagonals come from $H_Q^v$ and the cross-covariance is
+\[
+ H_{12,Q}^{v,c}=\rho_Q^c\sqrt{H_{11,Q}^{v}H_{22,Q}^{v}}.
+\]
+For a common mean forecast $\mu_Q$ and error $e_Q=R_Q-\mu_Q$, the covariance loss and Gaussian matrix loss are
+\begin{align*}
+ L_Q^{\mathrm{cov}}(H)&=(e_{\pi,Q}e_{g,Q}-H_{12,Q})^2,\\
+ L_Q^{\mathrm{G}}(H)&=\log|H|+e_Q'H^{-1}e_Q.
+\end{align*}
+Lower losses indicate more accurate forecasts. We use two common mean sequences: those of a preliminary pre-2007 survey-model fit, held fixed during covariance refinement, and those of the pre-2007 VAR. Within each comparison, all four matrices use exactly the same means and outcomes. Products of forecast errors depend on the mean forecast as well as the covariance, making this sensitivity relevant to interpretation.}
+
+\JEDCrev{The principal target sums each quarterly realization from its contemporary vintage. There are 71 evaluable origins from 2007Q1 through 2024Q3. We remove seven origins, 2019Q2--2020Q4, when excluding every four-quarter target window containing a quarter of 2020. The remaining sample contains 64 windows. This exclusion changes evaluation only: observations from 2020 remain in the filters' information sets for subsequent forecasts. As a vintage check, summing all four quarterly rates from the terminal verification vintage gives 73 full-sample windows and 66 after exclusion; the variance--correlation separation has the same qualitative interpretation.}
+
+\input{Tables/covariance_evaluation_scores.tex}
+
+\JEDCrev{With common survey-model means, the seven excluded windows account for 87\% of the sum of the full-sample covariance-loss reductions. After exclusion, the model's variances combined with the benchmark correlation yield the lowest covariance loss, 6.99. With common VAR means, 72\% of the initial cumulative gain comes from the seven windows; the remaining covariance advantage is again mainly attributable to variances. The sign of the smaller correlation contribution changes with the common mean sequence. The Gaussian matrix loss also gives a mixed ranking across mean choices.}
+
+\JEDCrev{Table~\ref{tab:covariance_evaluation_gains} reports paired loss reductions after exclusion. Confidence intervals use Bartlett HAC estimates with eight quarterly lags. Missing and excluded origins retain their positions on the quarterly calendar, avoiding artificial adjacency across the gap. The intervals describe loss-difference variation conditional on the fitted models and do not propagate parameter-estimation uncertainty. None of the covariance gains in the table is significant at 5\%.}
+
+\input{Tables/covariance_evaluation_gains.tex}
