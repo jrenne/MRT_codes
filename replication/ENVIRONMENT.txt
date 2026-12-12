@@ -1,8 +1,8 @@
-Tested environment -- 29 November 2026
+Tested environment -- 12 December 2026
 
 R version 4.5.1 (2025-06-13)
 Platform: aarch64-apple-darwin20
-Python 3.12.14
+Python 3.12.16
 NumPy 2.5.5
 Matplotlib 3.11.2
 
@@ -16,7 +16,9 @@ RcppArmadillo 15.2.2.1
 readxl 1.4.5
 dplyr 1.1.4
 
-Observed runs on this machine:
+nloptr 2.2.1
+
+Baseline timings recorded on 29 November 2026 (Python 3.12.14):
 - Saved-output rebuild: 18 seconds on the first measured run.
 - Saved-output rebuild and compilation of both documents: 18 seconds.
 - Full numerical replay, including fresh VAR/DCC fit and annual simulation: 76 seconds.

@@ -1,9 +1,12 @@
 source('code/R/US/stabilize_fixed_y4.R')
 orders<-as.integer(Sys.getenv('MRT_SURVEY_MOMENTS'))
 stopifnot(orders%in%c(2L,4L))
-root<-'../estimates/moment_variants'
+root<-'output/variant_search'
 base_file<-'estimates/retained/fit.rds'
-f<-readRDS(base_file);hash<-tools::md5sum(base_file)
+f<-readRDS(base_file)
+f$reference_file='estimates/templates/reference.rds'
+f$calendar_data$measurement_quality$audit_file='data/derived/class_adjustment_audit.csv'
+hash<-tools::md5sum(base_file)
 folder<-file.path(root,paste0('moments',orders));dir.create(folder,recursive=TRUE,showWarnings=FALSE)
 seed<-file.path(folder,'prepared');if(dir.exists(seed))stop('Output already exists')
 dir.create(seed)

@@ -1,5 +1,5 @@
 {
-  "package_date": "2026-11-29",
+  "package_date": "2026-12-12",
   "retained_fit_md5": "bcefbc9ed535067dd46807950fabafb2",
   "figures_with_identical_drawing_streams": 29,
   "table_sources_matching_paper": 8,
@@ -69,15 +69,71 @@
   "optional_estimation_entry_point": "one-second optimizer smoke run completed; published inputs unchanged",
   "documents": {
     "main_Dec2026_JEDC": {
-      "pages": 35,
-      "identical_text_to_current_paper": true,
-      "abstract_words": 104
+      "pages": 31
     },
     "main_Dec2026_OnlineAppendix_JEDC": {
-      "pages": 72,
-      "identical_text_to_current_paper": true
+      "pages": 72
     }
   },
   "checks_ran_without_downloading_data": true,
-  "documentation_review": "Model descriptions and replication instructions present the published specification directly, without the development history."
+  "documentation_review": "Model descriptions and replication instructions present the published specification directly, without the development history.",
+  "baseline_replay_and_inference_date": "2026-11-29",
+  "alternative_specifications": {
+    "quantiles_compared_per_specification": 712,
+    "absolute_quantile_tolerance": 1e-06,
+    "local_tolerance": 0.001,
+    "results": [
+      {
+        "moments": "2",
+        "path": "estimates/moment_variants/moments2/fit/fit.rds",
+        "md5": "2533dd382fc5e4eb0bc63d8d60abb63c",
+        "criterion": "613.007209438698",
+        "negative_state_penalty": "0.00072573437653973",
+        "cycle_penalty": "0.148348146898127",
+        "max_score": "0.0373785724150366",
+        "step_agreement": "0.189674017292418",
+        "probe_gain": "0",
+        "screen": "FALSE",
+        "parameters": "22",
+        "gamma_drivers": "4",
+        "method": "Smaller finite differences",
+        "local_residual": "0.000340605765813962",
+        "local_check": "TRUE"
+      },
+      {
+        "moments": "3",
+        "path": "estimates/retained/fit.rds",
+        "md5": "bcefbc9ed535067dd46807950fabafb2",
+        "criterion": "1266.26215645088",
+        "negative_state_penalty": "0.164405364380327",
+        "cycle_penalty": "0.523407893489484",
+        "max_score": "2.51020537689328e-05",
+        "step_agreement": "7.16227077646181e-07",
+        "probe_gain": "3.18323145620525e-11",
+        "screen": "TRUE",
+        "parameters": "22",
+        "gamma_drivers": "4",
+        "method": "Baseline boundary check",
+        "local_residual": "2.51020537689328e-05",
+        "local_check": "TRUE"
+      },
+      {
+        "moments": "4",
+        "path": "estimates/moment_variants/moments4/fit/fit.rds",
+        "md5": "c2cfb810cd72cf6fbfbcdc764bf82c2d",
+        "criterion": "3542.58567378834",
+        "negative_state_penalty": "106.603068083509",
+        "cycle_penalty": "0.558159897009358",
+        "max_score": "19.2246755659653",
+        "step_agreement": "0.274432829883153",
+        "probe_gain": "0",
+        "screen": "FALSE",
+        "parameters": "22",
+        "gamma_drivers": "4",
+        "method": "Eight adjacent regions",
+        "local_residual": "0.00015585277325747",
+        "local_check": "TRUE"
+      }
+    ]
+  }
 }

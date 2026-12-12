@@ -4,11 +4,11 @@ source('code/R/US/deflator_rts_gain.R')
 source('code/R/make_figures/make_figure_distributions_deflator.R')
 orders<-as.integer(Sys.getenv('MRT_SURVEY_MOMENTS','3'))
 base_file<-'estimates/retained/fit.rds'
-root<-'../estimates/moment_variants'
+root<-'estimates/moment_variants'
 fit_file<-if(orders==3L)base_file else file.path(root,paste0('moments',orders),'fit/fit.rds')
-out<-file.path(root,paste0('tails',orders));if(dir.exists(out))stop('Tail output already exists')
+out<-file.path('output/moment_variants',paste0('tails',orders));if(dir.exists(out))stop('Tail output already exists')
 dir.create(out,recursive=TRUE)
-f<-readRDS(fit_file);hash<-tools::md5sum(fit_file);ctx<-deflator_context_from_fit(f);m<-f$model
+f<-readRDS(fit_file);f$reference_file='estimates/templates/reference.rds';hash<-tools::md5sum(fit_file);ctx<-deflator_context_from_fit(f);m<-f$model
 stopifnot(m$q==4L,length(f$estimated_parameters)==22L,identical(f$configuration$horizons,5:8))
 k<-ctx$prepare.KF.model(m,ctx$observables);p<-k$all.parameters
 ss<-list(nu_t=k$X%*%t(p$mu),H=p$F,N=p$sigma,mu_t=k$X%*%p$A,

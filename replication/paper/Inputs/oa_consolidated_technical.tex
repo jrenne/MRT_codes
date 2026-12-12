@@ -121,15 +121,15 @@ This procedure delivers a smoothed distribution for each variable, date, and hor
 
 \subsection{Information sets and survey measurements}\label{app:survey_information}
 
-Surveys of Professional Forecasters (SPF) have provided valuable \JEDCrev{information} for academics and policymakers since the late 1960s. \JEDCrev{Research examines the} accuracy \JEDCrev{of survey point forecasts} \citep{Ang_Bekaert_Wei_2007_JME,Faust_Wright_2013}\JEDCrev{, the calibration of density forecasts \citep{Diebold_Tay_Wallis_1999},} the term structure of expectations \citep{Grishchenko_Mouabbi_Renne_2019,Aruoba_2020}\JEDCrev{,} and expectation formation \citep{Coibion_Gorodnichenko_2012,Andrade_LeBihan_2013_JME,Andrade_Crump_Eusepi_Moench_2016}. \JEDCrev{We} use \JEDCrev{the reported distributions} as \JEDCrev{measurements} of \JEDCrev{aggregate risk perceptions, with the consistency and measurement assumptions set out below}.
+Surveys of Professional Forecasters (SPF) have provided valuable information for academics and policymakers since the late 1960s. Research examines the accuracy of survey point forecasts \citep{Ang_Bekaert_Wei_2007_JME,Faust_Wright_2013}, the calibration of density forecasts \citep{Diebold_Tay_Wallis_1999}, the term structure of expectations \citep{Grishchenko_Mouabbi_Renne_2019,Aruoba_2020}, and expectation formation \citep{Coibion_Gorodnichenko_2012,Andrade_LeBihan_2013_JME,Andrade_Crump_Eusepi_Moench_2016}. We use the reported distributions as measurements of aggregate risk perceptions, with the consistency and measurement assumptions set out below.
 
 These surveys encode information beyond past macroeconomic observations: they are forward-looking, and their probabilistic responses reveal perceptions of extreme risks without requiring those risks to materialize. In particular, SPF probabilistic responses describe the distributions of macroeconomic expectations, whose shape and asymmetry reveal tail risk. Building on recent work that highlights the role of higher-order dynamics for the business cycle and macroeconomic outlook \citep{Dew-Becker_Tahbaz-Salehi_Vedolin_2021,Iseringhausen_Petrella_Theodoridis_2023,Bauer_Chernov_2024}, our objective is to capture joint risk perceptions in GDP growth and inflation by exploiting changes in the shape of survey distributions, focusing on time-varying asymmetry and tail risk.
 
 
 
-Our approach builds a factor model that reproduces changes in the aggregate \JEDCrev{forecast distributions} of inflation and GDP growth \JEDCrev{across} horizons. \JEDCrev{We assume that} aggregate \JEDCrev{density} forecasts, \JEDCrev{up to measurement error,} are consistent with the \JEDCrev{conditional distributions of the posited} process for \JEDCrev{realized} inflation and growth\JEDCrev{. Surveys can contain} information \JEDCrev{beyond} past observations of \JEDCrev{these two series}. \JEDCrev{Their moments therefore enter} the \JEDCrev{state-space representation as additional measurements} of the \JEDCrev{latent state}.
+Our approach builds a factor model that reproduces changes in the aggregate forecast distributions of inflation and GDP growth across horizons. We assume that aggregate density forecasts, up to measurement error, are consistent with the conditional distributions of the posited process for realized inflation and growth. Surveys can contain information beyond past observations of these two series. Their moments therefore enter the state-space representation as additional measurements of the latent state.
 
-First, \JEDCrev{we fit the aggregate predictive distribution obtained by averaging individual} density forecasts\JEDCrev{. A representative-forecaster approximation maps} this \JEDCrev{mixture into} the \JEDCrev{model's conditional} distribution\JEDCrev{. Heterogeneity across respondents enters its moments through disagreement as well as individual uncertainty. Measurement errors capture discrepancies between} the \JEDCrev{observed survey moments and their model counterparts}.
+First, we fit the aggregate predictive distribution obtained by averaging individual density forecasts. A representative-forecaster approximation maps this mixture into the model's conditional distribution. Heterogeneity across respondents enters its moments through disagreement as well as individual uncertainty. Measurement errors capture discrepancies between the observed survey moments and their model counterparts.
 
 Second, assume that the state of the economy is captured by a vector $\mathbf{X}_t$. We denote by $\{\underline{\mathbf{X}_t}\}$ the set of current and past values of $\mathbf{X}_t$; that is, $\{\underline{\mathbf{X}_t}\}=\{\mathbf{X}_t,\mathbf{X}_{t-1},\dots\}$. The logarithmic growth rates of the price index and GDP between dates $t-1$ and $t$, denoted by $\pi_{t-1,t}$ and $\Delta y_{t-1,t}$, are linear combinations of $\mathbf{X}_t$; formally: $\pi_{t-1,t}=\rho^{(\pi)} + {\boldsymbol{\delta}^{(\pi)}}'\mathbf{X}_t$, and $\Delta y_{t-1,t}=\rho^{(\Delta y)} + {\boldsymbol{\delta}^{(\Delta y)}}'\mathbf{X}_t$. This implies $\{\underline{\pi_{t-1,t}},\underline{\Delta y_{t-1,t}}\} \subset \{\underline{\mathbf{X}_t}\}$.
 
@@ -171,11 +171,11 @@ This is the estimation strategy we follow (see Section~\ref{sec:estimation}).
 
 \subsection{Survey-density illustrations}\label{app:survey_illustrations} We use inflation (based on the GDP deflator) and GDP growth forecast data from the Survey of Professional Forecasters (SPF), conducted by the Federal Reserve Bank of Philadelphia. In particular, we rely on the probabilistic responses of professional forecasters, which are available for short- and medium-term horizons (5-8 quarters ahead). Our model assumes the existence of a representative forecaster and, therefore, the object of interest in our estimation is the horizon $h$ average density across forecasters, otherwise known as the aggregate probability distribution.
 
-Our approach \JEDCrev{uses variation in} the shape of aggregate probability distributions \JEDCrev{across dates} and \JEDCrev{horizons. We measure} uncertainty \JEDCrev{by} the variance of the aggregate \JEDCrev{mixture and asymmetry by its third cumulant.\footnote{\JEDCrev{Let $\mu_{i,t}$, $v_{i,t}$, and $k_{3,i,t}$ denote an individual density's mean, variance, and third cumulant at a fixed horizon, and let $\bar\mu_t$ be the average mean. The mixture variance is $\mathbb{E}_i[v_{i,t}]+\mathbb{V}_i(\mu_{i,t})$, where the expectation is across forecasters. Its third cumulant is $\mathbb{E}_i[k_{3,i,t}]+3\mathbb{E}_i[(\mu_{i,t}-\bar\mu_t)v_{i,t}]+\mathbb{E}_i[(\mu_{i,t}-\bar\mu_t)^3]$. Thus both aggregate variance and asymmetry can reflect disagreement.}} Both moments summarize the cross-sectional} distribution of \JEDCrev{beliefs, combining individual uncertainty and disagreement}.
+Our approach uses variation in the shape of aggregate probability distributions across dates and horizons. We measure uncertainty by the variance of the aggregate mixture and asymmetry by its third cumulant.\footnote{Let $\mu_{i,t}$, $v_{i,t}$, and $k_{3,i,t}$ denote an individual density's mean, variance, and third cumulant at a fixed horizon, and let $\bar\mu_t$ be the average mean. The mixture variance is $\mathbb{E}_i[v_{i,t}]+\mathbb{V}_i(\mu_{i,t})$, where the expectation is across forecasters. Its third cumulant is $\mathbb{E}_i[k_{3,i,t}]+3\mathbb{E}_i[(\mu_{i,t}-\bar\mu_t)v_{i,t}]+\mathbb{E}_i[(\mu_{i,t}-\bar\mu_t)^3]$. Thus both aggregate variance and asymmetry can reflect disagreement.} Both moments summarize the cross-sectional distribution of beliefs, combining individual uncertainty and disagreement.
 
 The SPF provides us with the cumulative distribution function (CDF) at key points. This information is not sufficient to obtain the variance and third cumulant of the aggregate probability distribution. Therefore, we first apply Gaussian mixtures to the observed aggregated CDF to obtain an estimate of the full distribution (refer to Section~\ref{Appendix:Smoothing}). Once equipped with the smoothed CDFs, we proceed in computing the associated conditional higher-order moments, which we fit in Section~\ref{sec:model}.\footnote{The preliminary parametric fit provides a unified representation of the SPF histograms that is robust to changes in the survey design (e.g., evolving bin definitions). This first step disentangles survey-design issues from the underlying forecast distributions, allowing us to recover the salient distributional features through their implied moments, which are subsequently modeled in the dynamic factor model in Section~\ref{sec:model}.}
 
-\JEDCrev{Figures~\ref{fig:gdp_high_uncertainty} and \ref{fig:infl_high_uncertainty} show the aggregate SPF histograms and their cached Gaussian-mixture interpolation for real GDP growth and GDP-deflator inflation. The dates are 2015Q4--2017Q4 and 2020Q4--2022Q4; calendar 5Q concerns the following year's average growth under the log-linear approximation. These are survey-data illustrations, without a fitted dynamic-model curve. GDP-growth distributions become wider in the latter period, with positive asymmetry in 2021Q4 and negative asymmetry in 2022Q4. Inflation distributions shift toward higher rates in 2021--2022.}
+Figures~\ref{fig:gdp_high_uncertainty} and \ref{fig:infl_high_uncertainty} show the aggregate SPF histograms and their cached Gaussian-mixture interpolation for real GDP growth and GDP-deflator inflation. The dates are 2015Q4--2017Q4 and 2020Q4--2022Q4; calendar 5Q concerns the following year's average growth under the log-linear approximation. These are survey-data illustrations, without a fitted dynamic-model curve. GDP-growth distributions become wider in the latter period, with positive asymmetry in 2021Q4 and negative asymmetry in 2022Q4. Inflation distributions shift toward higher rates in 2021--2022.
 
 \begin{figure}[H]
 		\caption{Aggregate distributions for GDP growth under low and high uncertainty}
@@ -434,11 +434,11 @@ This appendix reports the matrices defining the VAR representation of $\mathbf{X
 
 \subsection{Process $\mathbf{Y}_t$}\label{app:matrixRepresentDynY}
 
-Using \eqref{eq:mathcalYdynamics} and the definition of $\mathbf{Y}_t$ in \eqref{eq:defY}, we obtain
+For the derivations in this appendix, allow the Gaussian innovation covariance conditional on $\mathbf z_t$ to be $\operatorname{diag}(\boldsymbol{\Gamma}_{\mathcal Y,0}+\boldsymbol{\Gamma}_{\mathcal Y,1}'\mathbf z_t)$, where $\boldsymbol{\Gamma}_{\mathcal Y,1}$ is $q\times m$. The baseline in main-paper equation~\eqref{MAIN-eq:mathcalYdynamics} is the special case $\boldsymbol{\Gamma}_{\mathcal Y,1}=\mathbf 0$ and $\operatorname{diag}(\boldsymbol{\Gamma}_{\mathcal Y,0})=\mathbf G$. We use $m$ and $q$ for the dimensions of $\boldsymbol{\mathcal Y}_t$ and $\mathbf z_t$ in the general formulas. The augmented state in \eqref{eq:defY} then has the representation
 \begin{equation}\label{eq:Ydynamics}
 \mathbf{Y}_t = \boldsymbol{\Phi}_Y \mathbf{Y}_{t-1} + \boldsymbol{\Theta}(\mathbf{z}_t - \bar{\mathbf{z}}) + \mbox{diag}\left(\sqrt{\boldsymbol{\Gamma}_{Y,0} + \boldsymbol{\Gamma}_{Y,1}'\mathbf{z}_t}\right)\boldsymbol{\varepsilon}_{\mathcal{Y},t}, \quad \boldsymbol{\varepsilon}_{\mathcal{Y},t} \sim\,i.i.d.\, \mathcal{N}(\mathbf{0}_{d \times 1},\,\mathbf{Id}_{d}),
 \end{equation}
-where $\boldsymbol{\Phi}_Y$, $\boldsymbol{\Gamma}_{Y,0}$, and $\boldsymbol{\Gamma}_{Y,1}$ depend on $\boldsymbol{\Phi}_{\mathcal{Y}}$, $\boldsymbol{\Gamma}_{\mathcal{Y},0}$, and $\boldsymbol{\Gamma}_{\mathcal{Y},1}$ (characterizing eq.~\ref{eq:mathcalYdynamics}), specifically:
+Here $d=2m+6$ is the dimension of $\mathbf Y_t$, and $\boldsymbol{\Theta}$ extends the factor loading matrix with zero rows for the lagged entries. The matrices $\boldsymbol{\Phi}_Y$, $\boldsymbol{\Gamma}_{Y,0}$, and $\boldsymbol{\Gamma}_{Y,1}$ are obtained as follows.
 \begin{align*}
   \boldsymbol{\Phi}_Y =  \begin{pmatrix}
   \boldsymbol{\Phi}_{\mathcal{Y}} & \mathbf{0}_{m \times m} & \mathbf{0}_{m \times 2} & \mathbf{0}_{m \times 1} & \mathbf{0}_{m \times 2} & \mathbf{0}_{m \times 1} \\
@@ -497,27 +497,27 @@ where $\boldsymbol{\Gamma}_{z,0}$ and $\boldsymbol{\Gamma}_{z,1}$ are given in P
 
 
 \subsection{Parameterization of the retained estimate}\label{app:moment_parameterization_JEDC}
-\JEDCrev{The retained model fixes the two observed quarterly variances and the unconditional inflation kurtosis at their empirical values, 0.165203, 1.178271, and 5.466217. The two variance targets include Gaussian observation variances $0.15^2$ and $0.20^2$, respectively. The variance equalities recover $v_i=\mathbb V(\mathcal Y_i)$ for $i=3,4$, with $\Gamma_{i,\mathcal Y,0}=(1-\phi_{i,i}^2)v_i$. The kurtosis equality recovers $\theta_1$ from amplitudes $A_j=\theta_1^2\nu_j$, $j=1,2$. Quarterly means are also set to their sample values. There is no stochastic-volatility share or fifth driver. Twenty-two coordinates are estimated, including the innovation variance on its zero boundary; $\phi_{4,4}=0.9999$ is fixed. Table~\ref{tab:retained_parameters} gives estimates, derived quantities, normalizations, and conditional standard errors.}
+The retained model fixes the two observed quarterly variances and the unconditional inflation kurtosis at their empirical values, 0.165203, 1.178271, and 5.466217. The two variance targets include Gaussian observation variances $0.15^2$ and $0.20^2$, respectively. The variance equalities recover $v_i=\mathbb V(\mathcal Y_i)$ for $i=3,4$, with $\sigma_i^2=(1-\phi_{i,i}^2)v_i$. The kurtosis equality recovers $\theta_1$ from amplitudes $A_j=\theta_1^2\nu_j$, $j=1,2$. Quarterly means are also set to their sample values. There is no stochastic-volatility share or fifth driver. Twenty-two coordinates are estimated, including the innovation variance on its zero boundary; $\phi_{4,4}=0.9999$ is fixed. Table~\ref{tab:retained_parameters} gives estimates, derived quantities, normalizations, and conditional standard errors.
 \subsection{Matrices of the retained four-driver specification}\label{app:matrixRepresentMathcalY}
-\JEDCrev{The factor dynamics in equations~\eqref{eq:Y1}--\eqref{eq:Y4} imply}
+The factor dynamics in equations~\eqref{eq:Y1}--\eqref{eq:Y4} imply
 \[
 \Phi_{\mathcal Y}=\operatorname{diag}(\phi_{1,1},\phi_{2,2},\phi_{3,3},\phi_{4,4}),\qquad
 \Theta=\begin{pmatrix}\theta_1&-\theta_1&0&0\\0&0&\theta_2&-\theta_2\\0&0&0&0\\0&0&0&0\end{pmatrix},
 \]
 \[
-\Gamma_{\mathcal Y,0}=\begin{pmatrix}0\\\Gamma_{2,\mathcal Y,0}\\\Gamma_{3,\mathcal Y,0}\\\Gamma_{4,\mathcal Y,0}\end{pmatrix},\qquad
+\mathbf{G}=\operatorname{diag}(0,\sigma_2^2,\sigma_3^2,\sigma_4^2),\qquad
 \Gamma_{\mathcal Y,1}=0_{4\times4},\qquad
 \varphi=\operatorname{diag}(\varphi_{1,1},\ldots,\varphi_{4,4}),\qquad
 \nu=(\nu_1,\ldots,\nu_4)' .
 \]
-\JEDCrev{The first Gaussian variance is at its estimated zero boundary. Gamma scales are normalized to $\mu_j=1$. With unrestricted entries represented by asterisks, the retained loading normalizations are}
+The first Gaussian variance is at its estimated zero boundary. Gamma scales are normalized to $\mu_j=1$. With unrestricted entries represented by asterisks, the retained loading normalizations are
 \[
 \delta_T^{(\pi)}=\begin{pmatrix}0\\0\\\ast\\\ast\end{pmatrix},\quad
 \delta_C^{(\pi)}=\begin{pmatrix}-1\\\ast\\1\\\ast\end{pmatrix},\quad
 \delta_T^{(\Delta y)}=\begin{pmatrix}0\\0\\\ast\\\ast\end{pmatrix},\quad
 \delta_C^{(\Delta y)}=\begin{pmatrix}*\\1\\\ast\\1\end{pmatrix}.
 \]
-\JEDCrev{The fixed loading on $\mathcal Y_3$ normalizes its inflation-cycle contribution. Asterisks can take either sign. These restrictions fix statistical units and do not identify structural economic shocks.}
+The fixed loading on $\mathcal Y_3$ normalizes its inflation-cycle contribution. Asterisks can take either sign. These restrictions fix statistical units and do not identify structural economic shocks.
 \newpage
 \section{Cumulants and their properties}\label{sub:cumulants}
 

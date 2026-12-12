@@ -190,19 +190,16 @@ MRT_codes/results/US/deflator_calendar/dcc_covariance_oos_20261127/annual_compar
 MRT_codes/results/US/deflator_calendar/dcc_covariance_oos_20261127/annual_comparison_excluding_2020_20261128/scores.csv,estimates/covariance/annual_comparison_excluding_2020_20261128/scores.csv
 MRT_codes/results/US/deflator_calendar/dcc_covariance_oos_20261127/two_boundary_confirmation_1/fit.rds,estimates/covariance/training_fit.rds
 MRT_codes/results/US/deflator_calendar/dcc_covariance_oos_20261127/frozen_annual_evaluation.rds,estimates/covariance/frozen_annual_evaluation.rds
-Submission/JEDC/exercises/retained_moment_variants_20261128/estimation_summary.csv,estimates/moment_variants/estimation_summary.csv
-Submission/JEDC/exercises/retained_moment_variants_20261128/moments2/fit/bilan.txt,estimates/moment_variants/moments2/fit/bilan.txt
-Submission/JEDC/exercises/retained_moment_variants_20261128/moments2/fit/checkpoint.rds,estimates/moment_variants/moments2/fit/checkpoint.rds
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/estimation_summary.csv
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/moments2/fit/bilan.txt
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/moments2/fit/checkpoint.rds
 Submission/JEDC/exercises/retained_moment_variants_20261128/moments2/fit/coordinate_transforms.csv,estimates/moment_variants/moments2/fit/coordinate_transforms.csv
-Submission/JEDC/exercises/retained_moment_variants_20261128/moments2/fit/fit.rds,estimates/moment_variants/moments2/fit/fit.rds
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/moments2/fit/fit.rds
 Submission/JEDC/exercises/retained_moment_variants_20261128/moments2/fit/fixed_parameters.csv,estimates/moment_variants/moments2/fit/fixed_parameters.csv
-Submission/JEDC/exercises/retained_moment_variants_20261128/moments2/fit/input_checksums.csv,estimates/moment_variants/moments2/fit/input_checksums.csv
-Submission/JEDC/exercises/retained_moment_variants_20261128/moments2/fit/optimizer_checksums.csv,estimates/moment_variants/moments2/fit/optimizer_checksums.csv
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/moments2/fit/input_checksums.csv
 Submission/JEDC/exercises/retained_moment_variants_20261128/moments2/fit/optimizer_metric.rds,estimates/moment_variants/moments2/fit/optimizer_metric.rds
-Submission/JEDC/exercises/retained_moment_variants_20261128/moments2/fit/parameters.csv,estimates/moment_variants/moments2/fit/parameters.csv
-Submission/JEDC/exercises/retained_moment_variants_20261128/moments2/fit/progress.csv,estimates/moment_variants/moments2/fit/progress.csv
-Submission/JEDC/exercises/retained_moment_variants_20261128/moments2/fit/stages.csv,estimates/moment_variants/moments2/fit/stages.csv
-Submission/JEDC/exercises/retained_moment_variants_20261128/moments2/fit/stationary_moments.csv,estimates/moment_variants/moments2/fit/stationary_moments.csv
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/moments2/fit/parameters.csv
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/moments2/fit/stationary_moments.csv
 Submission/JEDC/exercises/retained_moment_variants_20261128/moments2/measurement_counts.csv,estimates/moment_variants/moments2/measurement_counts.csv
 Submission/JEDC/exercises/retained_moment_variants_20261128/moments2/prepared/bilan.txt,estimates/moment_variants/moments2/prepared/bilan.txt
 Submission/JEDC/exercises/retained_moment_variants_20261128/moments2/prepared/checkpoint.rds,estimates/moment_variants/moments2/prepared/checkpoint.rds
@@ -214,18 +211,15 @@ Submission/JEDC/exercises/retained_moment_variants_20261128/moments2/prepared/pa
 Submission/JEDC/exercises/retained_moment_variants_20261128/moments2/prepared/progress.csv,estimates/moment_variants/moments2/prepared/progress.csv
 Submission/JEDC/exercises/retained_moment_variants_20261128/moments2/prepared/stationary_moments.csv,estimates/moment_variants/moments2/prepared/stationary_moments.csv
 Submission/JEDC/exercises/retained_moment_variants_20261128/moments2/recursion_validation.csv,estimates/moment_variants/moments2/recursion_validation.csv
-Submission/JEDC/exercises/retained_moment_variants_20261128/moments4/fit/bilan.txt,estimates/moment_variants/moments4/fit/bilan.txt
-Submission/JEDC/exercises/retained_moment_variants_20261128/moments4/fit/checkpoint.rds,estimates/moment_variants/moments4/fit/checkpoint.rds
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/moments4/fit/bilan.txt
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/moments4/fit/checkpoint.rds
 Submission/JEDC/exercises/retained_moment_variants_20261128/moments4/fit/coordinate_transforms.csv,estimates/moment_variants/moments4/fit/coordinate_transforms.csv
-Submission/JEDC/exercises/retained_moment_variants_20261128/moments4/fit/fit.rds,estimates/moment_variants/moments4/fit/fit.rds
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/moments4/fit/fit.rds
 Submission/JEDC/exercises/retained_moment_variants_20261128/moments4/fit/fixed_parameters.csv,estimates/moment_variants/moments4/fit/fixed_parameters.csv
-Submission/JEDC/exercises/retained_moment_variants_20261128/moments4/fit/input_checksums.csv,estimates/moment_variants/moments4/fit/input_checksums.csv
-Submission/JEDC/exercises/retained_moment_variants_20261128/moments4/fit/optimizer_checksums.csv,estimates/moment_variants/moments4/fit/optimizer_checksums.csv
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/moments4/fit/input_checksums.csv
 Submission/JEDC/exercises/retained_moment_variants_20261128/moments4/fit/optimizer_metric.rds,estimates/moment_variants/moments4/fit/optimizer_metric.rds
-Submission/JEDC/exercises/retained_moment_variants_20261128/moments4/fit/parameters.csv,estimates/moment_variants/moments4/fit/parameters.csv
-Submission/JEDC/exercises/retained_moment_variants_20261128/moments4/fit/progress.csv,estimates/moment_variants/moments4/fit/progress.csv
-Submission/JEDC/exercises/retained_moment_variants_20261128/moments4/fit/stages.csv,estimates/moment_variants/moments4/fit/stages.csv
-Submission/JEDC/exercises/retained_moment_variants_20261128/moments4/fit/stationary_moments.csv,estimates/moment_variants/moments4/fit/stationary_moments.csv
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/moments4/fit/parameters.csv
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/moments4/fit/stationary_moments.csv
 Submission/JEDC/exercises/retained_moment_variants_20261128/moments4/measurement_counts.csv,estimates/moment_variants/moments4/measurement_counts.csv
 Submission/JEDC/exercises/retained_moment_variants_20261128/moments4/prepared/bilan.txt,estimates/moment_variants/moments4/prepared/bilan.txt
 Submission/JEDC/exercises/retained_moment_variants_20261128/moments4/prepared/checkpoint.rds,estimates/moment_variants/moments4/prepared/checkpoint.rds
@@ -237,19 +231,19 @@ Submission/JEDC/exercises/retained_moment_variants_20261128/moments4/prepared/pa
 Submission/JEDC/exercises/retained_moment_variants_20261128/moments4/prepared/progress.csv,estimates/moment_variants/moments4/prepared/progress.csv
 Submission/JEDC/exercises/retained_moment_variants_20261128/moments4/prepared/stationary_moments.csv,estimates/moment_variants/moments4/prepared/stationary_moments.csv
 Submission/JEDC/exercises/retained_moment_variants_20261128/moments4/recursion_validation.csv,estimates/moment_variants/moments4/recursion_validation.csv
-Submission/JEDC/exercises/retained_moment_variants_20261128/tail_summary.csv,estimates/moment_variants/tail_summary.csv
-Submission/JEDC/exercises/retained_moment_variants_20261128/tails2/input_checksums.csv,estimates/moment_variants/tails2/input_checksums.csv
-Submission/JEDC/exercises/retained_moment_variants_20261128/tails2/numerical_checks.csv,estimates/moment_variants/tails2/numerical_checks.csv
-Submission/JEDC/exercises/retained_moment_variants_20261128/tails2/quantiles.csv,estimates/moment_variants/tails2/quantiles.csv
-Submission/JEDC/exercises/retained_moment_variants_20261128/tails2/reconstruction.rds,estimates/moment_variants/tails2/reconstruction.rds
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/tail_summary.csv
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/tails2/input_checksums.csv
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/tails2/numerical_checks.csv
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/tails2/quantiles.csv
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/tails2/reconstruction.rds
 Submission/JEDC/exercises/retained_moment_variants_20261128/tails3/input_checksums.csv,estimates/moment_variants/tails3/input_checksums.csv
 Submission/JEDC/exercises/retained_moment_variants_20261128/tails3/numerical_checks.csv,estimates/moment_variants/tails3/numerical_checks.csv
 Submission/JEDC/exercises/retained_moment_variants_20261128/tails3/quantiles.csv,estimates/moment_variants/tails3/quantiles.csv
 Submission/JEDC/exercises/retained_moment_variants_20261128/tails3/reconstruction.rds,estimates/moment_variants/tails3/reconstruction.rds
-Submission/JEDC/exercises/retained_moment_variants_20261128/tails4/input_checksums.csv,estimates/moment_variants/tails4/input_checksums.csv
-Submission/JEDC/exercises/retained_moment_variants_20261128/tails4/numerical_checks.csv,estimates/moment_variants/tails4/numerical_checks.csv
-Submission/JEDC/exercises/retained_moment_variants_20261128/tails4/quantiles.csv,estimates/moment_variants/tails4/quantiles.csv
-Submission/JEDC/exercises/retained_moment_variants_20261128/tails4/reconstruction.rds,estimates/moment_variants/tails4/reconstruction.rds
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/tails4/input_checksums.csv
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/tails4/numerical_checks.csv
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/tails4/quantiles.csv
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/tails4/reconstruction.rds
 MRT_codes/results/US/estimation_runs/US.Model.baseline.reestimated.RData,estimates/templates/historical_model.rds
 Submission/JEDC/parameter_uncertainty/three_moment_whitened_refinement/local_pass.rds,estimates/templates/reference.rds
 MRT_codes/results/US/deflator_calendar/adjusted_bin_noise_20261127/factor3_cumulants23_prepared/class_adjustment_audit.csv,data/derived/class_adjustment_audit.csv
@@ -289,7 +283,7 @@ RScripts/JEDC/evaluation_speedups.R,code/R/JEDC/evaluation_speedups.R
 RScripts/JEDC/three_moment_constraints.R,code/R/JEDC/three_moment_constraints.R
 RScripts/JEDC/empirical_variance_constraints.R,code/R/JEDC/empirical_variance_constraints.R
 RScripts/JEDC/stationary_parameterization.R,code/R/JEDC/stationary_parameterization.R
-RScripts/JEDC/retained_tail_comparison.R,code/R/JEDC/retained_tail_comparison.R
+Replication adaptation (December 2026)/code/R/JEDC/retained_tail_comparison.R,code/R/JEDC/retained_tail_comparison.R
 RScripts/make_figures/make_figure_distributions_deflator.R,code/R/make_figures/make_figure_distributions_deflator.R
 RScripts/US/deflator_rts_gain.R,code/R/US/deflator_rts_gain.R
 RScripts/JEDC/estimation/parameters.R,code/R/JEDC/estimation/parameters.R
@@ -298,7 +292,7 @@ RScripts/US/deflator_refinement.R,code/R/US/deflator_refinement.R
 RScripts/US/fixed_y4_estimation.R,code/R/US/fixed_y4_estimation.R
 RScripts/US/profile_y4_persistence.R,code/R/US/profile_y4_persistence.R
 main_US_deflator.R,code/R/main_US_deflator.R
-RScripts/JEDC/run_retained_moment_variant.R,code/R/JEDC/run_retained_moment_variant.R
+Replication adaptation (December 2026)/code/R/JEDC/run_retained_moment_variant.R,code/R/JEDC/run_retained_moment_variant.R
 RScripts/US/mixture-distribution_estimate_US_G.R,code/R/US/mixture-distribution_estimate_US_G.R
 RScripts/US/mixture-distribution_estimate_US.R,code/R/US/mixture-distribution_estimate_US.R
 RScripts/US/update_deflator_data.R,code/R/US/update_deflator_data.R
@@ -321,59 +315,59 @@ RScripts/US/robustness_kanzig_cumulant_lp.R,code/R/US/robustness_kanzig_cumulant
 RScripts/US/run_kanzig_cumulant_lp.R,code/R/US/run_kanzig_cumulant_lp.R
 RScripts/JEDC/retained_joint_risk.R,code/R/JEDC/retained_joint_risk.R
 RScripts/JEDC/export_retained_descriptives.R,code/R/JEDC/export_retained_descriptives.R
-Submission/JEDC/exercises/draw_paper_grayscale.py,code/python/draw_paper_grayscale.py
-Submission/JEDC/exercises/draw_retained_joint_risk.py,code/python/draw_retained_joint_risk.py
-Submission/JEDC/exercises/draw_retained_descriptives.py,code/python/draw_retained_descriptives.py
+Replication adaptation (December 2026)/code/python/draw_paper_grayscale.py,code/python/draw_paper_grayscale.py
+Replication adaptation (December 2026)/code/python/draw_retained_joint_risk.py,code/python/draw_retained_joint_risk.py
+Replication adaptation (December 2026)/code/python/draw_retained_descriptives.py,code/python/draw_retained_descriptives.py
 Submission/JEDC/exercises/draw_main_density_fit.py,code/python/draw_main_density_fit.py
-Submission/JEDC/exercises/build_covariance_evaluation_tables.py,code/python/build_covariance_evaluation_tables.py
-Submission/JEDC/exercises/build_kanzig_lp_table.py,code/python/build_kanzig_lp_table.py
-Submission/JEDC/exercises/build_piffer_lp_assets.py,code/python/build_piffer_lp_assets.py
-Submission/JEDC/exercises/build_retained_moment_comparison.py,code/python/build_retained_moment_comparison.py
-Submission/JEDC/revision/main_Dec2026_JEDC.tex,paper/main_Dec2026_JEDC.tex
-Submission/JEDC/revision/Inputs/introduction_neutral.tex,paper/Inputs/introduction_neutral.tex
-Submission/JEDC/revision/Inputs/data_compact.tex,paper/Inputs/data_compact.tex
-Submission/JEDC/revision/Inputs/model_spec_compact.tex,paper/Inputs/model_spec_compact.tex
-Submission/JEDC/revision/Inputs/estimation_compact.tex,paper/Inputs/estimation_compact.tex
-Submission/JEDC/revision/Inputs/results_compact.tex,paper/Inputs/results_compact.tex
-Submission/JEDC/revision/Inputs/covariance_evaluation_main.tex,paper/Inputs/covariance_evaluation_main.tex
-Submission/JEDC/revision/Inputs/kanzig_lp_main.tex,paper/Inputs/kanzig_lp_main.tex
-Submission/JEDC/revision/Inputs/piffer_lp_main.tex,paper/Inputs/piffer_lp_main.tex
-Submission/JEDC/revision/Inputs/conclusion_neutral.tex,paper/Inputs/conclusion_neutral.tex
-Submission/JEDC/revision/Inputs/main_principal_appendices.tex,paper/Inputs/main_principal_appendices.tex
-Submission/JEDC/revision/Inputs/principal_cumulant_proofs.tex,paper/Inputs/principal_cumulant_proofs.tex
-Submission/JEDC/revision/Inputs/propositions/prop_Expectation.tex,paper/Inputs/propositions/prop_Expectation.tex
-Submission/JEDC/revision/Inputs/propositions/prop_Variance.tex,paper/Inputs/propositions/prop_Variance.tex
-Submission/JEDC/revision/Inputs/propositions/prop_3rd_cum.tex,paper/Inputs/propositions/prop_3rd_cum.tex
-Submission/JEDC/revision/Tables/retained_parameters_compact.tex,paper/Tables/retained_parameters_compact.tex
-Submission/JEDC/revision/Tables/retained_standardized_loadings.tex,paper/Tables/retained_standardized_loadings.tex
-Submission/JEDC/revision/Inputs/main_exterior_bins_appendix.tex,paper/Inputs/main_exterior_bins_appendix.tex
-Submission/JEDC/revision/Inputs/figure_exterior_bins_main.tex,paper/Inputs/figure_exterior_bins_main.tex
-paper dependency/references_MRT.bib,paper/references_MRT.bib
-Submission/JEDC/revision/references_JEDC_additions.bib,paper/references_JEDC_additions.bib
-Submission/JEDC/revision/main_Dec2026_OnlineAppendix_JEDC.tex,paper/main_Dec2026_OnlineAppendix_JEDC.tex
-Submission/JEDC/revision/Inputs/oa_consolidated_technical.tex,paper/Inputs/oa_consolidated_technical.tex
-paper dependency/prop_Cumulants_gamma.tex,paper/Inputs/propositions/prop_Cumulants_gamma.tex
-paper dependency/prop_Cumulants_z_tp1.tex,paper/Inputs/propositions/prop_Cumulants_z_tp1.tex
-Submission/JEDC/revision/Inputs/propositions/prop_4th_cum_consolidated.tex,paper/Inputs/propositions/prop_4th_cum_consolidated.tex
-paper dependency/prop_Expectation_h_period_ahead.tex,paper/Inputs/propositions/prop_Expectation_h_period_ahead.tex
-paper dependency/prop_Variance_one_period_ahead.tex,paper/Inputs/propositions/prop_Variance_one_period_ahead.tex
-paper dependency/prop_3rd_cumulant_one_period_ahead.tex,paper/Inputs/propositions/prop_3rd_cumulant_one_period_ahead.tex
-paper dependency/prop_4th_cumulant_one_period_ahead.tex,paper/Inputs/propositions/prop_4th_cumulant_one_period_ahead.tex
-paper dependency/lem_ABCD.tex,paper/Inputs/propositions/lem_ABCD.tex
-paper dependency/prop_computeLambdas.tex,paper/Inputs/propositions/prop_computeLambdas.tex
-paper dependency/prop_Varh.tex,paper/Inputs/propositions/prop_Varh.tex
-Submission/JEDC/revision/Inputs/propositions/prop_compute_Ms_consolidated.tex,paper/Inputs/propositions/prop_compute_Ms_consolidated.tex
-paper dependency/prop_Variance_Cum_4th_h_period_ahead.tex,paper/Inputs/propositions/prop_Variance_Cum_4th_h_period_ahead.tex
-Submission/JEDC/revision/Inputs/oa_consolidated_diagnostics.tex,paper/Inputs/oa_consolidated_diagnostics.tex
-Submission/JEDC/revision/Tables/retained_moment_comparison.tex,paper/Tables/retained_moment_comparison.tex
-Submission/JEDC/revision/Tables/retained_stagflation_summary.tex,paper/Tables/retained_stagflation_summary.tex
-Submission/JEDC/revision/Inputs/covariance_evaluation_appendix.tex,paper/Inputs/covariance_evaluation_appendix.tex
-Submission/JEDC/revision/Tables/covariance_evaluation_scores.tex,paper/Tables/covariance_evaluation_scores.tex
-Submission/JEDC/revision/Tables/covariance_evaluation_gains.tex,paper/Tables/covariance_evaluation_gains.tex
-Submission/JEDC/revision/Inputs/kanzig_lp_appendix.tex,paper/Inputs/kanzig_lp_appendix.tex
-Submission/JEDC/revision/Tables/kanzig_lp_robustness.tex,paper/Tables/kanzig_lp_robustness.tex
-Submission/JEDC/revision/Inputs/piffer_lp_appendix.tex,paper/Inputs/piffer_lp_appendix.tex
-Submission/JEDC/revision/Tables/piffer_lp_dominant_events.tex,paper/Tables/piffer_lp_dominant_events.tex
+Replication adaptation (December 2026)/code/python/build_covariance_evaluation_tables.py,code/python/build_covariance_evaluation_tables.py
+Replication adaptation (December 2026)/code/python/build_kanzig_lp_table.py,code/python/build_kanzig_lp_table.py
+Replication adaptation (December 2026)/code/python/build_piffer_lp_assets.py,code/python/build_piffer_lp_assets.py
+Replication adaptation (December 2026)/code/python/build_retained_moment_comparison.py,code/python/build_retained_moment_comparison.py
+Overleaf/MRT Project/main_Dec2026_JEDC.tex,paper/main_Dec2026_JEDC.tex
+Overleaf/MRT Project/Inputs/introduction_neutral.tex,paper/Inputs/introduction_neutral.tex
+Overleaf/MRT Project/Inputs/data_compact.tex,paper/Inputs/data_compact.tex
+Overleaf/MRT Project/Inputs/model_spec_compact.tex,paper/Inputs/model_spec_compact.tex
+Overleaf/MRT Project/Inputs/estimation_compact.tex,paper/Inputs/estimation_compact.tex
+Overleaf/MRT Project/Inputs/results_compact.tex,paper/Inputs/results_compact.tex
+Overleaf/MRT Project/Inputs/covariance_evaluation_main.tex,paper/Inputs/covariance_evaluation_main.tex
+Overleaf/MRT Project/Inputs/kanzig_lp_main.tex,paper/Inputs/kanzig_lp_main.tex
+Overleaf/MRT Project/Inputs/piffer_lp_main.tex,paper/Inputs/piffer_lp_main.tex
+Overleaf/MRT Project/Inputs/conclusion_neutral.tex,paper/Inputs/conclusion_neutral.tex
+Overleaf/MRT Project/Inputs/main_principal_appendices.tex,paper/Inputs/main_principal_appendices.tex
+Overleaf/MRT Project/Inputs/principal_cumulant_proofs.tex,paper/Inputs/principal_cumulant_proofs.tex
+Overleaf/MRT Project/Inputs/propositions/prop_Expectation.tex,paper/Inputs/propositions/prop_Expectation.tex
+Overleaf/MRT Project/Inputs/propositions/prop_Variance.tex,paper/Inputs/propositions/prop_Variance.tex
+Overleaf/MRT Project/Inputs/propositions/prop_3rd_cum.tex,paper/Inputs/propositions/prop_3rd_cum.tex
+Overleaf/MRT Project/Tables/retained_parameters_compact.tex,paper/Tables/retained_parameters_compact.tex
+Overleaf/MRT Project/Tables/retained_standardized_loadings.tex,paper/Tables/retained_standardized_loadings.tex
+Overleaf/MRT Project/Inputs/main_exterior_bins_appendix.tex,paper/Inputs/main_exterior_bins_appendix.tex
+Overleaf/MRT Project/Inputs/figure_exterior_bins_main.tex,paper/Inputs/figure_exterior_bins_main.tex
+Overleaf/MRT Project/references_MRT.bib,paper/references_MRT.bib
+Overleaf/MRT Project/references_JEDC_additions.bib,paper/references_JEDC_additions.bib
+Overleaf/MRT Project/main_Dec2026_OnlineAppendix_JEDC.tex,paper/main_Dec2026_OnlineAppendix_JEDC.tex
+Overleaf/MRT Project/Inputs/oa_consolidated_technical.tex,paper/Inputs/oa_consolidated_technical.tex
+Overleaf/MRT Project/Inputs/propositions/prop_Cumulants_gamma.tex,paper/Inputs/propositions/prop_Cumulants_gamma.tex
+Overleaf/MRT Project/Inputs/propositions/prop_Cumulants_z_tp1.tex,paper/Inputs/propositions/prop_Cumulants_z_tp1.tex
+Overleaf/MRT Project/Inputs/propositions/prop_4th_cum_consolidated.tex,paper/Inputs/propositions/prop_4th_cum_consolidated.tex
+Overleaf/MRT Project/Inputs/propositions/prop_Expectation_h_period_ahead.tex,paper/Inputs/propositions/prop_Expectation_h_period_ahead.tex
+Overleaf/MRT Project/Inputs/propositions/prop_Variance_one_period_ahead.tex,paper/Inputs/propositions/prop_Variance_one_period_ahead.tex
+Overleaf/MRT Project/Inputs/propositions/prop_3rd_cumulant_one_period_ahead.tex,paper/Inputs/propositions/prop_3rd_cumulant_one_period_ahead.tex
+Overleaf/MRT Project/Inputs/propositions/prop_4th_cumulant_one_period_ahead.tex,paper/Inputs/propositions/prop_4th_cumulant_one_period_ahead.tex
+Overleaf/MRT Project/Inputs/propositions/lem_ABCD.tex,paper/Inputs/propositions/lem_ABCD.tex
+Overleaf/MRT Project/Inputs/propositions/prop_computeLambdas.tex,paper/Inputs/propositions/prop_computeLambdas.tex
+Overleaf/MRT Project/Inputs/propositions/prop_Varh.tex,paper/Inputs/propositions/prop_Varh.tex
+Overleaf/MRT Project/Inputs/propositions/prop_compute_Ms_consolidated.tex,paper/Inputs/propositions/prop_compute_Ms_consolidated.tex
+Overleaf/MRT Project/Inputs/propositions/prop_Variance_Cum_4th_h_period_ahead.tex,paper/Inputs/propositions/prop_Variance_Cum_4th_h_period_ahead.tex
+Overleaf/MRT Project/Inputs/oa_consolidated_diagnostics.tex,paper/Inputs/oa_consolidated_diagnostics.tex
+Overleaf/MRT Project/Tables/retained_moment_comparison.tex,paper/Tables/retained_moment_comparison.tex
+Overleaf/MRT Project/Tables/retained_stagflation_summary.tex,paper/Tables/retained_stagflation_summary.tex
+Overleaf/MRT Project/Inputs/covariance_evaluation_appendix.tex,paper/Inputs/covariance_evaluation_appendix.tex
+Overleaf/MRT Project/Tables/covariance_evaluation_scores.tex,paper/Tables/covariance_evaluation_scores.tex
+Overleaf/MRT Project/Tables/covariance_evaluation_gains.tex,paper/Tables/covariance_evaluation_gains.tex
+Overleaf/MRT Project/Inputs/kanzig_lp_appendix.tex,paper/Inputs/kanzig_lp_appendix.tex
+Overleaf/MRT Project/Tables/kanzig_lp_robustness.tex,paper/Tables/kanzig_lp_robustness.tex
+Overleaf/MRT Project/Inputs/piffer_lp_appendix.tex,paper/Inputs/piffer_lp_appendix.tex
+Overleaf/MRT Project/Tables/piffer_lp_dominant_events.tex,paper/Tables/piffer_lp_dominant_events.tex
 Submission/JEDC/revision/Figures_JEDC/retained_fit_main.pdf,reference/Figures_JEDC/retained_fit_main.pdf
 Submission/JEDC/revision/Figures_JEDC/retained_density_main.pdf,reference/Figures_JEDC/retained_density_main.pdf
 Submission/JEDC/revision/Figures_JEDC/retained_trend_cycle.pdf,reference/Figures_JEDC/retained_trend_cycle.pdf
@@ -404,6 +398,25 @@ Submission/JEDC/revision/Figures_JEDC/piffer_lp_gdp_pre_covid.pdf,reference/Figu
 Submission/JEDC/revision/Figures_JEDC/piffer_lp_inflation_pre_covid.pdf,reference/Figures_JEDC/piffer_lp_inflation_pre_covid.pdf
 Submission/JEDC/revision/Figures_JEDC/piffer_lp_event_sensitivity.pdf,reference/Figures_JEDC/piffer_lp_event_sensitivity.pdf
 Submission/JEDC/revision/Tables/retained_paper_asset_audit.json,reference/paper_inventory.json
-Submission/JEDC/revision/main_Dec2026_JEDC.pdf,reference/main_Dec2026_JEDC.pdf
-Submission/JEDC/revision/main_Dec2026_OnlineAppendix_JEDC.pdf,reference/main_Dec2026_OnlineAppendix_JEDC.pdf
+Compiled from paper/main_Dec2026_JEDC.tex,reference/main_Dec2026_JEDC.pdf
+Compiled from paper/main_Dec2026_OnlineAppendix_JEDC.tex,reference/main_Dec2026_OnlineAppendix_JEDC.pdf
 MRT_codes/LICENSE,LICENSE
+Replication adaptation (December 2026)/code/R/JEDC/check_moment_regions.R,code/R/JEDC/check_moment_regions.R
+Replication adaptation (December 2026)/code/R/JEDC/refine_variant.R,code/R/JEDC/refine_variant.R
+Replication adaptation (December 2026)/code/R/JEDC/regional_filter.R,code/R/JEDC/regional_filter.R
+Replication adaptation (December 2026)/code/check_variants.R,code/check_variants.R
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/moments2/fit/crossings.csv
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/moments2/fit/diagnostics.csv
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/moments2/fit/diagnostics_small.csv
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/moments2/fit/nearest.csv
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/moments2/fit/scores.csv
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/moments2/fit/scores_small.csv
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/moments2/fit/warm_start.rds
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/moments4/fit/diagnostics.csv
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/moments4/fit/diagnostics_small.csv
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/moments4/fit/nearest.csv
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/moments4/fit/regional_checks.csv
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/moments4/fit/scores.csv
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/moments4/fit/scores_small.csv
+Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/moments4/fit/warm_start.rds
+Replication adaptation (December 2026)/reproduce.py,reproduce.py

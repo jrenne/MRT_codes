@@ -66,8 +66,36 @@ before running that replay again. Numerical-run logs are in `output/logs/`.
 | `reference/` | Published figures, PDFs and the figure/table inventory |
 | `output/` | Generated files; not part of the immutable inputs |
 
-The two- and four-moment variants in Online Appendix H are exploratory and do
-not pass the convergence checks. Parameter inference is
+## Alternative survey specifications (Online Appendix H)
+
+Run `python3 reproduce.py --variants` with R installed to recompute the
+objective and local optimality checks at each alternative estimate and
+compare 712 fitted quantiles per specification with the archived values
+(5th and 95th percentiles of 356 survey distributions). Move any previous
+`output/moment_variants/` directory before repeating this check.
+
+In `estimates/moment_variants/estimation_summary.csv`, `screen` records the
+default finite-difference test. Its step of 1e-5 crosses projection boundaries
+in both alternatives. The separate `local_check` uses steps of 5e-7 and 1e-6
+for two moments (maximum projected score 0.000341). For four moments,
+three raw state updates are zero. All eight adjacent regions satisfy the
+first-order conditions at steps of 2e-6 and 4e-6, with positive multipliers
+and a maximum residual of 0.000156. Both local residuals are below 0.001.
+These tests assess local optimality only.
+
+To rerun the final search from the supplied warm starts, use the commands
+below from the package root. The resulting candidates and objective comparisons
+go to `output/refinement/`. Optimizer paths can differ across platforms.
+The paper uses the saved estimates checked by `--variants`.
+
+```sh
+MRT_SURVEY_MOMENTS=2 Rscript --vanilla code/R/JEDC/refine_variant.R
+MRT_SURVEY_MOMENTS=4 Rscript --vanilla code/R/JEDC/refine_variant.R
+```
+
+## Interpretation
+
+Parameter inference is
 conditional on the fixed persistence, active boundary and measurement design.
 LP bands condition on reconstructed cumulants. Descriptive plots use smoothed
 states; the covariance evaluation and LPs use filtered states.

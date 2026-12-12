@@ -31,8 +31,7 @@ def expected_assets():
     return sorted({asset['path'] for item in audit['inventory'] for asset in item['assets']})
 def outputs():
     for folder in ['Figures_JEDC','Tables']:(ROOT/'output'/folder).mkdir(parents=True,exist_ok=True)
-    # Analytic tables are manuscript sources; numerical tables are regenerated below.
-    for p in (ROOT/'paper/Tables').glob('*.tex'):shutil.copy2(p,ROOT/'output/Tables'/p.name)
+    for p in (ROOT/'paper/Tables').glob('*.tex'):(ROOT/'output/Tables'/p.name).unlink(missing_ok=True)
     for name in ['draw_paper_grayscale','build_covariance_evaluation_tables','build_kanzig_lp_table',
                  'build_piffer_lp_assets','build_retained_moment_comparison']:
         run([sys.executable,ROOT/'code/python'/(name+'.py')])
@@ -68,6 +67,7 @@ def paper():
     print('Both documents compiled in output/paper.',flush=True)
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--variants',action='store_true',help='recompute the two alternative fits’ local diagnostics and all Appendix H tail errors at saved parameters')
     parser.add_argument('--check',action='store_true',help='verify package completeness only (no external dependencies)')
     parser.add_argument('--recompute',action='store_true',help='replay filtering, densities, joint-risk simulation, LPs and covariance scoring at saved estimates')
     parser.add_argument('--inference',action='store_true',help='recompute conditional standard errors at the saved estimate')
@@ -80,6 +80,8 @@ def main():
         if any(importlib.util.find_spec(p) is None for p in ['numpy','matplotlib']):
             raise SystemExit('Install dependencies first: python3 -m pip install -r requirements.txt')
     if args.seconds<=0:parser.error('--seconds must be positive')
+    if args.variants:
+        run(['Rscript',ROOT/'code/check_variants.R','variants'])
     if args.recompute or args.inference or args.estimate:
         if not shutil.which('Rscript'):raise SystemExit('Rscript is required for numerical replay.')
         mode='estimate' if args.estimate else 'inference' if args.inference else 'recompute'

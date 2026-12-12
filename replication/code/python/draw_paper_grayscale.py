@@ -161,10 +161,10 @@ names={
  'pi.bar1':r'\rho^{(\pi)}','pi.bar2':r'\rho^{(\Delta y)}',
  'Var.Y3':r'\mathbb V(\mathcal Y_3)','Var.Y4':r'\mathbb V(\mathcal Y_4)'}
 for i,j in enumerate([1,6,11,16],1):names[f'Phi.Y.r{j}']=rf'\phi_{{{i},{i}}}'
-for i in range(1,5):names[f'Gamma.Y0.r{i}']=rf'\Gamma_{{{i},\mathcal Y,0}}'
+for i in range(1,5):names[f'Gamma.Y0.r{i}']=rf'\sigma_{i}^2'
 free={v['parameter'] for v in read(fit/'parameters.csv') if v['estimated']=='TRUE'}
 assert len(free)==22
-tex=[r'\begin{table}[p]\centering\small\setstretch{1}',r'\caption{\JEDCrev{Retained four-driver estimates and conditional standard errors}}\label{tab:retained_parameters}',
+tex=['\\begin{table}[ph]\\centering\\small\\setstretch{1}','\\caption{Baseline parameter estimates and conditional standard errors}\\label{tab:retained_parameters}',
  r'\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}rrl@{}}\toprule',r'Parameter & Estimate & HAC standard error & Status\\\midrule']
 for v in se:
     key=v['parameter'];scale=1e4 if key.startswith('Amplitude.') else 1
@@ -175,7 +175,7 @@ for v in se:
     if key=='Gamma.Y0.r1':status='boundary'
     tex.append(f"${names[key]}$ & ${val:.4g}$ & ${error}$ & {status}\\\\")
 tex += [r'\bottomrule\end{tabular*}\par\smallskip',r'\begin{minipage}{\textwidth}\footnotesize',
- r'\JEDCrev{The 22 estimated coordinates include the boundary innovation variance. Derived quantities and the fixed persistence are also shown. Standard errors are the saved Bartlett HAC4 sandwich estimates, including empirical-target uncertainty and score covariances, conditional on the active boundary and fixed design. Dashes denote a fixed parameter or the absence of a symmetric boundary standard error. Amplitudes $A_j=\theta_1^2\nu_j$ and their errors are scaled by $10^4$; $p_j=\mu_j\varphi_{jj}$ and $\mu_j=1$. Fixed loading normalizations are $\delta_{1,C}^{(\pi)}=-1$, $\delta_{3,C}^{(\pi)}=1$, $\delta_{2,C}^{(\Delta y)}=1$, and $\delta_{4,C}^{(\Delta y)}=1$; the first two trend loadings are zero.}',
+ '\\textit{Notes.} The estimates and standard errors for $A_j=\\theta_1^2\\nu_j$ ($j=1,2$) are multiplied by $10^4$. Online Appendix~\\ref{OA-app:matrixRepresentMathcalY} gives the loading and scale normalizations. HAC standard errors use a Bartlett kernel with four quarterly lags and account for uncertainty in the sample moments and their covariance with the likelihood scores. Inference is conditional on $\\sigma_1^2=0$. Dashes indicate that no symmetric standard error is reported. Of the 22 parameters estimated by quasi-maximum likelihood, 21 have interior estimates (\\emph{estimated}) and one reaches its lower bound (\\emph{boundary}). We set $\\phi_{4,4}$ before estimation (\\emph{fixed}). Section~\\ref{sub.sec:identification_JEDC} explains how the five sample moments and the estimated parameters determine the nine quantities labeled \\emph{derived}.',
  r'\end{minipage}\end{table}']
 (r/'Tables/retained_parameters_compact.tex').write_text('\n'.join(tex)+'\n')
 assert hashlib.md5((fit/'fit.rds').read_bytes()).hexdigest()=='bcefbc9ed535067dd46807950fabafb2'

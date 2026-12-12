@@ -1,0 +1,256 @@
+# Optional local refinement from archived warm starts. Re-evaluate the exact
+# objective at each candidate, allowing all 22 estimated coordinates to move.
+source("code/R/US/stabilize_fixed_y4.R")
+root='estimates/moment_variants'
+n=as.integer(Sys.getenv("MRT_SURVEY_MOMENTS"))
+dir=file.path("output/refinement",paste0("moments",n))
+dir.create(dir,recursive=TRUE,showWarnings=FALSE)
+f=readRDS(file.path(root,paste0("moments",n),"fit","fit.rds"))
+ctx=deflator_context_from_fit(f)
+k=ctx$prepare.KF.model(f$model,ctx$observables)
+map=deflator_parameter_transforms(names(f$u),ctx)
+free=f$estimated_parameters
+B=f$numerical_stabilization$jacobian
+anchor=f$eta
+v="Gamma.Y0.r1"
+stopifnot(n %in% c(2L,4L))
+zero=setNames(numeric(length(free)),free)
+source("code/R/JEDC/regional_filter.R")
+anchor=readRDS(file.path(root,paste0("moments",n),"fit/warm_start.rds"))$eta
+stopifnot(identical(names(anchor),names(f$eta)))
+sn=ctx$make.S.p(f$model$n)
+sq=ctx$make.S.p(f$model$q)
+weights=lapply(5:8,function(h){
+ w=ctx$calendar_growth_weights(h)
+ z=numeric(h)
+ pos=w$relative_quarter>0
+ z[w$relative_quarter[pos]]=w$weight[pos]
+ z
+})
+cols=lapply(1:2,function(j)sapply(5:8,function(h)match(paste0(c("SPF.US.","SPF.US.G.")[j],h,"Q.beta.",c("pe","var","k3rd","k4th")[1:n]),colnames(k$Y))))
+realized=match(c("US.infl","US.growth"),colnames(k$Y))
+fast=function(m,observables){
+ kf=k
+ p=k$all.parameters
+ p$mu=matrix(m$mu.X,ncol=1)
+ p$F=m$Phi.X
+ p$sigma=m
+ for(j in 1:2){
+  gamma=c(m$delta.q[,j],rep(0,m$q))
+  p$H[,realized[j]]=gamma
+  p$A[1,realized[j]]=m$pi.bar[j]
+  for(i in 1:4){
+   out=ctx$retained_calendar_fourth(m,gamma,weights[[i]])
+   at=cols[[j]][,i]
+   p$A[1,at]=out$intercepts[1:n]+c(sum(weights[[i]])*m$pi.bar[j],rep(0,n-1))
+   p$H[,at]=out$loadings[,1:n]
+  }
+ }
+ p$H[1:m$m,ncol(k$Y)-1:0]=m$delta.c
+ unc=ctx$unc.moments.X(m,sn,sq)
+ kf$xi.00=as.matrix(unc$X.mom.1)
+ kf$P.00=unc$X.mom.2
+ kf$all.parameters=p
+ kf
+}
+original=ctx$prepare.KF.model
+check=function(e){
+ u=map$to_natural(e)
+ m=ctx$make_model(u)
+ ctx$prepare.KF.model=original
+ v=ctx$criterion(u)
+ ctx$prepare.KF.model=fast
+ vv=ctx$criterion(u)
+ print(c(v,vv,v-vv))
+ stopifnot(abs(v-vv)<1e-6)
+}
+ctx$all_mat=NULL
+check(f$eta)
+check(anchor)
+path=file.path(dir,"best.rds")
+
+evaluate=function(e)tryCatch({
+ u=map$to_natural(e)
+ val=ctx$criterion(u)+ctx$coordinate_guard(e)$value
+ if(is.finite(val))val else 1e12
+},error=function(e){if(calls<1)message(conditionMessage(e));1e12})
+lift=function(x){
+ e=anchor;e[free]=anchor[free]+c(D%*%x)
+ if(abs(e[v])<1e-14)e[v]=0
+ e
+}
+calls=0;best=evaluate(anchor);point=anchor
+fn=function(x){
+ e=lift(x);val=evaluate(e);calls<<-calls+1
+ if(val<best){
+  best<<-val;point<<-e
+  saveRDS(list(eta=e,val=val),path)
+ }
+ if(calls%%500==0)cat(calls,format(best,digits=13),point[v],ctx$coordinate_guard(point)$value,'\n')
+ val
+}
+D=diag(c(.05,.002,.05,.002,.01,.3,.05,.05,.1,.1,.1,.1,.00005,.1,.25,.25,.5,.5,.15,.25,.25,.25))
+dimnames(D)=dimnames(B)
+S=D
+V=function(x)evaluate(lift(x))
+initial=best
+saveRDS(list(eta=anchor,val=initial),path)
+if(n==2){
+ # Curvature scaling changes the search coordinates only.
+for(iter in 1:8){
+ anchor=point;best=evaluate(anchor)
+ D=S
+ forced[,k$indic_pos==1]=sign(rawTrace)
+ cat("iteration",iter,best,"\n")
+ p=length(free);I=diag(p)
+ idx=which(free!=v)
+ step=if(n==2)5e-5 else 1e-5
+ curvature=function(i){
+ x=I[,i]*step
+ fm=V(-x)
+ if(fm>=1e11) (V(2*x)+best-2*V(x))/step^2 else (V(x)+fm-2*best)/step^2
+ }
+ d=sapply(1:p,curvature)
+ T=S%*%diag(pmin(10,1/sqrt(pmax(abs(d),.001))));dimnames(T)=dimnames(B);D=T
+ h=if(n==2)2e-3 else 3e-3
+ q=function(x)V(h*x)
+ a=sapply(1:p,function(i)q(I[,i]))
+ b=sapply(1:p,function(i)q(-I[,i]))
+ H=diag((a+b-2*best)/h^2)
+ for(i in idx)for(j in idx[idx<i])H[i,j]=H[j,i]=((q(I[,i]+I[,j])+q(-I[,i]-I[,j]))-(a[i]+b[i]+a[j]+b[j])+2*best)/(2*h^2)
+ E=eigen(H[idx,idx],symmetric=TRUE)
+ print(signif(E$values,3))
+ D[,idx]=T[,idx]%*%E$vectors%*%diag(1/sqrt(pmax(abs(E$values),1e-5)))
+ forced[]=0
+ lo=zero-Inf;lo[v]=-anchor[v]/D[v,v]
+ h=if(n==2)2e-6 else 3e-5
+ g=function(x){
+  V(x)
+  forced[,k$indic_pos==1]<<-sign(rawTrace)
+  on.exit(forced[]<<-0)
+  c(deflator_controlled_gradient(V,x,h))
+ }
+ a=nlminb(zero,fn,gradient=g,lower=lo,control=list(iter.max=70,eval.max=400,rel.tol=1e-15,x.tol=1e-11))
+ print(a$message)
+ anchor=point;D=B
+ gg=deflator_controlled_gradient(V,zero,5e-7)
+ if(point[v]==0)gg[v]=min(0,gg[v])
+ cat('end',iter,best,max(abs(gg)),'\n')
+ if(max(abs(gg))<1e-4)break
+}
+}else{
+ # The fourth-cumulant fit lies at a kink. Start on the adjacent side
+ # of update 173 selected by the one-sided descent check at this warm start.
+ # Only exact gains under the unconstrained filter are retained.
+D=S;D[v,v]=.0004
+for(iter in 1:6){
+ anchor=point;best=evaluate(anchor)
+ init=rawTrace;init[173]=-abs(init[173])
+ forced[,k$indic_pos==1]=sign(init)
+ p=22;I=diag(p)
+ ev=function(x){
+  z=V(x)
+  if(z>1e11)return(c(1e12,init))
+  c(z,rawTrace)
+ }
+ h=3e-6
+ Jacob=function(x,u){
+  sapply(1:p,function(i){
+   y=h*I[,i]
+   if(free[i]==v&&x[i]-h<lo[i])return((ev(x+y)-u)/h)
+   (ev(x+y)-ev(x-y))/(2*h)
+  })
+ }
+ lo=zero-Inf;lo[v]=-anchor[v]/D[v,v]
+ J=Jacob(zero,ev(zero))[-1,]
+ sizes=pmax(1e-12,sqrt(rowSums(J^2)))
+ ix=head(order(abs(init)/sizes),35)
+ sc=-sign(init[ix])/sizes[ix]
+ cat('round',iter,best,ix[1:6],'\n')
+ last=NULL;obj=NULL;cnt=0
+ compute=function(x){
+  if(identical(x,last))return(obj)
+  cnt<<-cnt+1
+  u=ev(x)
+  forced[]<<-0
+  val=fn(x)
+  forced[,k$indic_pos==1]<<-sign(init)
+  if(cnt%%20==0)cat(cnt,format(best,digits=12),val,u[1],max(u[-1][ix]*sc),'\n')
+  j=Jacob(x,u)
+  last<<-x
+  obj<<-list(f=list(objective=u[1]-start,gradient=j[1,]),g=list(constraints=u[-1][ix]*sc,jacobian=j[-1,][ix,]*sc))
+  obj
+ }
+ start=best
+ a=nloptr::nloptr(zero,eval_f=function(x)compute(x)$f,lb=pmax(lo,-2),ub=zero+2,eval_g_ineq=function(x)compute(x)$g,opts=list(algorithm="NLOPT_LD_SLSQP",maxeval=230,ftol_abs=1e-11,xtol_rel=1e-10))
+ print(a$message)
+ forced[]=0
+ cat('final',best,'\n')
+ if(start-best<1e-7)break
+}
+ # Polish in the tangent space at the three active gamma projections.
+ anchor=point
+D=B
+V=function(x)evaluate(lift(x))
+act=c(164,388,432)
+idx=which(free!=v)
+for(iter in 1:6){
+ forced[]=0
+ value=V(zero)
+ init=rawTrace
+ sig=sign(init);sig[act]=-1
+ forced[,k$indic_pos==1]=sig
+ ev=function(x){
+  z=V(x);stopifnot(z<1e10)
+  c(z,rawTrace[act])
+ }
+ jac=function(h) sapply(idx,function(i){
+  x=zero;x[i]=h;(ev(x)-ev(-x))/(2*h)
+ })
+ J=jac(4e-6)
+ A=J[-1,];g=J[1,]
+ inv=t(A)%*%solve(tcrossprod(A))
+ beta=c(g%*%inv)
+ Z=qr.Q(qr(t(A)),complete=TRUE)[,-seq_along(act)]
+ r=g-c(t(A)%*%beta)
+ cat('start',iter,format(value,digits=14),max(abs(r)),beta,init[act],'\n')
+ if(max(abs(r))<4e-5)break
+ L=function(d){
+  x=zero;x[idx]=d
+  z=ev(x)
+  (z[1]-value)-sum(z[-1]*beta)
+ }
+ p=ncol(Z);h=1e-4
+ q=function(d)L(Z%*%d)
+ I=diag(p)
+ s=sapply(1:p,function(i)(q(I[,i]*h)+q(-I[,i]*h)-2*q(I[,i]*0))/h^2)
+ T=Z%*%diag(pmin(4,1/sqrt(pmax(abs(s),.01))))
+ h=c(.0005,.001,.00025)[1+(iter-1)%%3]
+ F=function(d)L(T%*%d*h)
+ H=matrix(0,p,p)
+ for(i in 1:p)for(j in 1:i){
+  a=I[,i]+I[,j];b=I[,i]-I[,j]
+  H[i,j]=H[j,i]=(F(a)+F(-a)-F(b)-F(-b))/(4*h*h)
+ }
+ e=eigen(H,symmetric=TRUE)
+ print(signif(e$values,3))
+ d=-T%*%e$vectors%*%(crossprod(e$vectors,crossprod(T,r))/pmax(abs(e$values),1e-7))
+ cat('step',max(abs(d)),sum(d*g),'\n')
+ best=value;point=anchor
+ for(t in 2^-(0:10)){
+  x=zero;x[idx]=t*d
+  forced[,k$indic_pos==1]=sig
+  for(j in 1:5)x[idx]=x[idx]-c(inv%*%ev(x)[-1])
+  forced[]=0;z=V(x)
+  if(z<best){point=lift(x);best=z;break}
+ }
+ if(best==value)break
+ anchor=point
+ saveRDS(list(eta=anchor,val=best),path)
+}
+}
+forced[]=0
+answer=readRDS(path)
+value=evaluate(answer$eta)
+stopifnot(value<=initial+1e-7,abs(value-answer$val)<1e-6)
+write.csv(data.frame(initial=initial,refined=value,reference=f$final$original),file.path(dir,"comparison.csv"),row.names=FALSE)

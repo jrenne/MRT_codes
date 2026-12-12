@@ -1,63 +1,63 @@
 \section{Results}\label{sec:results}
-\JEDCrev{We first assess the retained model's survey-moment fit, then report joint risks, predictive covariance evaluation, and responses of distributions to external surprises. All main figures use the 22-parameter four-driver specification without $z_5$. Descriptive figures use full-sample smoothed states; forecast evaluation and local projections use filtered states. The covariance exercise estimates parameters through 2006; the other main applications retain the full-sample estimate.}
-\subsection{Distributional fit and persistent--transitory components}\label{sub.sec:risks}
-\JEDCrev{Figure~\ref{fig:retained_fit} shows the first three fitted cumulants at calendar 8Q for the retained 22-parameter model. Effective survey maturities rotate through the year: a fixed calendar 8Q observation appears once a year, while intervening model values are reconstructed using observations at other maturities and the common dynamics. The mean fits are close, while variances and third cumulants show larger discrepancies, particularly around extreme episodes. We interpret fitted third cumulants as asymmetry in percentage points cubed; standardized skewness divides them by the variance to the power $3/2$.}
+
+The SPF reports separate distributions for inflation and GDP growth at changing horizons. We first examine how closely the model reproduces these distributions. We then use the joint distribution to measure stagflation risk and evaluate one-year covariance forecasts against realized outcomes. Finally, we hold forecast horizons fixed to study how growth prospects change after oil supply news and uncertainty-related events.
+
+\subsection{Survey fit and the trend--cycle decomposition}\label{sub.sec:risks}
+
+Figure~\ref{fig:retained_fit} illustrates how the model fills gaps in the survey record. The SPF provides an eight-quarter forecast only once a year. In the intervening quarters, forecasts at other maturities and realized outcomes inform the eight-quarter estimates through the common factor dynamics. At dates when we observe the eight-quarter distribution, the fitted means track the survey means closely. Discrepancies are larger for variances and third cumulants, particularly during periods of sharp movements in these moments. Online Appendix~\ref{OA-app:retained_fit} reports the fit at all four estimation horizons and at the four-quarter horizon held out of estimation and filtering.
+
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth]{Figures_JEDC/retained_fit_main.pdf}
-\caption{\JEDCrev{Survey cumulants and the retained model: calendar 8Q}}\label{fig:retained_fit}
+\caption{Observed and fitted survey cumulants at calendar horizon 8Q}\label{fig:retained_fit}
 \begin{minipage}{\linewidth}\footnotesize
-\JEDCrev{The columns concern GDP-deflator inflation and real GDP growth. Rows give means, variances, and third cumulants in percentage points and their powers. Black curves evaluate model cumulants at full-sample smoothed states; open circles are observed SPF cumulants. Parameters are estimated using calendar horizons 5Q--8Q; calendar 4Q is excluded.}
+ The columns concern GDP-deflator inflation and real GDP growth. Rows give means, variances, and third cumulants in percentage points and their powers. Black curves evaluate model cumulants at full-sample smoothed states; open circles are observed SPF cumulants. Parameters are estimated using calendar horizons 5Q--8Q; calendar 4Q is excluded.
 \end{minipage}\end{figure}
-\JEDCrev{Online Appendix~\ref{OA-app:retained_fit} gives the complete 5Q--8Q cumulant fit and the 4Q diagnostic excluded from estimation and filtering. Figure~\ref{fig:retained_densities} shows the fitted distributions themselves at three survey dates. The model captures changes in location, dispersion, and asymmetry across dates and jointly fits inflation and growth. Densities are obtained by Fourier inversion of the affine characteristic function \citep{Duffie_Pan_Singleton_2000}, using the same retained estimates and smoothed states as the cumulant fits. This construction also supplies distributions at maturities not directly observed in a given survey.}
+
+The first three cumulants enter estimation directly. To see how well they capture the shape of the survey distributions, Figure~\ref{fig:retained_densities} compares fitted densities with SPF histograms and their Gaussian-mixture interpolations at three survey dates. We recover the densities by Fourier inversion of the model's conditional characteristic function \citep{Duffie_Pan_Singleton_2000}, using the same full-sample smoothed states as in Figure~\ref{fig:retained_fit}.
+
 \begin{figure}[htbp]\centering
 \caption{Fitted inflation and GDP-growth distributions}\label{fig:retained_densities}\label{fig:GDPdistri}\label{fig:Infldistri}
 \includegraphics[width=\linewidth]{Figures_JEDC/retained_density_main.pdf}
 \begin{minipage}{\linewidth}\footnotesize
-\textit{Notes}: Rows show GDP-deflator inflation and real GDP growth; columns show the 1985Q4, 2007Q4, and 2017Q4 surveys. Gray bars are SPF histograms, dotted curves their Gaussian-mixture interpolation, and solid curves the retained 22-parameter model without $z_5$. Calendar 5Q at these survey dates concerns the following year's annual-average growth under the log-linear measurement approximation. Model densities condition on full-sample smoothed states and include known past growth as a deterministic shift. Open tail bins have finite display bounds; model inversion uses the full real line. Observation noise and posterior state or parameter uncertainty are excluded.
+\textit{Notes}: Rows show GDP-deflator inflation and real GDP growth; columns show the 1985Q4, 2007Q4, and 2017Q4 surveys. Gray bars are SPF histograms, dotted curves their Gaussian-mixture interpolation, and solid curves the fitted model. Calendar 5Q at these survey dates concerns the following year's annual-average growth under the log-linear measurement approximation. Model densities condition on full-sample smoothed states and include known past growth as a deterministic shift. Open tail bins have finite display bounds; model inversion uses the full real line. Observation noise and posterior state or parameter uncertainty are excluded.
 \end{minipage}\end{figure}
 
-\JEDCrev{The model also separates persistent level movements from cyclical deviations. Figure~\ref{fig:trend_cycle_growth} presents this decomposition for log prices and real GDP. The output cycle contains the sharp 2020 contraction and subsequent partial recovery, while the price cycle rises in 2021--2022. These components describe persistence within the statistical model. Cycles equal $\delta_C'\mathcal Y_t$ and trend increments equal $\bar\pi+\delta_T'\mathcal Y_t$. The level and trend share a common normalization at the first state date; cycles retain their estimated units.}
+To assess how closely the model fits the tails across all survey dates, we compare the 5th and 95th percentiles of the fitted distributions with those of the smoothed SPF densities \citep{DePolis_Petrella_Melosi_2025}. Across 178 observations at horizons of five to eight quarters, the median absolute differences at these percentiles are 0.12 and 0.14 percentage points for inflation and 0.26 and 0.17 percentage points for GDP growth.
+
+For both variables, the baseline fits each percentile more closely than specifications using two or four survey cumulants. The largest difference arises in the lower tail of GDP growth. At the 5th percentile, the median absolute error falls from 0.35 percentage points with two cumulants to 0.26 with three and rises to 0.52 with four. Online Appendix~\ref{OA-sub:robustness} reports the results by horizon and the numerical checks for the alternative specifications.
+
+The same factors that link forecasts across horizons also determine how much of a movement in the price level or real GDP persists. Figure~\ref{fig:trend_cycle_growth} decomposes each log level into its trend and cycle using \eqref{eq:Trend} and \eqref{eq:Cycle}. The output cycle captures the sharp contraction in 2020 and the subsequent partial recovery. The price cycle rises in 2021--2022, indicating that the model attributes part of the price surge to a transitory component.
+
 \begin{figure}[htbp]\centering
 \caption{Trend and cycle in the log GDP deflator and real GDP}\label{fig:trend_cycle_growth}
 \includegraphics[width=\linewidth]{Figures_JEDC/retained_trend_cycle.pdf}
 \begin{minipage}{\linewidth}\footnotesize
-\textit{Notes}: Retained 22-parameter model without $z_5$, using full-sample smoothed states dated 1981Q2--2026Q3. Left: reconstructed model level (solid) and trend (dashed); right: cycle. Units are 100 times natural logarithms. Total levels are normalized to zero in 1981Q2; the same constant is removed from the trend, leaving cycles unchanged. Levels integrate latent model growth. Online Appendix~\ref{OA-app:reference_diagnostics} gives the construction details and the factor estimates.
+\textit{Notes}: Estimates use full-sample smoothed states dated 1981Q2--2026Q3. Left: reconstructed model level (solid) and trend (dashed); right: cycle. Units are 100 times natural logarithms. Total levels are normalized to zero in 1981Q2; the same constant is removed from the trend, leaving cycles unchanged. Levels integrate latent model growth. Online Appendix~\ref{OA-app:reference_diagnostics} gives the construction details and the factor estimates.
 \end{minipage}\end{figure}
 
-\FloatBarrier
-\subsection{Inflation--growth dependence and joint adverse events}\label{sub.sec:decomposition}
-\JEDCrev{Online Appendix Figure~\ref{OA-fig:correlation} reports conditional inflation--growth correlations across horizons. Here we focus on the probabilities of joint adverse events.}
+\subsection{Inflation--growth dependence and stagflation risk}\label{sub.sec:decomposition}
 
+How much does dependence matter for the probability that high inflation coincides with a contraction in output? We define stagflation as inflation above $a=4\%$ and negative real GDP growth over the same four quarters. At each date $t$, we consider four-quarter windows ending $h$ quarters ahead, with $h\in\{4,6,8\}$. The first window covers the coming year and the last covers the following year.
 
-\JEDCrev{We use the estimated joint model} to \JEDCrev{compute probabilities} of stagflation. \JEDCrev{At} each date, we simulate the model 10,000 times \JEDCrev{over eight quarters}, \JEDCrev{conditional on the full-sample smoothed state estimates and retained 22-parameter estimates without $z_5$}. \JEDCrev{The event is} the \JEDCrev{simultaneous occurrence of} high \JEDCrev{year-on-year} inflation and negative \JEDCrev{year-on-year} GDP growth:
+We compare the joint probability with the product of the two marginal probabilities,
 \begin{align*}
-P\big(\pi_{t+h-4,t+h} > 4\% \ \& \ y_{t+h-4,t+h} < 0\%\big),
+p^J_{t,h}(a)&=P_t\bigl(\pi_{t+h-4,t+h}>a,\,\Delta y_{t+h-4,t+h}<0\bigr),\\
+p^I_{t,h}(a)&=P_t\bigl(\pi_{t+h-4,t+h}>a\bigr)
+              P_t\bigl(\Delta y_{t+h-4,t+h}<0\bigr).
 \end{align*}
-where $\pi_{t+h-4,t+h}$ and $y_{t+h-4,t+h}$ denote year-on-year inflation and GDP growth over the horizon $[t+h-4, t+h]$, respectively, with \JEDCrev{$h \in \{4,6,8\}$}.
+We compute both quantities from the same 10,000 simulated paths at each date, conditional on the full-sample parameter estimates and smoothed state. Their difference isolates the contribution of dependence while holding the marginal risks fixed.
 
-\JEDCrev{To assess the role of dependence, we compare the joint event probability $p^J_{t,h}(a)$ with an independence benchmark constructed from the same simulated marginals:
-\begin{equation*}
-p^I_{t,h}(a)=P_t(\pi_{t+h-4,t+h}>a)\,P_t(y_{t+h-4,t+h}<0),
-\end{equation*}
-where $a=4\%$ in the baseline event. Both probabilities use identical dates, horizons, year-on-year growth definitions, and parameter estimates. Their difference measures the contribution of model-implied dependence at fixed marginal probabilities.}
-
-
-\JEDCrev{Figure~\ref{fig:proba_stagflation} reports probabilities at four-, six-, and eight-quarter endpoints. At the 4\% inflation threshold, their respective estimated 2022 peaks are 11.05\%, 2.22\%, and 1.53\%. The independence benchmark, shown in Online Appendix Figure~\ref{OA-fig:JEDC_independence}, holds the marginals fixed. Joint and independent probabilities have time-series correlations of at least 0.9968, so marginal risks account for much of their variation. Dependence still affects levels: at the four-quarter 2022 peak, the joint probability is 11.05\%, compared with 12.82\% under independence, a reduction of 1.77 percentage points.}
+Figure~\ref{fig:proba_stagflation} shows that the rise in stagflation risk in 2022 was concentrated in the coming year. The peak probability was 11.05\% at the four-quarter horizon, 2.22\% at six quarters, and 1.53\% at eight quarters. At each horizon, the time-series correlation between $p^J_{t,h}$ and $p^I_{t,h}$ exceeds 0.996. The marginal risks thus account for most of the variation over time, although dependence can materially affect the level. At the four-quarter peak, for example, independence implies a probability of 12.82\%, 1.77 percentage points above the joint estimate.
 
 \begin{figure}[htbp]\centering
-\caption{Time-Varying Probabilities of Stagflation}\label{fig:proba_stagflation}
+\caption{Stagflation probabilities at three forecast horizons}\label{fig:proba_stagflation}
 \includegraphics[width=\linewidth]{Figures_JEDC/stagflation_main_gray.pdf}
 \begin{minipage}{\linewidth}\footnotesize
-\textit{Notes}: Model-implied probabilities of year-on-year inflation above 4\% and year-on-year GDP growth below 0\%, at four-, six-, and eight-quarter endpoints. Each series uses 10,000 simulations per date, conditional on the retained 22-parameter estimates without $z_5$ and full-sample smoothed states.
+\textit{Notes}: Model-implied probabilities of year-on-year inflation above 4\% and year-on-year GDP growth below 0\%, at four-, six-, and eight-quarter endpoints. Each series uses 10,000 simulations per date, conditional on full-sample parameter estimates and smoothed states.
 \end{minipage}\end{figure}
 
+Online Appendix Figures~\ref{OA-fig:correlation} and~\ref{OA-fig:JEDC_independence} report conditional correlations and the independence comparison. Figure~\ref{OA-fig:JEDC_thresholds} and Table~\ref{OA-tab:JEDC_stagflation} in the Online Appendix show how the probabilities change at inflation thresholds of 3\% and 5\%. The reported Monte Carlo errors measure simulation uncertainty conditional on the estimated states and parameters.
 
-\JEDCrev{Thresholds of 3\% and 5\% illustrate sensitivity to the event definition. Online Appendix Figure~\ref{OA-fig:JEDC_thresholds} and Table~\ref{OA-tab:JEDC_stagflation} report these comparisons using the same retained parameters, smoothed states, and paired simulation draws. Monte Carlo errors exclude parameter and state-estimation uncertainty.}
-
-\FloatBarrier
 \input{Inputs/covariance_evaluation_main.tex}
-\clearpage
 \input{Inputs/kanzig_lp_main.tex}
 \input{Inputs/piffer_lp_main.tex}
-\subsection{Higher-order survey information}\label{sub.sec:why_high_order}
-\JEDCrev{Online Appendix~\ref{OA-sub:robustness} compares in-sample survey-tail fit when the same four-driver specification is estimated using two, three, or four survey cumulants. The three-moment specification is the retained baseline. This exercise separates the information in higher survey moments from changes in the latent-factor specification. It assesses agreement with survey-implied percentiles, rather than calibration against realized tails \citep{DePolis_Petrella_Melosi_2025}.}

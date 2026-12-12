@@ -1,0 +1,116 @@
+# Use the full original model constructor and measurement equations.
+# The Joseph covariance update and Cholesky solves reduce cancellation.
+# Only derivative evaluations hold projection decisions fixed.
+source("code/R/US/stabilize_fixed_y4.R")
+root='estimates/moment_variants'
+n=as.integer(Sys.getenv("MRT_SURVEY_MOMENTS"))
+dir=file.path("output/moment_variants",paste0("moments",n))
+dir.create(dir,recursive=TRUE,showWarnings=FALSE)
+f=readRDS(file.path(root,paste0("moments",n),"fit","fit.rds"))
+ctx=deflator_context_from_fit(f)
+k=ctx$prepare.KF.model(f$model,ctx$observables)
+map=deflator_parameter_transforms(names(f$u),ctx)
+free=f$estimated_parameters
+B=f$numerical_stabilization$jacobian
+anchor=f$eta
+v="Gamma.Y0.r1"
+stopifnot(anchor[v]==0)
+zero=setNames(numeric(22),free)
+stopifnot(abs(ctx$criterion(f$u)-f$final$original)<1e-6)
+# Recompute the ordinary finite-difference screen using the published evaluator.
+screen=function(h,name){
+  fn=function(x){
+    e=anchor;e[free]=e[free]+c(B%*%x)
+    if(e[v]<0)return(1e12)
+    u=map$to_natural(e);u[names(f$fixed_parameters)]=f$fixed_parameters
+    ctx$criterion(u)+ctx$coordinate_guard(e)$value
+  }
+  g=deflator_controlled_gradient(fn,zero,h)
+  b=deflator_controlled_gradient(fn,zero,2*h)
+  stopifnot(attr(g,"one_sided")==1,attr(b,"one_sided")==1)
+  g[v]=min(g[v],0);b[v]=min(b[v],0)
+  direction=-g/max(1,sqrt(sum(g*g)))
+  gain=max(0,fn(zero)-sapply(c(1e-4,1e-3,1e-2),function(t)fn(direction*t)))
+  out=data.frame(max_score=max(abs(g)),step_agreement=max(abs(g-b)),probe_gain=gain)
+  write.csv(out,file.path(dir,name),row.names=FALSE)
+  out
+}
+ordinary=screen(1e-5,"diagnostics.csv")
+small=screen(5e-7,"diagnostics_small.csv")
+if(n==2)stopifnot(small$max_score<.001,small$step_agreement<.001,small$probe_gain<1e-5)
+source("code/R/JEDC/regional_filter.R")
+V=function(x){
+ e=anchor;e[free]=e[free]+c(B%*%x)
+ u=map$to_natural(e)
+ u[names(f$fixed_parameters)]=f$fixed_parameters
+ ctx$criterion(u)+ctx$coordinate_guard(e)$value
+}
+value=V(zero)
+init=rawTrace
+cat('objective',format(value,digits=14),'guard',ctx$coordinate_guard(anchor)$value,'variance',anchor[v],'\n')
+ev=function(x){
+ val=V(x);stopifnot(val<1e10)
+ c(val,rawTrace)
+}
+jac=function(h){
+ a=ev(zero)
+ sapply(1:22,function(i){
+  x=zero;x[i]=h
+  if(free[i]==v&&anchor[v]==0)return((-3*a+4*ev(x)-ev(2*x))/(2*h))
+  (ev(x)-ev(-x))/(2*h)
+ })
+}
+forced[,k$indic_pos==1]=sign(init)
+G=jac(1e-6)[-1,]
+dist=abs(init)/sqrt(rowSums(G^2))
+ix=head(order(dist),9)
+print(signif(cbind(ix,init[ix],dist[ix]),5))
+act=which(dist<1e-7)
+print(act)
+stopifnot(abs(value-f$final$original)<1e-6,f$guard<1e-10)
+write.csv(data.frame(index=ix,raw=init[ix],distance=dist[ix]),file.path(dir,"nearest.csv"),row.names=FALSE)
+forced[]=0
+changes=function(h){
+ sum(sapply(1:22,function(i){
+  x=zero;x[i]=h
+  V(x);a=any(sign(rawTrace)!=sign(init))
+  if(free[i]==v)return(a)
+  V(-x);a+any(sign(rawTrace)!=sign(init))
+ }))
+}
+if(n==2){
+ stopifnot(length(act)==0)
+ steps=c(2e-5,1e-5,1e-6,5e-7)
+ checks=data.frame(h=steps,crossings=sapply(steps,changes))
+ print(checks)
+ write.csv(checks,file.path(dir,"crossings.csv"),row.names=FALSE)
+ stopifnot(all(checks$crossings[3:4]==0))
+}else{
+ stopifnot(length(act)==3,max(dist[act])<1e-8)
+ sigs=as.matrix(expand.grid(rep(list(c(-1,1)),length(act))))
+ rows=list()
+ for(i in seq_len(nrow(sigs))){
+  sig=sign(init);sig[act]=sigs[i,]
+  forced[,k$indic_pos==1]=sig
+  prev=NULL
+  for(h in c(4e-6,2e-6)){
+   J=jac(h)
+   A=J[1+act,,drop=FALSE]*sig[act]
+   A=rbind(A,diag(22)[13,])
+   A=A/sqrt(rowSums(A^2))
+   g=J[1,]
+   beta=solve(tcrossprod(A),A%*%g)
+   r=g-c(t(A)%*%beta)
+   # Feasibility in each adjacent region requires A d >= 0.
+   # Nonnegative multipliers give a lower bound on every directional derivative.
+   row=data.frame(region=i,h=h,signs=paste(ifelse(sigs[i,]>0,"+","-"),collapse=""),
+     max_residual=max(abs(r)),agreement=if(is.null(prev))NA else max(abs(prev-r)),
+     min_multiplier=min(beta),max_distance=max(dist[act]))
+   print(row);rows[[length(rows)+1]]=row
+   prev=r
+  }
+ }
+ tab=do.call(rbind,rows)
+ write.csv(tab,file.path(dir,"regional_checks.csv"),row.names=FALSE)
+ stopifnot(all(tab$min_multiplier>0),max(tab$max_residual)<.001,max(tab$agreement,na.rm=TRUE)<.001)
+}

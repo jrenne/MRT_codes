@@ -1,8 +1,5 @@
-Estimation using 4 survey moments
-
-Objective value: 3913.4819641627
-Y4 persistence: 0.9999, fixed during optimization.
-Survey calendar horizons: 5Q–8Q; 4Q is outside estimation and filtering.
-This specification is an exploratory robustness comparison. It has not passed
-the first-order convergence checks; no parameter standard errors are reported.
-Objective values across moment specifications are not directly comparable.
+SPF cumulants: 4
+Criterion: 3542.585673788
+Local first-order check: Eight adjacent regions
+Largest local residual: 0.00015585277325747
+The default finite-difference screen crosses projection boundaries and fails. See README.md for the separate local diagnostics.

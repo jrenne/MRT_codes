@@ -27,8 +27,8 @@ def main():
     scores = load('scores.csv')
     contrasts = load('score_comparisons.csv')
     lines = [r'\begin{table}[htbp]', r'\centering',
-        r'\caption{\JEDCrev{One-year covariance forecasts: variance and correlation combinations}}',
-        r'\label{tab:covariance_evaluation_scores}', r'\JEDCrev{', r'\small',
+        r'\caption{One-year covariance forecasts: variance and correlation combinations}',
+        r'\label{tab:covariance_evaluation_scores}', r'', r'\small',
         r'\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}', r'\toprule',
         r' & & \multicolumn{2}{c}{Covariance MSE} & \multicolumn{2}{c}{Gaussian loss} \\',
         r'\cmidrule(lr){3-4}\cmidrule(lr){5-6}',
@@ -47,7 +47,7 @@ def main():
             lines.append(r'\addlinespace')
     lines += [r'\bottomrule', r'\end{tabular*}', r'\par\medskip',
         r'\footnotesize\textit{Notes}: S denotes the survey-informed affine model and D the VAR--DCC-GARCH benchmark. All four matrices use the same means within each panel. Lower losses indicate better forecasts. The full sample contains 71 annual windows; removing the seven windows whose targets overlap calendar 2020 leaves 64. Covariance MSE is in squared covariance units, with growth rates measured in percentage log points. The Gaussian loss is $\log|H_Q|+e_Q\,\!\textnormal{\ensuremath{\prime}}H_Q^{-1}e_Q$. See the text for the fixed mean forecasts and real-time vintage convention.',
-        r'}', r'\end{table}', '']
+        r'', r'\end{table}', '']
     # Use ordinary math-prime notation in the final typeset note.
     lines[-4] = lines[-4].replace(r'e_Q\,\!\textnormal{\ensuremath{\prime}}', r"e_Q'")
     TABLES.mkdir(parents=True, exist_ok=True)
@@ -61,8 +61,8 @@ def main():
         ('variances_at_MRT_correlation', 'Variances, holding survey-model correlation'),
     ]
     lines = [r'\begin{table}[htbp]', r'\centering',
-        r'\caption{\JEDCrev{Covariance-loss reductions excluding windows overlapping 2020}}',
-        r'\label{tab:covariance_evaluation_gains}', r'\JEDCrev{', r'\small',
+        r'\caption{Covariance-loss reductions excluding windows overlapping 2020}',
+        r'\label{tab:covariance_evaluation_gains}', r'', r'\small',
         r'\begin{tabularx}{\linewidth}{@{}Xrr@{}}', r'\toprule',
         r'Comparison & Common survey-model means & Common VAR means \\', r'\midrule']
     for comparison, label in labels:
@@ -76,7 +76,7 @@ def main():
         lines.append(' & '.join([label, *values]) + r' \\[0.4em]')
     lines += [r'\bottomrule', r'\end{tabularx}', r'\par\medskip',
         r'\footnotesize\textit{Notes}: Mean paired reductions in covariance squared error on the same 64 windows. Positive numbers favor the complete model or the component replacing its DCC counterpart. Brackets contain 95\% confidence intervals based on Bartlett HAC estimates with eight quarterly lags, preserving calendar gaps. These contributions hold the other component fixed and are not additive across rows.',
-        r'}', r'\end{table}', '']
+        r'', r'\end{table}', '']
     (TABLES / 'covariance_evaluation_gains.tex').write_text('\n'.join(lines), encoding='ascii')
     files = [RESULTS / n for n in ['scores.csv', 'score_comparisons.csv', 'gain_contributions.csv', 'comparison.rds']]
     files += [Path(__file__).resolve()] + [TABLES / n for n in ['covariance_evaluation_scores.tex', 'covariance_evaluation_gains.tex']]

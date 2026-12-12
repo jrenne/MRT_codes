@@ -165,30 +165,10 @@
   \par\noindent\hspace{1.5em}#1\hfill #2\par}
 \makeatother
 
-\newif\ifJEDCchanges
-\JEDCchangesfalse
-\DeclareRobustCommand{\JEDCrev}[1]{{\ifJEDCchanges\color{red}\hypersetup{citecolor=red,linkcolor=red,urlcolor=red}\fi#1}}
-
-\pdfstringdefDisableCommands{\def\JEDCrev#1{#1}}
 % Keep imported main-paper labels separate from local appendix labels/citations.
 \usepackage{etoolbox}
 \newcommand{\JEDCmainlabel}[1]{\ifcsundef{r@#1}{\csletcs{r@#1}{r@MAIN-#1}}{}}
-\AtBeginDocument{\forcsvlist{\JEDCmainlabel}{ProofProp5,ProofProp6,ProofProp7,app:exterior_bins,app:main_parameters,app:principal_cumulants,app:principal_transform,eq:ARGprocess,eq:Cycle,eq:EGFcsters_affine,eq:GDPfourq,eq:GDPtilde,eq:Lambdas,eq:Trend,eq:X,eq:Y1,eq:Y2,eq:Y3,eq:Y4,eq:dy_delta,eq:exterior_histogram_mean,eq:exterior_lower,eq:exterior_upper,eq:gdp_TC,eq:mathcalYdynamics,eq:p_TC,eq:pi_delta,eq:principal_augmented_transform,eq:principal_one_step,eq:principal_transform,eq:yoyInflation,eq:zVAR,fig:GDPdistri,fig:Infldistri,fig:exterior_bin_adjustment,fig:kanzig_lp_gdp,fig:piffer_lp_gdp,fig:proba_stagflation,fig:retained_densities,fig:retained_fit,fig:trend_cycle_growth,prop:3rd_cum,prop:Expectation,prop:Variance,prop:principal_transform,sec:conclusion,sec:data,sec:estimation,sec:intro,sec:model,sec:results,sub.sec:covariance_oos,sub.sec:decomposition,sub.sec:dynamic_y,sub.sec:identification_JEDC,sub.sec:kanzig_lp,sub.sec:piffer_lp,sub.sec:risks,sub.sec:spec_model,sub.sec:survey.data,sub.sec:tc_model,sub.sec:why_high_order,tab:retained_parameters,tab:standardized_loadings}}
-
-% Highlight references newly cited by the added external diagnostic.
-\makeatletter
-\expandafter\def\csname JEDCnewref@Baumeister_Hamilton_2019\endcsname{1}
-\expandafter\def\csname JEDCnewref@Baumeister_Korobilis_Lee_2022\endcsname{1}
-\expandafter\def\csname JEDCnewref@Kanzig_2021\endcsname{1}
-\expandafter\def\csname JEDCnewref@Engle_2002_DCC_JEDC\endcsname{1}
-\expandafter\def\csname JEDCnewref@Jorda_2005_JEDC\endcsname{1}
-\expandafter\def\csname JEDCnewref@Piffer_Podstawski_2018_JEDC\endcsname{1}
-\AtBeginEnvironment{thebibliography}{%
-  \let\JEDCoriginalbibitem\@lbibitem
-  \def\@lbibitem[#1]#2{%
-    \normalcolor\JEDCoriginalbibitem[#1]{#2}%
-    \ifJEDCchanges\ifcsname JEDCnewref@#2\endcsname\color{red}\fi\fi}}
-\makeatother
+\AtBeginDocument{\forcsvlist{\JEDCmainlabel}{ProofProp5,ProofProp6,ProofProp7,app:exterior_bins,app:principal_cumulants,app:principal_transform,eq:ARGprocess,eq:Cycle,eq:EGFcsters_affine,eq:GDPfourq,eq:GDPtilde,eq:Lambdas,eq:Trend,eq:X,eq:Y1,eq:Y2,eq:Y3,eq:Y4,eq:dy_delta,eq:exterior_histogram_mean,eq:exterior_lower,eq:exterior_upper,eq:gdp_TC,eq:mathcalYdynamics,eq:p_TC,eq:pi_delta,eq:principal_augmented_transform,eq:principal_one_step,eq:principal_transform,eq:yoyInflation,eq:zVAR,fig:GDPdistri,fig:Infldistri,fig:exterior_bin_adjustment,fig:kanzig_lp_gdp,fig:piffer_lp_gdp,fig:proba_stagflation,fig:retained_densities,fig:retained_fit,fig:trend_cycle_growth,prop:3rd_cum,prop:Expectation,prop:Variance,prop:principal_transform,sec:conclusion,sec:data,sec:estimation,sec:intro,sec:model,sec:results,sub.sec:covariance_oos,sub.sec:decomposition,sub.sec:dynamic_y,sub.sec:identification_JEDC,sub.sec:kanzig_lp,sub.sec:piffer_lp,sub.sec:risks,sub.sec:spec_model,sub.sec:survey.data,sub.sec:tc_model,tab:retained_parameters,tab:standardized_loadings}}
 
 \hypersetup{hidelinks}
 \begin{document}
@@ -211,7 +191,7 @@ Sarah \textsc{Mouabbi}, Jean-Paul \textsc{Renne}, Adrien \textsc{Tschopp}
 
 \vspace{0.9cm}
 
-The main paper contains the principal affine-transform and cumulant-recursion formulas with their proofs, complete parameter estimates and standardized loadings, fitted distributions, the trend--cycle decomposition, and the exterior-bin adjustment with its graphical illustration. This Online Appendix provides survey transformations, expanded matrices and tensor expressions, supplementary proofs including the fourth-order extension, numerical inference diagnostics, complete maturity fits, latent factors, and the covariance and external-news robustness checks.
+This Online Appendix provides survey transformations, expanded matrices and tensor expressions, supplementary proofs including the fourth-order extension, numerical inference diagnostics, complete maturity fits, latent factors, and the covariance and external-news robustness checks.
 
 \tableofcontents
 \addtocontents{toc}{~\hfill\textbf{Page}\par}

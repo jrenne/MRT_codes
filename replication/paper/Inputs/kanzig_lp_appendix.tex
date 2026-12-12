@@ -1,56 +1,56 @@
 \clearpage
-\section{\JEDCrev{External shocks and forecast cumulants}}\label{app:kanzig_lp}
+\section{External shocks and forecast cumulants}\label{app:kanzig_lp}
 \setcounter{table}{0}
 \setcounter{figure}{0}
 
-\subsection{\JEDCrev{Oil supply news: surprises, outcomes, and inference}}\label{app:external_lp_design}
-\JEDCrev{This exercise uses the full-sample 22-parameter specification with four $\mathcal{Y}$ factors and four gamma drivers, without $z_5$; loading signs are unrestricted and the persistence of $\mathcal{Y}_4$ is fixed at 0.9999. Parameters use the sample ending in 2026Q4, GDP-deflator inflation, real GDP growth, and SPF calendar horizons 5Q--8Q. Calendar 4Q observations enter neither estimation nor filtering. The exercise does not assign structural labels to individual factors. Unlike the pre-2007 covariance exercise, these local projections are not an out-of-sample forecast evaluation.}
+\subsection{Oil supply news: surprises, outcomes, and inference}\label{app:external_lp_design}
+This exercise uses the full-sample 22-parameter specification with four $\mathcal{Y}$ factors and four gamma drivers, without $z_5$; loading signs are unrestricted and the persistence of $\mathcal{Y}_4$ is fixed at 0.9999. Parameters use the sample ending in 2026Q4, GDP-deflator inflation, real GDP growth, and SPF calendar horizons 5Q--8Q. Calendar 4Q observations enter neither estimation nor filtering. The exercise does not assign structural labels to individual factors. Unlike the pre-2007 covariance exercise, these local projections are not an out-of-sample forecast evaluation.
 
-\JEDCrev{We use the daily principal-component oil-futures surprise in the December 2023 vintage of the public data accompanying \citet{Kanzig_2021}. Its monthly sums reproduce the published oil supply surprise series; it is distinct from the oil supply news shock recovered from the author's VAR. Our regressions are reduced-form local projections on announcement surprises, not instrumental-variable projections normalized to a 1\% oil-price increase. Positive surprises are oriented toward higher oil prices. Daily announcements are summed strictly after the previous SPF deadline and through the current deadline, using actual dates published by the Federal Reserve Bank of Philadelphia.\footnote{The deadline series is available at \url{https://www.philadelphiafed.org/-/media/frbp/assets/surveys-and-data/survey-of-professional-forecasters/spf-release-dates.txt}. Unknown early deadlines are not imputed, and windows beyond the shock-data vintage are not filled with zeros.} The exposure sum is divided by its sample standard deviation, 2.67155 in the source's principal-component units. Lead zero is the first exposed survey, not an instantaneous announcement-day effect.}
+We use the daily principal-component oil-futures surprise in the December 2023 vintage of the public data accompanying \citet{Kanzig_2021}. Its monthly sums reproduce the published oil supply surprise series; it is distinct from the oil supply news shock recovered from the author's VAR. Our regressions are reduced-form local projections on announcement surprises, not instrumental-variable projections normalized to a 1\% oil-price increase. Positive surprises are oriented toward higher oil prices. Daily announcements are summed strictly after the previous SPF deadline and through the current deadline, using actual dates published by the Federal Reserve Bank of Philadelphia.\footnote{The deadline series is available at \url{https://www.philadelphiafed.org/-/media/frbp/assets/surveys-and-data/survey-of-professional-forecasters/spf-release-dates.txt}. Unknown early deadlines are not imputed, and windows beyond the shock-data vintage are not filled with zeros.} The exposure sum is divided by its sample standard deviation, 2.67155 in the source's principal-component units. Lead zero is the first exposed survey, not an instantaneous announcement-day effect.
 
-\JEDCrev{At survey quarter $Q$, the filtered state is indexed by the latest published quarter, $Q-1$. One-year outcomes aggregate quarterly log growth over $Q,\ldots,Q+3$; two-year outcomes cover $Q+4,\ldots,Q+7$. Both have annual length, rather than cumulating growth over eight quarters. Each cumulant is its affine function evaluated at the filtered state mean, as in the fitted measurement moments. These are not the cumulants of a mixture integrating posterior state uncertainty. Constant macroeconomic measurement variances are excluded from the economic cumulants; adding them would shift a variance constant without changing its response. No smoothed states are used, and truncating future observations leaves past filtered states unchanged.}
+At survey quarter $Q$, the filtered state is indexed by the latest published quarter, $Q-1$. One-year outcomes aggregate quarterly log growth over $Q,\ldots,Q+3$; two-year outcomes cover $Q+4,\ldots,Q+7$. Both have annual length, rather than cumulating growth over eight quarters. Each cumulant is its affine function evaluated at the filtered state mean, as in the fitted measurement moments. These are not the cumulants of a mixture integrating posterior state uncertainty. Constant macroeconomic measurement variances are excluded from the economic cumulants; adding them would shift a variance constant without changing its response. No smoothed states are used, and truncating future observations leaves past filtered states unchanged.
 
-\JEDCrev{For cumulant order $r=1,2,3$, maturity $H=4,8$, and response lead $\ell=0,\ldots,8$, we estimate \citep{Jorda_2005_JEDC}
+For cumulant order $r=1,2,3$, maturity $H=4,8$, and response lead $\ell=0,\ldots,8$, we estimate \citep{Jorda_2005_JEDC}
 \begin{equation}
  \widehat\kappa_{r,t+\ell}(H)=\alpha_{r,H,\ell}
  +\beta_{r,H,\ell}s_t+\gamma_{r,H,\ell}'W_{t-1}+u_{r,H,t+\ell}.
 \end{equation}
-Controls contain three quarter-of-year indicators and four lags each of the surprise, published inflation, published GDP growth, and the dependent cumulant. Macroeconomic controls use observations known at the previous survey, before the surprise window. All regressions use the same 125 origins, 1991Q4--2023Q4, with 21 regressors including the intercept. Four origins, 1996Q2--1997Q1, are omitted because a lagged macroeconomic control is missing. Bartlett HAC standard errors use eight lags on the quarterly calendar, preserving gaps, and the finite-sample factor $n/(n-k)$. Pointwise bands use Student-$t$ critical values at probabilities 0.84 and 0.95, yielding central 68\% and 90\% intervals. They do not account for parameter or state-reconstruction uncertainty, or simultaneous inference across leads, maturities, and cumulants.}
+Controls contain three quarter-of-year indicators and four lags each of the surprise, published inflation, published GDP growth, and the dependent cumulant. Macroeconomic controls use observations known at the previous survey, before the surprise window. All regressions use the same 125 origins, 1991Q4--2023Q4, with 21 regressors including the intercept. Four origins, 1996Q2--1997Q1, are omitted because a lagged macroeconomic control is missing. Bartlett HAC standard errors use eight lags on the quarterly calendar, preserving gaps, and the finite-sample factor $n/(n-k)$. Pointwise bands use Student-$t$ critical values at probabilities 0.84 and 0.95, yielding central 68\% and 90\% intervals. They do not account for parameter or state-reconstruction uncertainty, or simultaneous inference across leads, maturities, and cumulants.
 
-\JEDCrev{Figure~\ref{fig:kanzig_lp_inflation} complements the GDP responses in the main text. Inflation means rise at both maturities; the third cumulant is briefly positive one quarter after the first exposed survey. Variance responses are imprecise. A more negative GDP third cumulant suggests a more left-skewed forecast distribution; by itself it does not establish a change in any particular tail probability.}
+Figure~\ref{fig:kanzig_lp_inflation} complements the GDP responses in the main text. Inflation means rise at both maturities; the third cumulant is briefly positive one quarter after the first exposed survey. Variance responses are imprecise. A more negative GDP third cumulant suggests a more left-skewed forecast distribution; by itself it does not establish a change in any particular tail probability.
 
 \begin{figure}[p]
 \centering
 \includegraphics[width=\textwidth]{Figures_JEDC/kanzig_lp_inflation.pdf}
-\caption{\JEDCrev{Oil supply news and GDP-deflator inflation cumulants}}\label{fig:kanzig_lp_inflation}
+\caption{Oil supply news and GDP-deflator inflation cumulants}\label{fig:kanzig_lp_inflation}
 \begin{minipage}{\textwidth}\footnotesize
-\JEDCrev{Full-sample local projections, with 125 origins from 1991Q4 through 2023Q4. Dark and light bands show pointwise 68\% and 90\% intervals, conditional on reconstructed cumulants. Both maturity columns concern annual growth rates. Lead zero is the first exposed survey. Surprise normalization, controls, and calendar HAC8 inference are described above.}
+ Full-sample local projections, with 125 origins from 1991Q4 through 2023Q4. Dark and light bands show pointwise 68\% and 90\% intervals, conditional on reconstructed cumulants. Both maturity columns concern annual growth rates. Lead zero is the first exposed survey. Surprise normalization, controls, and calendar HAC8 inference are described above.
 \end{minipage}
 \end{figure}
 \clearpage
 
-\subsection{\JEDCrev{Oil supply news: pre-Covid and timing checks}}
-\JEDCrev{The pre-Covid regressions use 101 origins from 1991Q4 through 2017Q4, so that even the eight-quarter responses end by 2019Q4. We retain the baseline surprise scale and the same affine-model parameters. Thus the projection outcomes exclude Covid, although the cumulants still rely on full-sample parameter estimates; this is not a reestimation of the affine model using only pre-2020 data. Figures~\ref{fig:kanzig_lp_gdp_pre_covid} and \ref{fig:kanzig_lp_inflation_pre_covid} display all three cumulants with 68\% and 90\% bands.}
+\subsection{Oil supply news: pre-Covid and timing checks}
+The pre-Covid regressions use 101 origins from 1991Q4 through 2017Q4, so that even the eight-quarter responses end by 2019Q4. We retain the baseline surprise scale and the same affine-model parameters. Thus the projection outcomes exclude Covid, although the cumulants still rely on full-sample parameter estimates; this is not a reestimation of the affine model using only pre-2020 data. Figures~\ref{fig:kanzig_lp_gdp_pre_covid} and \ref{fig:kanzig_lp_inflation_pre_covid} display all three cumulants with 68\% and 90\% bands.
 
-\JEDCrev{Table~\ref{tab:kanzig_lp_checks} compares the first two GDP responses. The negative third-cumulant response remains separated from zero at 90\% at both maturities before Covid. The same holds when every announcement cutoff is moved 14 days earlier, allowing for responses submitted before the survey deadline. The earlier-cutoff exposure is standardized by its own sample standard deviation. Standardized skewness, $\kappa_3/\kappa_2^{3/2}$, also falls in both samples. This check helps distinguish the asymmetry response from a simple rescaling of variance, while remaining conditional on the model's reconstructed outcomes.}
+Table~\ref{tab:kanzig_lp_checks} compares the first two GDP responses. The negative third-cumulant response remains separated from zero at 90\% at both maturities before Covid. The same holds when every announcement cutoff is moved 14 days earlier, allowing for responses submitted before the survey deadline. The earlier-cutoff exposure is standardized by its own sample standard deviation. Standardized skewness, $\kappa_3/\kappa_2^{3/2}$, also falls in both samples. This check helps distinguish the asymmetry response from a simple rescaling of variance, while remaining conditional on the model's reconstructed outcomes.
 
 \input{Tables/kanzig_lp_robustness.tex}
 
 \begin{figure}[p]
 \centering
 \includegraphics[width=\textwidth]{Figures_JEDC/kanzig_lp_gdp_pre_covid.pdf}
-\caption{\JEDCrev{Real GDP growth cumulants: pre-Covid projections}}\label{fig:kanzig_lp_gdp_pre_covid}
+\caption{Real GDP growth cumulants: pre-Covid projections}\label{fig:kanzig_lp_gdp_pre_covid}
 \begin{minipage}{\textwidth}\footnotesize
-\JEDCrev{101 survey origins, 1991Q4--2017Q4; all dependent outcomes end by 2019Q4. Dark and light bands show pointwise 68\% and 90\% intervals, using calendar HAC8 and Student-$t$ critical values. Surprise units and affine-model parameters are those of the baseline. The restriction removes Covid from the projections, not from the parameter-estimation sample. Each column concerns a four-quarter growth rate.}
+101 survey origins, 1991Q4--2017Q4; all dependent outcomes end by 2019Q4. Dark and light bands show pointwise 68\% and 90\% intervals, using calendar HAC8 and Student-$t$ critical values. Surprise units and affine-model parameters are those of the baseline. The restriction removes Covid from the projections, not from the parameter-estimation sample. Each column concerns a four-quarter growth rate.
 \end{minipage}
 \end{figure}
 
 \begin{figure}[p]
 \centering
 \includegraphics[width=\textwidth]{Figures_JEDC/kanzig_lp_inflation_pre_covid.pdf}
-\caption{\JEDCrev{GDP-deflator inflation cumulants: pre-Covid projections}}\label{fig:kanzig_lp_inflation_pre_covid}
+\caption{GDP-deflator inflation cumulants: pre-Covid projections}\label{fig:kanzig_lp_inflation_pre_covid}
 \begin{minipage}{\textwidth}\footnotesize
-\JEDCrev{101 survey origins, 1991Q4--2017Q4; all dependent outcomes end by 2019Q4. Dark and light bands show pointwise 68\% and 90\% intervals, conditional on reconstructed cumulants. The full-sample affine-model parameters and baseline surprise scale remain fixed. Annual growth targets, controls, and calendar HAC8 inference are as in the baseline.}
+101 survey origins, 1991Q4--2017Q4; all dependent outcomes end by 2019Q4. Dark and light bands show pointwise 68\% and 90\% intervals, conditional on reconstructed cumulants. The full-sample affine-model parameters and baseline surprise scale remain fixed. Annual growth targets, controls, and calendar HAC8 inference are as in the baseline.
 \end{minipage}
 \end{figure}
 \clearpage
