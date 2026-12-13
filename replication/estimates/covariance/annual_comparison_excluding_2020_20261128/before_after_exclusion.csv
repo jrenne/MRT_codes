@@ -1,9 +1,0 @@
-"group","horizon","target_type","mean_source","model","n","covariance_mse","qlike","mean_covariance","mean_correlation","percent_mse_gain"
-"all_windows",4,"sum_quarterly_vintages","MRT","MRT",71,19.0710131600162,5.80913433172396,0.622543787360594,0.34203339959239,34.0208600957458
-"all_windows",4,"sum_quarterly_vintages","MRT","DCC",71,28.9046101354021,5.65053886304066,-1.05824583818931,-0.347833833501876,0
-"all_windows",4,"sum_quarterly_vintages","MRT","MRT_variances_DCC_correlation",71,21.8050703631638,5.8695544755583,-0.573495453719796,-0.347833833501876,24.5619634341404
-"all_windows",4,"sum_quarterly_vintages","MRT","DCC_variances_MRT_correlation",71,20.0714421034973,5.55925410831382,1.39008021612769,0.34203339959239,30.5597203716858
-"exclude_2020",4,"sum_quarterly_vintages","MRT","MRT",64,7.7480163282555,4.11367862098924,0.568518990177612,0.32037625147714,15.3778138882749
-"exclude_2020",4,"sum_quarterly_vintages","MRT","DCC",64,9.15601059753519,3.32714796986558,-0.909183755729363,-0.347840834019361,0
-"exclude_2020",4,"sum_quarterly_vintages","MRT","MRT_variances_DCC_correlation",64,6.99190392468847,3.57344958429221,-0.562691268425979,-0.347840834019361,23.6359127132213
-"exclude_2020",4,"sum_quarterly_vintages","MRT","DCC_variances_MRT_correlation",64,11.1927830622905,3.62230947346346,1.08050811265488,0.32037625147714,-22.2451955800882

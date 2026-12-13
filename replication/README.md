@@ -11,66 +11,72 @@ GDP-deflator inflation, real GDP growth, and the means, variances, and third cum
 of SPF density forecasts across calendar horizons 5Q–8Q. Calendar 4Q is used as
 a diagnostic and enters neither estimation nor filtering.
 
-All data used in the paper are publicly available from the original providers
-or the authors' public replication files. No restricted-access data are required. Source links are listed in [`DATA_SOURCES.md`](DATA_SOURCES.md).
+The package is self-contained. All data are publicly available. See
+[`DATA_SOURCES.md`](DATA_SOURCES.md) for providers and vintages.
 
 ## Start here
 
-Use Python 3.10 or later. From this folder:
+Use only the `replication/` directory. Run the commands below from this
+directory with Python 3.10 or later.
 
 ```sh
 python3 -m pip install -r requirements.txt
 python3 reproduce.py
 ```
 
-The default run regenerates all numerical figure and table assets from the
-saved estimates and numerical outputs. Results go to `output/`. It requires no
-downloads, API keys, R installation, or parameter estimation. The two main LaTeX files contain the full text of the respective documents.
-The eight numerical table files are in `paper/Tables/`. The 4Q table is embedded
-in the appendix and its four rows are regenerated and checked against the source.
-The two TikZ illustrations are supplied as LaTeX sources.
+The default run rebuilds 29 figures in `output/Figures_JEDC/` and eight
+numerical tables in `output/Tables/` from the saved results. It checks each
+table against its LaTeX source and verifies the four rows of the 4Q diagnostic
+embedded in the Online Appendix. The two TikZ illustrations are in the
+manuscript sources. After installation, this run works offline and requires
+only Python.
 
-```sh
-python3 reproduce.py --check       # Verify all packaged input checksums
-python3 reproduce.py --paper       # Also compile the paper and Online Appendix
-```
+| Goal | Command | Additional software |
+|---|---|---|
+| Verify all packaged inputs | `python3 reproduce.py --check` | Python standard library only |
+| Rebuild both PDFs in `output/paper/` | `python3 reproduce.py --paper` | LaTeX with pdfLaTeX and BibTeX |
+| Recompute results at the saved estimates | `python3 reproduce.py --recompute` | R and a C++ compiler |
+| Recompute conditional standard errors | `python3 reproduce.py --inference` | R and a C++ compiler |
+| Check the two alternative specifications | `python3 reproduce.py --variants` | R and a C++ compiler |
+| Reproduce the supplementary diagnostics | `python3 reproduce.py --diagnostics` | R and a C++ compiler |
+| Resume baseline estimation for up to 600 seconds of optimization | `python3 reproduce.py --estimate --seconds 600` | R and a C++ compiler |
 
-`--paper` requires a LaTeX installation with the packages used in `paper/`.
-`reference/paper_inventory.json` maps every figure and table to its paper label.
-Table sources are compared with the manuscript on every default run.
+The [figure and table inventory](reference/paper_inventory.json) maps paper
+labels to source results. Figure paths are relative to `output/`. Each figure
+has a checksum for the reference PDF and one for its decompressed drawing
+stream, which excludes PDF timestamps. The [validation report](VALIDATION.json)
+records the numerical checks and tolerances.
 
 ## Numerical replay and estimation
 
-Install R 4.5.1 and a C++ compiler with RcppEigen support, then run:
-
-```sh
-Rscript install_R_packages.R
-python3 reproduce.py --recompute
-python3 reproduce.py --inference
-python3 reproduce.py --diagnostics
-python3 reproduce.py --estimate --seconds 600
-```
+For the optional R commands, install R and a C++ compiler, then run
+`Rscript install_R_packages.R` once. See [the tested environment](ENVIRONMENT.txt)
+for package versions and example runtimes.
 
 `--recompute` reruns filtering, smoothing, density inversion, joint-risk
-simulation, local projections and covariance forecasts at the saved affine
-parameters. It also refits the VAR/DCC benchmark and reproduces its annual
-simulation, checking against the frozen outputs. The evaluation retains the
-published common mean forecasts. `--inference` recomputes conditional parameter
-standard errors. `--estimate` resumes estimation from the saved parameters in a separate output
-folder; an optimization budget is not a convergence guarantee. Published
-estimates are never overwritten. Archive a numerical replay's output folder
-before running that replay again. Numerical-run logs are in `output/logs/`.
+simulation, local projections and covariance forecasting at the saved affine
+parameters. It refits the VAR/DCC benchmark and repeats its annual simulation.
+The evaluation retains the common mean forecasts used in the paper. Numerical
+comparisons are in `output/recomputed/replay_checks.csv` and
+`output/recomputed/benchmark_checks.csv`.
+
+`--inference` recomputes conditional standard errors for both parameters and
+standardized loadings. `--estimate` starts from the saved baseline parameters
+and writes a new fit to `output/estimate/`. The time budget controls the search
+duration and does not guarantee convergence. All commands leave the supplied
+estimates intact. Before repeating a numerical run, move its previous output
+directory. Logs for the baseline R commands are in `output/logs/`.
 
 ## Contents
 
 | Folder | Contents |
 |---|---|
-| `code/` | Numerical R/C++ routines and publication scripts; relative paths only |
-| `data/` | Frozen raw inputs, survey caches and validated descriptive exports |
-| `estimates/` | Model estimates, standard errors, forecast evaluation and external-news applications |
-| `paper/` | Manuscript, appendix, bibliography and analytical LaTeX sources |
-| `reference/` | Published figures, PDFs and the figure/table inventory |
-| `output/` | Generated files; not part of the immutable inputs |
+| `code/` | R and C++ model routines, diagnostics and Python scripts for figures and tables |
+| `data/` | Source vintages, survey fits and results used to draw the figures |
+| `estimates/` | Saved fits, starting values, standard errors and reference results for numerical checks |
+| `paper/` | Main text and Online Appendix LaTeX sources, bibliography files and numerical tables |
+| `reference/` | Paper and Online Appendix PDFs and the figure and table inventory |
+| `output/` | Generated figures, tables, logs and numerical results created on your machine |
 
 ## Alternative survey specifications (Online Appendix H)
 
@@ -80,6 +86,8 @@ compare 712 fitted quantiles per specification with the archived values
 (5th and 95th percentiles of 356 survey distributions). Move any previous
 `output/moment_variants/` directory before repeating this check.
 
+All three specifications use the same fixed persistence reported in
+[`fixed_parameters.csv`](estimates/retained/fixed_parameters.csv).
 In `estimates/moment_variants/estimation_summary.csv`, `screen` records the
 default finite-difference test. Its step of 1e-5 crosses projection boundaries
 in both alternatives. The separate `local_check` uses steps of 5e-7 and 1e-6
@@ -138,7 +146,8 @@ Parameter inference is conditional on the fixed persistence, active boundary and
 LP bands condition on reconstructed cumulants. Descriptive plots use smoothed
 states; the covariance evaluation and LPs use filtered states.
 
-See `DATA_SOURCES.md` for data provenance and `ENVIRONMENT.txt` for tested
-versions and runtimes. The MIT license applies to the code; third-party data
-retain their original providers' terms. `MANIFEST.csv` records input checksums
-and `SOURCE_MAP.csv` records source-file provenance for auditing.
+The [MIT license](LICENSE) applies to the code. Third-party data retain their
+providers' terms. [`MANIFEST.csv`](MANIFEST.csv) lists input checksums and
+[`SOURCE_MAP.csv`](SOURCE_MAP.csv) records the source paths of imported files.
+The [full archive](https://github.com/jrenne/MRT_codes/tree/9b6c48474daa8ec7702f10192d7445ed86f4e605/replication)
+also contains the separate reference figures and intermediate optimization files.

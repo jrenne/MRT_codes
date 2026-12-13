@@ -4,7 +4,7 @@ source('code/R/US/stabilize_fixed_y4.R')
 source('code/R/US/deflator_rts_gain.R')
 source('code/R/make_figures/make_figure_distributions_deflator.R')
 folder <- 'estimates/retained'
-out <- Sys.getenv('MRT_REPLICATION_OUTPUT',unset='../data/derived/descriptives')
+out <- Sys.getenv('MRT_REPLICATION_OUTPUT',unset='output/recomputed/descriptives')
 if(dir.exists(out))stop('Choose a fresh export folder')
 dir.create(out,recursive=TRUE)
 paths <- c(file.path(folder,'fit.rds'),file.path(folder,'fitted_states.rds'),

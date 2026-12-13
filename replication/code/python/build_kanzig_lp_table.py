@@ -57,7 +57,7 @@ inputs = ['lp_responses_68_90.csv','robustness_responses_68_90.csv','numerical_c
 manifest = {'experiment':str(source),'estimation_rerun':False,
  'inputs':{n:hashlib.sha256((source/n).read_bytes()).hexdigest() for n in inputs},
  'confidence_levels':[0.68,0.90], 'bands':'pointwise, conditional on reconstructed cumulants',
- 'scripts':['code/python/export_kanzig_lp_figures.R',
+ 'scripts':['code/python/draw_paper_grayscale.py',
             'code/python/build_kanzig_lp_table.py']}
 (revision/'Tables/kanzig_lp_sources.json').write_text(json.dumps(manifest,indent=2)+'\n')
 print('GDP robustness table and provenance written.')

@@ -1,7 +1,0 @@
-"check","maximum_error","passed"
-"training_data_future_mutation",0,TRUE
-"training_noise_future_mutation",0,TRUE
-"complete_pipeline_mean_prefix",0,TRUE
-"complete_pipeline_covariance_prefix",0,TRUE
-"4Q_mean_exclusion",0,TRUE
-"4Q_covariance_exclusion",0,TRUE

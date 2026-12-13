@@ -1,7 +1,0 @@
-Starting values for the 4-moment specification
-
-Parameters initialized from estimates/retained/fit.rds.
-Y4 persistence: 0.9999, fixed during optimization.
-Survey calendar horizons: 5Q–8Q; 4Q is outside estimation and filtering.
-Objective at the prepared starting values: 681693.46612335
-This file records starting values; it is not a convergence report.

@@ -32,7 +32,7 @@ manifest = {'experiment':str(source),'estimation_rerun':False,
  'input_sha256':{n:hashlib.sha256((source/n).read_bytes()).hexdigest() for n in inputs},
  'confidence_levels':[0.68,0.90],
  'inference':'pointwise Student-t, calendar Bartlett HAC8, n/(n-k); fixed reconstructed cumulants',
- 'scripts':['code/python/export_piffer_lp_figures.R',
+ 'scripts':['code/python/draw_paper_grayscale.py',
             'code/python/build_piffer_lp_assets.py']}
 (revision/'Tables/piffer_lp_sources.json').write_text(json.dumps(manifest,indent=2)+'\n')
 print('Dominant-event table and frozen-result provenance written.')

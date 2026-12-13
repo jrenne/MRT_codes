@@ -1,7 +1,7 @@
 # Run from MRT_codes. Recompute descriptive joint risks at the retained fit.
 # No optimization or state estimation; saved smoothed states are held fixed.
 source('code/R/US/stabilize_fixed_y4.R')
-out <- Sys.getenv('MRT_REPLICATION_OUTPUT',unset='../data/derived/joint_risk')
+out <- Sys.getenv('MRT_REPLICATION_OUTPUT',unset='output/recomputed/joint_risk')
 if(dir.exists(out))stop('Choose a fresh output directory')
 dir.create(out,recursive=TRUE)
 folder <- 'estimates/retained'
@@ -59,16 +59,12 @@ for(h in horizons) {
 }
 stopifnot(cg_error<1e-8,min_eigen>0)
 correlations <- do.call(rbind,records)
-joined <- correlations
-joined$term_premium_bps <- NA_real_
-stats <- do.call(rbind,lapply(split(joined,joined$horizon),function(a){
- ok <- is.finite(a$term_premium_bps)
+correlations <- correlations[order(correlations$date,correlations$horizon),]
+stats <- do.call(rbind,lapply(split(correlations,correlations$horizon),function(a){
  data.frame(horizon=a$horizon[1],minimum=min(a$correlation),maximum=max(a$correlation),
-  mean=mean(a$correlation),last=tail(a$correlation,1),
-  correlation_with_tp=if(sum(ok)>1)cor(a$correlation[ok],a$term_premium_bps[ok]) else NA_real_,n_with_tp=sum(ok))
+  mean=mean(a$correlation),last=tail(a$correlation,1))
 }))
-write.csv(joined,file.path(out,'conditional_correlations.csv'),row.names=FALSE)
-
+write.csv(correlations,file.path(out,'conditional_correlations.csv'),row.names=FALSE)
 write.csv(stats,file.path(out,'correlation_summary.csv'),row.names=FALSE)
 print(stats,row.names=FALSE)
 
@@ -164,8 +160,6 @@ writeLines(c('Joint-risk calculations at saved parameter estimates and full-samp
  'Stagflation thresholds are annual log growth in percentage points; joint and marginal events use identical paired draws.',
  'Noncentral gamma transitions are drawn by a Poisson mixture, followed by conditionally Gaussian Y innovations.',
  'Correlation uses the exact affine transition covariance recursion; the covariance recursion is evaluated directly.',
- 'Term premium is the frozen 2026-11-26 FRED THREEFYTP10 vintage, averaged within survey quarter and converted to basis points.',
- 'This is a descriptive comparison using smoothed states and full-quarter term-premium observations, not a real-time forecast.',
  paste('Runtime seconds:',round(as.numeric(difftime(Sys.time(),started,units='secs')),2))),file.path(out,'method.txt'))
 stopifnot(identical(hash,tools::md5sum(inputs)))
 print(summary,row.names=FALSE)

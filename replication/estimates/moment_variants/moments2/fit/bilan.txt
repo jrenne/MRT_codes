@@ -1,5 +1,0 @@
-SPF cumulants: 2
-Criterion: 613.0072094387
-Local first-order check: Smaller finite differences
-Largest local residual: 0.000340605765813962
-The default finite-difference screen crosses projection boundaries and fails. See README.md for the separate local diagnostics.

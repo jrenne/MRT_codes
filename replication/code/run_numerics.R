@@ -83,7 +83,8 @@ compare_annual_covariance_excluding_2020(file.path(base,'covariance'),file.path(
 compare<-function(actual,expected,columns=NULL,tolerance=1e-8) {
   a<-read.csv(actual);b<-read.csv(expected)
   if(!is.null(columns)){a<-a[,columns,drop=FALSE];b<-b[,columns,drop=FALSE]}
-  stopifnot(identical(dim(a),dim(b)))
+  stopifnot(identical(dim(a),dim(b)),identical(names(a),names(b)))
+  if ("date" %in% names(a)) stopifnot(identical(a$date,b$date))
   common<-names(a)[vapply(a,is.numeric,logical(1))&names(a)%in%names(b)]
   errors<-vapply(common,function(k){x<-a[[k]];y<-b[[k]];stopifnot(identical(is.na(x),is.na(y)));max(c(0,abs(x-y)),na.rm=TRUE)},numeric(1))
   stopifnot(max(errors)<tolerance)
@@ -92,6 +93,7 @@ compare<-function(actual,expected,columns=NULL,tolerance=1e-8) {
 checks<-list(
  compare(file.path(base,'descriptives/states.csv'),'data/derived/descriptives/states.csv'),
  compare(file.path(base,'descriptives/densities/densities.csv'),'data/derived/descriptives/densities/densities.csv'),
+ compare(file.path(base,'joint_risk/conditional_correlations.csv'),'data/derived/joint_risk/conditional_correlations.csv'),
  compare(file.path(base,'joint_risk/stagflation_diagnostics.csv'),'data/derived/joint_risk/stagflation_diagnostics.csv'),
  compare(file.path(base,'oil_news/lp_responses_68_90.csv'),'estimates/oil_news/lp_responses_68_90.csv',
   c('estimate','se','lower68','upper68','lower90','upper90')),

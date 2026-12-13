@@ -1,4 +1,4 @@
-# First reduced-form LP trial on the Piffer--Podstawski uncertainty proxy.
+# Local projections using the Piffer--Podstawski uncertainty proxy.
 # All affine parameters and filtered cumulants remain frozen.
 source('code/R/US/piffer_lp_helpers.R')
 
@@ -7,12 +7,13 @@ run_piffer_cumulant_lp <- function(output='estimates/uncertainty_news') {
  base <- 'estimates/oil_news'
  data <- 'data/external/uncertainty_lp_20261128/author_files'
  fit_file <- 'estimates/retained/fit.rds'
- files <- c(fit_file,file.path(base,c('filtered_cumulants.csv','filtered_reconstruction.rds','numerical_checks.csv','input_checksums.csv')),
+ files <- c(fit_file,file.path(base,c('filtered_cumulants.csv','filtered_reconstruction.rds','numerical_checks.csv')),
   file.path(data,c('Download_20250430_Gold_Price.xls','Events_Database.xlsx','Instrument.xls','READ ME.txt','MAIN_Compute_instrument.m')),
   'data/external/uncertainty_lp_20261128/source_manifest.json',
   'data/external/kanzig_lp_20261128/spf-release-dates.txt',
   'code/R/US/run_piffer_cumulant_lp.R','code/R/US/piffer_lp_helpers.R',
   'code/R/US/kanzig_lp_helpers.R','code/R/JEDC/estimation/inference_helpers.R')
+ stopifnot(all(file.exists(files)))
  hashes <- tools::md5sum(files)
  stopifnot(unname(hashes[fit_file])=='bcefbc9ed535067dd46807950fabafb2')
  f <- readRDS(fit_file);reconstruction <- readRDS(file.path(base,'filtered_reconstruction.rds'))
