@@ -41,37 +41,88 @@ for v in fits:
 def scientific(x):
     mantissa,exponent=f'{float(x):.2e}'.split('e')
     return '$'+mantissa+r'\times10^{'+str(int(exponent))+'}$'
-def growth(k):
-    return f"{np.median(errors('real_output',k,5)):.3f}"
-t=['The baseline yields the smallest median absolute error for each variable and each percentile. The largest difference across specifications occurs at the 5th percentile of real GDP growth. The median error falls from {0} percentage points with two cumulants to {1} with three and rises to {2} with four. These comparisons concern the fit to survey distributions in sample.'.format(*map(growth,[2,3,4]))]
-t += ['', '\\begin{table}[htbp]\\centering\\small\\setstretch{1}', '\\caption{First-order checks by number of survey cumulants}\\label{tab:retained_moment_comparison_convergence}', '\\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}lrrl@{}}\\toprule', 'SPF cumulants & Criterion & Maximum residual & Local check\\\\\\midrule']
+diagnostics=root/'estimates/diagnostics'
+for file in ['paired.csv','projections.csv','heldout.csv']:
+    p=diagnostics/file
+    inputs[str(p.relative_to(root))]=hashlib.sha256(p.read_bytes()).hexdigest()
+dates={int(x['cumulants']):x for x in read(diagnostics/'projections.csv')}
+paired={(x['sample'],x['v'],int(x['p']),int(x['other'])):x
+        for x in read(diagnostics/'paired.csv') if x['L']=='2'}
+heldout={(x['variable'], int(x['percentile']), int(x['moments'])):float(x['absolute_error'])
+         for x in read(diagnostics/'heldout.csv')}
+
+def wins(percentile, alternative):
+    def keyed(order):
+        return {(v['date'],v['horizon']):float(v['absolute_error']) for v in rows
+            if int(v['moments'])==order and v['variable']=='real_output'
+            and int(v['percentile'])==percentile}
+    a,b=keyed(3),keyed(alternative)
+    assert a.keys()==b.keys()
+    return sum(a[k]<b[k] for k in a)
+
+n=len(errors('real_output',3,5))
+n52,n54,n952,n954=[wins(p,k) for p in (5,95) for k in (2,4)]
+t=[f'''The three-cumulant specification has the lowest median absolute error in all four comparisons pooled across horizons. For GDP growth, its 5th percentile is closer to the survey than that of the two-cumulant specification on {n52} of {n} dates and closer than that of the four-cumulant specification on {n54} dates. At the 95th percentile, the corresponding counts are {n952} and {n954}.''','']
+t += r'''\begin{table}[htbp]\centering\small\setstretch{1}
+\caption{Gamma state constraints and first-order checks by specification}\label{tab:retained_moment_comparison_convergence}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrl@{}}\toprule
+& & \multicolumn{2}{c}{Negative updates} & & \\
+\cmidrule(lr){3-4}
+Cumulants & Criterion & Dates & Penalty & Max.\ residual & Local check\\\midrule'''.splitlines()
+methods={2:'Smaller steps',3:'Boundary check',4:'Eight regions'}
 for v in fits:
-    t.append(' & '.join([v['moments'],f"{float(v['criterion']):,.2f}",scientific(v['local_residual']),v['method']])+r'\\')
-t += [
-    '\\bottomrule\\end{tabular*}\\par\\smallskip',
-    '\\begin{minipage}{\\linewidth}\\footnotesize',
-    'All specifications have four gamma drivers and 22 free parameters. The criterion includes the penalties for negative state updates and nonzero cycle means. Its level depends on the set of measurements and cannot be compared across rows. The last two columns report the largest absolute first-order residual in optimizer coordinates and the method used to account for binding constraints. The first Gaussian innovation variance is zero in all three fits. The tolerance is $10^{-3}$.',
-    '\\end{minipage}\\end{table}',
-    '',
-    'The filter sets negative updates of the gamma states to zero. A finite difference that crosses zero can therefore combine derivatives from different regions of the criterion. For the two- and four-cumulant fits, the maximum absolute scores at a step of $10^{-5}$ are 0.037 and 19.22, respectively. Both exceed the tolerance in Table~\\ref{tab:retained_moment_comparison_convergence}.',
-    '',
-    'With two cumulants, steps of $10^{-6}$ and $5\\times10^{-7}$ preserve the sign of every update. The resulting scores agree to within $6\\times10^{-6}$. With four cumulants, three updates lie at zero to numerical precision. We check the first-order conditions separately in each of the eight adjacent regions. Within each region, we express the gradient as a linear combination of the inward normals to the binding constraints plus a residual. All multipliers are positive, and the maximum absolute residual across regions and step sizes ($4\\times10^{-6}$ and $2\\times10^{-6}$) is below the tolerance. These checks assess local optimality.',
-    '',
-    '\\begin{table}[htbp]\\centering\\small\\setstretch{1}',
-    '\\caption{Survey-tail agreement under the retained four-driver architecture}\\label{tab:JEDC_tail_summary}\\label{tab:retained_moment_comparison}',
-    '\\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}llrrr@{}}\\toprule',
-    'Variable & Percentile & Two cumulants & Three cumulants & Four cumulants\\\\\\midrule',
-]
-for var,label in [('deflator','GDP-deflator inflation'),('real_output','Real GDP growth')]:
-    for percentile in [5,95]:
-        cells=[f"{np.median(errors(var,k,percentile)):.3f}" for k in [2,3,4]]
-        t.append(label+f' & {percentile}th & '+' & '.join(cells)+r'\\')
-t += [
-    '\\bottomrule\\end{tabular*}\\par\\smallskip',
-    '\\begin{minipage}{\\linewidth}\\footnotesize',
-    'Median absolute differences in percentage points between model percentiles and the corresponding percentiles of the smoothed SPF distributions. Each cell pools 178 observations at horizons 5Q--8Q through 2026Q4. All specifications use the same calendar weights, realized growth to date, and measurement-error adjustments. We compute model percentiles by Fourier inversion conditional on full-sample smoothed states, excluding observation noise and uncertainty about states and parameters. Table~\\ref{tab:retained_moment_comparison_convergence} reports the numerical checks.',
-    '\\end{minipage}\\end{table}',
-]
+    k=int(v['moments'])
+    penalty=float(dates[k]['penalty'])
+    assert abs(penalty-float(v['negative_state_penalty']))<1e-8
+    value='$<0.01$' if penalty<.01 else f'{penalty:.2f}' if penalty<1 else f'{penalty:.1f}'
+    t.append(' & '.join([str(k),f"{float(v['criterion']):,.1f}",dates[k]['negative_updates'],
+                         value,scientific(v['local_residual']),methods[k]])+r'\\')
+d2,d3,d4=[dates[k]['negative_updates'] for k in (2,3,4)]
+total=dates[3]['sample']
+t += r'''\bottomrule\end{tabular*}\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Notes.} Each specification has four gamma drivers and 22 free parameters. The criterion includes penalties for negative gamma updates and absolute cycle means above 0.5 percentage points. Its level depends on the measurements used and cannot be compared across rows. The third and fourth columns give the number of dates with at least one negative gamma update and the total penalty for such updates. The last two columns report the maximum absolute first-order residual in optimizer coordinates and the local check used. The tolerance is $10^{-3}$. The first Gaussian innovation variance is zero in all three fits.
+\end{minipage}\end{table}'''.splitlines()
+t += ['',fr'''The filter sets at least one negative gamma update to zero on {d4} of {total} dates with four cumulants, compared with {d3} in the baseline and {d2} with two cumulants (Table~\ref{{tab:retained_moment_comparison_convergence}}). The comparison of tail fit alone cannot separate the effects of adding the fourth cumulant from those of the more frequent corrections.''','']
+t += r'''The projection makes the criterion piecewise smooth. A finite difference that crosses zero can combine derivatives from different regions. At a step of $10^{-5}$, the maximum absolute scores are 0.037 and 19.2 for the two- and four-cumulant fits, respectively.
+
+With two cumulants, steps of $10^{-6}$ and $5\times10^{-7}$ preserve the sign of every update. The scores agree to within $6\times10^{-6}$. With four cumulants, three updates lie at zero to numerical precision before projection. In each of the eight adjacent regions, we express the gradient as a linear combination of the inward normals to the binding constraints plus a residual. All multipliers are positive and all residuals are below the tolerance at steps of $4\times10^{-6}$ and $2\times10^{-6}$.
+
+\begin{table}[htbp]\centering\small\setstretch{1}
+\caption{Median absolute percentile errors at horizons 5Q--8Q}\label{tab:JEDC_tail_summary}\label{tab:retained_moment_comparison}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrcc@{}}\toprule
+ & & \multicolumn{3}{c}{Median absolute error} & \multicolumn{2}{c}{95\% interval for reduction}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-7}
+Variable & Percentile & Two & Three & Four & Two minus three & Four minus three\\\midrule'''.splitlines()
+
+def tail_rows(sample):
+    digits=3 if sample=='est' else 2
+    for var,label in [('deflator','GDP-deflator inflation'),('real_output','Real GDP growth')]:
+        for p in [5,95]:
+            values={k:float(np.median(errors(var,k,p))) if sample=='est'
+                    else heldout[var,p,k] for k in [2,3,4]}
+            cells=[f'{values[k]:.2f}' for k in [2,3,4]]
+            for k in (2,4):
+                obs=paired[sample,var,p,k]
+                assert abs(float(obs['other_median'])-values[k])<1e-7
+                assert abs(float(obs['baseline'])-values[3])<1e-7
+                lo,hi=float(obs['lower']),float(obs['upper'])
+                cells.append(f'$[{lo:.{digits}f},{hi:.{digits}f}]$')
+            yield ' & '.join([label,f'{p}th',*cells])+r'\\'
+
+t += list(tail_rows('est'))
+t += r'''\bottomrule\end{tabular*}\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Notes.} Two, three, and four refer to the number of survey cumulants used in estimation. Errors are absolute differences in percentage points between model and survey percentiles, pooled over 178 observations at 5Q--8Q. Each interval concerns the reduction in median error obtained by using three cumulants instead of the indicated alternative. Positive values favor the baseline. The paired bootstrap holds the estimated parameters and smoothed states fixed. The model percentiles use Fourier inversion without observation noise. Table~\ref{tab:retained_moment_comparison_convergence} reports the first-order checks.
+\end{minipage}\end{table}'''.splitlines()
+# The four-quarter table is embedded in the appendix. Check all of its numeric rows.
+appendix=(root/'paper/main_Dec2026_OnlineAppendix_JEDC.tex').read_text()
+four_rows=list(tail_rows('out'))
+assert '\n'.join(four_rows) in appendix
+(r/'Tables/heldout_rows.tex').write_text('\n'.join(four_rows)+'\n')
+
 for count,(var,label) in enumerate([('deflator','GDP-deflator inflation'),('real_output','real GDP growth')]):
     t += [r'\begin{table}[p]\centering\small\setstretch{1}']
     if count:t.append(r'\ContinuedFloat')

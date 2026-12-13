@@ -1,21 +1,29 @@
 \begin{table}[htbp]
 \centering
-\caption{Covariance-loss reductions excluding windows overlapping 2020}
+\caption{Reductions in mean squared error for one-year covariance forecasts}
 \label{tab:covariance_evaluation_gains}
-
 \small
-\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
 \toprule
-Comparison & Common survey-model means & Common VAR means \\
+& \multicolumn{3}{c}{Common mean forecasts}\\
+\cmidrule(lr){2-4}
+& Survey model & Survey model & VAR \\
+& (preliminary) & (final) & \\
 \midrule
-Complete model relative to DCC & \multicell[c]{$1.408$\\$[-2.994,\ 5.810]$} & \multicell[c]{$2.555$\\$[-1.535,\ 6.645]$} \\[0.4em]
-Correlation, holding DCC variances & \multicell[c]{$-2.037$\\$[-10.716,\ 6.642]$} & \multicell[c]{$0.292$\\$[-3.923,\ 4.508]$} \\[0.4em]
-Correlation, holding survey-model variances & \multicell[c]{$-0.756$\\$[-3.141,\ 1.629]$} & \multicell[c]{$0.276$\\$[-1.149,\ 1.701]$} \\[0.4em]
-Variances, holding DCC correlation & \multicell[c]{$2.164$\\$[-2.351,\ 6.679]$} & \multicell[c]{$2.279$\\$[-1.768,\ 6.326]$} \\[0.4em]
-Variances, holding survey-model correlation & \multicell[c]{$3.445$\\$[-3.236,\ 10.126]$} & \multicell[c]{$2.263$\\$[-1.597,\ 6.122]$} \\[0.4em]
+\multicolumn{4}{l}{\textit{A. Survey model relative to VAR--DCC-GARCH}} \\[0.25em]
+All 71 windows & \multicell[c]{$9.8$\\$[-7.6,\ 27.3]$} & \multicell[c]{$8.9$\\$[-6.8,\ 24.6]$} & \multicell[c]{$8.2$\\$[-4.7,\ 21.1]$} \\[0.25em]
+64 windows excluding 2020 & \multicell[c]{$1.4$\\$[-3.0,\ 5.8]$} & \multicell[c]{$0.9$\\$[-2.8,\ 4.6]$} & \multicell[c]{$2.6$\\$[-1.5,\ 6.6]$} \\[0.25em]
+\midrule
+\multicolumn{4}{l}{\textit{B. Contribution of each component in the 64 windows excluding 2020}} \\[0.25em]
+Variances at DCC correlation & \multicell[c]{$2.2$\\$[-2.4,\ 6.7]$} & \multicell[c]{$1.6$\\$[-2.0,\ 5.2]$} & \multicell[c]{$2.3$\\$[-1.8,\ 6.3]$} \\[0.25em]
+Variances at survey-model correlation & \multicell[c]{$3.4$\\$[-3.2,\ 10.1]$} & \multicell[c]{$4.3$\\$[-3.4,\ 12.1]$} & \multicell[c]{$2.3$\\$[-1.6,\ 6.1]$} \\[0.25em]
+Correlation at DCC variances & \multicell[c]{$-2.0$\\$[-10.7,\ 6.6]$} & \multicell[c]{$-3.4$\\$[-13.2,\ 6.3]$} & \multicell[c]{$0.3$\\$[-3.9,\ 4.5]$} \\[0.25em]
+Correlation at survey-model variances & \multicell[c]{$-0.8$\\$[-3.1,\ 1.6]$} & \multicell[c]{$-0.7$\\$[-3.3,\ 2.0]$} & \multicell[c]{$0.3$\\$[-1.1,\ 1.7]$} \\[0.25em]
 \bottomrule
-\end{tabularx}
+\end{tabular*}
 \par\medskip
-\footnotesize\textit{Notes}: Mean paired reductions in covariance squared error on the same 64 windows. Positive numbers favor the complete model or the component replacing its DCC counterpart. Brackets contain 95\% confidence intervals based on Bartlett HAC estimates with eight quarterly lags, preserving calendar gaps. These contributions hold the other component fixed and are not additive across rows.
-
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Notes.} Each column uses the indicated means to compute forecast errors for all models. Panel A subtracts the survey model's covariance MSE from the benchmark's. Panel B replaces one benchmark component at a time with its survey-model counterpart, holding the other component at the indicated forecast. A positive entry favors the survey model or its component. Component gains need not sum to the overall gain. Brackets give pointwise 95\% confidence intervals for mean paired loss differences conditional on the fitted models. We use a Bartlett kernel with eight quarterly lags, preserving the calendar positions of missing and excluded origins. We compute differences before rounding.
+\end{minipage}
 \end{table}

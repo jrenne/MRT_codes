@@ -80,14 +80,22 @@ print('Five retained-model joint-risk figures exported in grayscale.')
 
 # Peak probabilities for each inflation threshold and forecast endpoint.
 observations=read('stagflation_diagnostics.csv')
-table=['\\begin{table}[htbp]\\centering', '\\caption{Retained-model stagflation probabilities at each 2022 peak}\\label{tab:JEDC_stagflation}', '\\begingroup\\small\\setstretch{1}', '\\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}rrlrrrr@{}}\\toprule', 'Inflation & Endpoint & Peak survey & Joint & Product & Gap & MC s.e.\\\\', 'threshold (\\%) & (quarters) & quarter & (\\%) & (\\%) & (p.p.) & (p.p.)\\\\\\midrule']
+table = r'''\begin{table}[htbp]\centering
+\caption{Peak stagflation probabilities in 2022 by threshold and horizon}\label{tab:JEDC_stagflation}
+\begingroup\small\setstretch{1}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrlrrrr@{}}\toprule
+Inflation & Endpoint & Peak survey & Joint & Product & Gap & MC s.e.\\
+threshold (\%) & (quarters) & quarter & (\%) & (\%) & (p.p.) & (p.p.)\\\midrule'''.splitlines()
 for threshold in (3,4,5):
     for horizon in (4,6,8):
         peak=max((row for row in observations if row['date'].startswith('2022-')
                   and int(row['horizon'])==horizon and int(row['inflation_threshold'])==threshold),
                  key=lambda row:float(row['joint']))
         quarter=1+(int(peak['date'][5:7])-1)//3
-        numbers=[f"{100*float(peak[col]):.2f}" for col in ('joint','independent','dependence_gap','gap_mc_se')]
+        numbers=[f"{100*float(peak[col]):.{2 if col=='gap_mc_se' else 1}f}" for col in ('joint','independent','dependence_gap','gap_mc_se')]
         table.append(' & '.join([str(threshold),str(horizon),f'2022Q{quarter}']+numbers)+r'\\')
-table+=['\\bottomrule\\end{tabular*}\\par\\smallskip', '\\begin{minipage}{\\linewidth}\\footnotesize', ' Each row selects the highest joint probability within the survey year 2022 for that threshold and endpoint. The event is year-on-year GDP-deflator inflation above the threshold and real GDP growth below zero. Product multiplies the same simulated marginals; gap is joint minus product. All entries use the retained four-driver estimate and 10,000 paired paths per date, conditional on full-sample smoothed states. MC s.e. is the Monte Carlo standard error of the gap, accounting for shared draws. It excludes parameter and state-estimation uncertainty and does not adjust for peak selection.', '\\end{minipage}\\endgroup\\end{table}']
+table += r'''\bottomrule\end{tabular*}\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Notes.} Each row gives the 2022 survey date with the highest joint probability of inflation above the threshold and negative real GDP growth over the four quarters ending at the indicated horizon. Product is the probability under independence. Gap is the joint probability minus the product, computed before rounding. The Monte Carlo standard error of the gap accounts for the use of the same 10,000 paths for both probabilities. It conditions on estimated parameters and smoothed states and excludes uncertainty from peak selection.
+\end{minipage}\endgroup\end{table}'''.splitlines()
 (r/'Tables/retained_stagflation_summary.tex').write_text('\n'.join(table)+'\n')

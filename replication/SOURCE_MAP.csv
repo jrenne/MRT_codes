@@ -324,49 +324,16 @@ Replication adaptation (December 2026)/code/python/build_kanzig_lp_table.py,code
 Replication adaptation (December 2026)/code/python/build_piffer_lp_assets.py,code/python/build_piffer_lp_assets.py
 Replication adaptation (December 2026)/code/python/build_retained_moment_comparison.py,code/python/build_retained_moment_comparison.py
 Overleaf/MRT Project/main_Dec2026_JEDC.tex,paper/main_Dec2026_JEDC.tex
-Overleaf/MRT Project/Inputs/introduction_neutral.tex,paper/Inputs/introduction_neutral.tex
-Overleaf/MRT Project/Inputs/data_compact.tex,paper/Inputs/data_compact.tex
-Overleaf/MRT Project/Inputs/model_spec_compact.tex,paper/Inputs/model_spec_compact.tex
-Overleaf/MRT Project/Inputs/estimation_compact.tex,paper/Inputs/estimation_compact.tex
-Overleaf/MRT Project/Inputs/results_compact.tex,paper/Inputs/results_compact.tex
-Overleaf/MRT Project/Inputs/covariance_evaluation_main.tex,paper/Inputs/covariance_evaluation_main.tex
-Overleaf/MRT Project/Inputs/kanzig_lp_main.tex,paper/Inputs/kanzig_lp_main.tex
-Overleaf/MRT Project/Inputs/piffer_lp_main.tex,paper/Inputs/piffer_lp_main.tex
-Overleaf/MRT Project/Inputs/conclusion_neutral.tex,paper/Inputs/conclusion_neutral.tex
-Overleaf/MRT Project/Inputs/main_principal_appendices.tex,paper/Inputs/main_principal_appendices.tex
-Overleaf/MRT Project/Inputs/principal_cumulant_proofs.tex,paper/Inputs/principal_cumulant_proofs.tex
-Overleaf/MRT Project/Inputs/propositions/prop_Expectation.tex,paper/Inputs/propositions/prop_Expectation.tex
-Overleaf/MRT Project/Inputs/propositions/prop_Variance.tex,paper/Inputs/propositions/prop_Variance.tex
-Overleaf/MRT Project/Inputs/propositions/prop_3rd_cum.tex,paper/Inputs/propositions/prop_3rd_cum.tex
 Overleaf/MRT Project/Tables/retained_parameters_compact.tex,paper/Tables/retained_parameters_compact.tex
 Overleaf/MRT Project/Tables/retained_standardized_loadings.tex,paper/Tables/retained_standardized_loadings.tex
-Overleaf/MRT Project/Inputs/main_exterior_bins_appendix.tex,paper/Inputs/main_exterior_bins_appendix.tex
-Overleaf/MRT Project/Inputs/figure_exterior_bins_main.tex,paper/Inputs/figure_exterior_bins_main.tex
 Overleaf/MRT Project/references_MRT.bib,paper/references_MRT.bib
 Overleaf/MRT Project/references_JEDC_additions.bib,paper/references_JEDC_additions.bib
 Overleaf/MRT Project/main_Dec2026_OnlineAppendix_JEDC.tex,paper/main_Dec2026_OnlineAppendix_JEDC.tex
-Overleaf/MRT Project/Inputs/oa_consolidated_technical.tex,paper/Inputs/oa_consolidated_technical.tex
-Overleaf/MRT Project/Inputs/propositions/prop_Cumulants_gamma.tex,paper/Inputs/propositions/prop_Cumulants_gamma.tex
-Overleaf/MRT Project/Inputs/propositions/prop_Cumulants_z_tp1.tex,paper/Inputs/propositions/prop_Cumulants_z_tp1.tex
-Overleaf/MRT Project/Inputs/propositions/prop_4th_cum_consolidated.tex,paper/Inputs/propositions/prop_4th_cum_consolidated.tex
-Overleaf/MRT Project/Inputs/propositions/prop_Expectation_h_period_ahead.tex,paper/Inputs/propositions/prop_Expectation_h_period_ahead.tex
-Overleaf/MRT Project/Inputs/propositions/prop_Variance_one_period_ahead.tex,paper/Inputs/propositions/prop_Variance_one_period_ahead.tex
-Overleaf/MRT Project/Inputs/propositions/prop_3rd_cumulant_one_period_ahead.tex,paper/Inputs/propositions/prop_3rd_cumulant_one_period_ahead.tex
-Overleaf/MRT Project/Inputs/propositions/prop_4th_cumulant_one_period_ahead.tex,paper/Inputs/propositions/prop_4th_cumulant_one_period_ahead.tex
-Overleaf/MRT Project/Inputs/propositions/lem_ABCD.tex,paper/Inputs/propositions/lem_ABCD.tex
-Overleaf/MRT Project/Inputs/propositions/prop_computeLambdas.tex,paper/Inputs/propositions/prop_computeLambdas.tex
-Overleaf/MRT Project/Inputs/propositions/prop_Varh.tex,paper/Inputs/propositions/prop_Varh.tex
-Overleaf/MRT Project/Inputs/propositions/prop_compute_Ms_consolidated.tex,paper/Inputs/propositions/prop_compute_Ms_consolidated.tex
-Overleaf/MRT Project/Inputs/propositions/prop_Variance_Cum_4th_h_period_ahead.tex,paper/Inputs/propositions/prop_Variance_Cum_4th_h_period_ahead.tex
-Overleaf/MRT Project/Inputs/oa_consolidated_diagnostics.tex,paper/Inputs/oa_consolidated_diagnostics.tex
 Overleaf/MRT Project/Tables/retained_moment_comparison.tex,paper/Tables/retained_moment_comparison.tex
 Overleaf/MRT Project/Tables/retained_stagflation_summary.tex,paper/Tables/retained_stagflation_summary.tex
-Overleaf/MRT Project/Inputs/covariance_evaluation_appendix.tex,paper/Inputs/covariance_evaluation_appendix.tex
 Overleaf/MRT Project/Tables/covariance_evaluation_scores.tex,paper/Tables/covariance_evaluation_scores.tex
 Overleaf/MRT Project/Tables/covariance_evaluation_gains.tex,paper/Tables/covariance_evaluation_gains.tex
-Overleaf/MRT Project/Inputs/kanzig_lp_appendix.tex,paper/Inputs/kanzig_lp_appendix.tex
 Overleaf/MRT Project/Tables/kanzig_lp_robustness.tex,paper/Tables/kanzig_lp_robustness.tex
-Overleaf/MRT Project/Inputs/piffer_lp_appendix.tex,paper/Inputs/piffer_lp_appendix.tex
 Overleaf/MRT Project/Tables/piffer_lp_dominant_events.tex,paper/Tables/piffer_lp_dominant_events.tex
 Submission/JEDC/revision/Figures_JEDC/retained_fit_main.pdf,reference/Figures_JEDC/retained_fit_main.pdf
 Submission/JEDC/revision/Figures_JEDC/retained_density_main.pdf,reference/Figures_JEDC/retained_density_main.pdf
@@ -420,3 +387,35 @@ Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replic
 Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/moments4/fit/scores_small.csv
 Derived from MRT Project/Archives/optimization_20261212/estimates.zip and replication code,estimates/moment_variants/moments4/fit/warm_start.rds
 Replication adaptation (December 2026)/reproduce.py,reproduce.py
+"Replication package documentation, configuration and numerical entry points",.gitattributes
+"Replication package documentation, configuration and numerical entry points",.gitignore
+"Replication package documentation, configuration and numerical entry points",DATA_SOURCES.md
+"Replication package documentation, configuration and numerical entry points",ENVIRONMENT.txt
+"Replication package documentation, configuration and numerical entry points",README.md
+"Replication package documentation, configuration and numerical entry points",SOURCE_MAP.csv
+"Replication package documentation, configuration and numerical entry points",VALIDATION.json
+"Supplementary replication code for Online Appendices G, H and J",code/diagnostics/compare.R
+"Supplementary replication code for Online Appendices G, H and J",code/diagnostics/covariance_gains.R
+"Supplementary replication code for Online Appendices G, H and J",code/diagnostics/coverage.R
+"Supplementary replication code for Online Appendices G, H and J",code/diagnostics/four.R
+"Supplementary replication code for Online Appendices G, H and J",code/diagnostics/heldout.R
+"Supplementary replication code for Online Appendices G, H and J",code/diagnostics/means.R
+"Supplementary replication code for Online Appendices G, H and J",code/diagnostics/paired.R
+"Supplementary replication code for Online Appendices G, H and J",code/diagnostics/projections.R
+"Supplementary replication code for Online Appendices G, H and J",code/diagnostics/sensitivity.R
+"Supplementary replication code for Online Appendices G, H and J",code/diagnostics/synth.R
+"Supplementary replication code for Online Appendices G, H and J",code/diagnostics/verify.R
+"Supplementary replication code for Online Appendices G, H and J",code/python/replay_diagnostics.py
+"Replication package documentation, configuration and numerical entry points",code/run_numerics.R
+Public source metadata for the Piffer and Podstawski instrument,data/external/uncertainty_source.json
+Computed by code/diagnostics via reproduce.py --diagnostics,estimates/diagnostics/audit_loadings.csv
+Computed by code/diagnostics via reproduce.py --diagnostics,estimates/diagnostics/audit_sensitivity.csv
+Computed by code/diagnostics via reproduce.py --diagnostics,estimates/diagnostics/covariance_gains.csv
+Computed by code/diagnostics via reproduce.py --diagnostics,estimates/diagnostics/coverage.csv
+Computed by code/diagnostics via reproduce.py --diagnostics,estimates/diagnostics/heldout.csv
+Computed by code/diagnostics via reproduce.py --diagnostics,estimates/diagnostics/means.csv
+Computed by code/diagnostics via reproduce.py --diagnostics,estimates/diagnostics/paired.csv
+Computed by code/diagnostics via reproduce.py --diagnostics,estimates/diagnostics/projections.csv
+Computed by code/diagnostics via reproduce.py --diagnostics,estimates/diagnostics/rolling.csv
+"Replication package documentation, configuration and numerical entry points",install_R_packages.R
+"Replication package documentation, configuration and numerical entry points",requirements.txt

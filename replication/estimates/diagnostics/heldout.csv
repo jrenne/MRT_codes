@@ -1,0 +1,13 @@
+"variable","percentile","moments","absolute_error"
+"deflator",5,2,0.096980118291499
+"real_output",5,2,0.482122663493766
+"deflator",95,2,0.562188697823795
+"real_output",95,2,0.346944287383673
+"deflator",5,3,0.148251974432824
+"real_output",5,3,0.45506251258776
+"deflator",95,3,0.502751677203487
+"real_output",95,3,0.210393295341655
+"deflator",5,4,0.14193295515286
+"real_output",5,4,0.473226681187336
+"deflator",95,4,0.456461473690599
+"real_output",95,4,0.217638215907891

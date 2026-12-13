@@ -44,3 +44,16 @@ Saved R objects are read using the paths supplied in this package. The
 The data-quality adjustment multiplies measurement-error standard deviations
 by three only for cumulants two and three of distributions whose stored outer
 bounds were extended. The flag table is `data/derived/class_adjustment_audit.csv`.
+
+## Starting point for replication
+
+The numerical runs use the archived survey fits and the specified data vintages.
+The optional estimation command starts at the saved parameters. The historical
+data-update utility `code/R/US/update_deflator_data.R` has a default path to an
+earlier development fit that is outside this release. The released commands
+use the completed update and do not call that utility. Rebuilding the historical
+update separately requires supplying the original starting fit explicitly.
+
+The supplementary outputs in `estimates/diagnostics/` use these same inputs.
+The [instructions](README.md) describe their construction and the command to
+recompute them. No additional downloads are required.

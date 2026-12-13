@@ -1,5 +1,5 @@
 {
-  "package_date": "2026-12-12",
+  "package_date": "2026-12-13",
   "retained_fit_md5": "bcefbc9ed535067dd46807950fabafb2",
   "figures_with_identical_drawing_streams": 29,
   "table_sources_matching_paper": 8,
@@ -72,12 +72,12 @@
       "pages": 31
     },
     "main_Dec2026_OnlineAppendix_JEDC": {
-      "pages": 72
+      "pages": 59
     }
   },
   "checks_ran_without_downloading_data": true,
   "documentation_review": "Model descriptions and replication instructions present the published specification directly, without the development history.",
-  "baseline_replay_and_inference_date": "2026-11-29",
+  "baseline_replay_and_inference_date": "2026-12-13",
   "alternative_specifications": {
     "quantiles_compared_per_specification": 712,
     "absolute_quantile_tolerance": 1e-06,
@@ -135,5 +135,24 @@
         "local_check": "TRUE"
       }
     ]
+  },
+  "supplementary_diagnostics": {
+    "command": "python3 reproduce.py --diagnostics",
+    "reference_files": [
+      "audit_loadings.csv",
+      "audit_sensitivity.csv",
+      "covariance_gains.csv",
+      "coverage.csv",
+      "heldout.csv",
+      "means.csv",
+      "paired.csv",
+      "projections.csv",
+      "rolling.csv"
+    ],
+    "paired_bootstrap_replications": 29999,
+    "paired_bootstrap_seed": 20261212,
+    "baseline_quantiles": 712,
+    "heldout_quantiles_per_specification": 160,
+    "heldout_table_rows": 4
   }
 }

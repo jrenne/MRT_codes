@@ -19,29 +19,39 @@ def pick(rows, horizon, lead, **criteria):
     assert len(found)==1, (horizon,lead,criteria)
     return found[0]
 def cell(r):
-    return f"{float(r['estimate']):.3f} [{float(r['lower90']):.3f}, {float(r['upper90']):.3f}]"
-lines = [r'\begin{table}[p]',r'\centering',
- r'\caption{Initial GDP asymmetry responses: robustness checks}',
- r'\label{tab:kanzig_lp_checks}',r'\begingroup\small',
- r'\setlength{\tabcolsep}{4pt}',r'\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcc@{}}',r'\hline',
- r'Projection sample / timing & Maturity & Lead 0 & Lead 1 \\',r'\hline',
- r'\multicolumn{4}{l}{\textit{Panel A: Third cumulant (percentage points cubed)}} \\']
+    digits = 3 if r.get("outcome") == "standardized_skewness" else 2
+    return f"{float(r['estimate']):.{digits}f} [{float(r['lower90']):.{digits}f}, {float(r['upper90']):.{digits}f}]"
+lines = r'''\begin{table}[p]
+\centering
+\caption{Robustness of the initial responses of GDP growth asymmetry}
+\label{tab:kanzig_lp_checks}
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcc@{}}
+\hline
+Sample or cutoff & Forecast year & Lead 0 & Lead 1 \\
+\hline
+\multicolumn{4}{l}{\textit{Panel A: Third cumulant (percentage points cubed)}} \\'''.splitlines()
 for label, rows, criteria in [
     ('Baseline',main,dict(timing='deadline',cumulant='3')),
     ('Pre-Covid',robust,dict(sample='pre_covid',outcome='cumulant_3')),
     ('Cutoffs 14 days earlier',main,dict(timing='deadline_minus_14days',cumulant='3'))]:
     for h in (4,8):
-        lines.append(f'{label} & {h//4} year'+('s' if h==8 else '')+' & '+
+        lines.append(f'{label} & '+('First' if h==4 else 'Second')+' & '+
                      ' & '.join(cell(pick(rows,h,l,**criteria)) for l in (0,1))+r' \\')
 lines.extend([r'\hline',r'\multicolumn{4}{l}{\textit{Panel B: Standardized skewness (dimensionless)}} \\'])
 for label,sample in [('Baseline','full'),('Pre-Covid','pre_covid')]:
     for h in (4,8):
-        lines.append(f'{label} & {h//4} year'+('s' if h==8 else '')+' & '+
+        lines.append(f'{label} & '+('First' if h==4 else 'Second')+' & '+
             ' & '.join(cell(pick(robust,h,l,sample=sample,outcome='standardized_skewness')) for l in (0,1))+r' \\')
-lines.extend([r'\hline',r'\end{tabular*}',r'\endgroup',r'\par\medskip',
- r'\begin{minipage}{\textwidth}\footnotesize',
- r' Estimates with pointwise 90\% confidence intervals in brackets; all figures display both 68\% and 90\% bands. Lead zero is the first exposed survey. Baseline and earlier-cutoff projections use 125 origins, 1991Q4--2023Q4; pre-Covid projections use 101 origins, 1991Q4--2017Q4, with all response dates before 2020. The pre-Covid regressions use the baseline surprise scale; the earlier-cutoff exposure uses its own standard deviation. All retain the same full-sample affine-model parameters. Calendar HAC8 standard errors and Student-$t$ critical values are conditional on reconstructed outcomes.',
- r'\end{minipage}',r'\end{table}'])
+lines.extend(r'''\hline
+\end{tabular*}
+\endgroup
+\par\medskip
+\begin{minipage}{\textwidth}\footnotesize
+\textit{Notes.} Brackets give pointwise 90\% confidence intervals. The first and second forecast years cover quarters one through four and five through eight, counting the survey quarter as quarter one. Lead zero denotes the first survey after the news. Baseline and earlier-cutoff projections use 125 origins, 1991Q4--2023Q4. Pre-Covid projections use 101 origins, 1991Q4--2017Q4, with all response dates before 2020. The pre-Covid regressions use the baseline surprise scale. The earlier-cutoff exposure uses its own standard deviation. All retain the same full-sample affine-model parameters. Calendar HAC8 standard errors and Student-$t$ critical values are conditional on reconstructed outcomes.
+\end{minipage}
+\end{table}'''.splitlines())
 (revision/'Tables/kanzig_lp_robustness.tex').write_text('\n'.join(lines)+'\n')
 inputs = ['lp_responses_68_90.csv','robustness_responses_68_90.csv','numerical_checks.csv']
 manifest = {'experiment':str(source),'estimation_rerun':False,

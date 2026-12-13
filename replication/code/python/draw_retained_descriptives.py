@@ -114,11 +114,12 @@ for var,label in [('deflator','Price level'),('real_output','Real GDP')]:
         cells=[]
         for v in row:
             cells.append(r'$0$' if v['status']=='structural_zero' else
-                         f"${float(v['standardized_loading']):.3f}$ (${float(v['se_hac4']):.3f}$)")
+                         f"${float(v['standardized_loading']):.2f}$ (${float(v['se_hac4']):.2f}$)")
         lines.append(label+' & '+desc+' & '+' & '.join(cells)+r'\\')
-lines += [r'\bottomrule\end{tabular*}\par\smallskip',r'\begin{minipage}{\linewidth}\footnotesize',
- '\\textit{Notes.} Each entry is the change in the trend increment or cycle level, in percentage points, associated with a one-standard-deviation increase in the indicated factor, holding the others fixed. Zeros follow from the restrictions in Section~\\ref{sub.sec:tc_model}. Conditional standard errors in parentheses use the same method as in Table~\\ref{tab:retained_parameters} and account for uncertainty in the factor standard deviations. This uncertainty also affects loadings whose unstandardized values are fixed by normalization.',
- r'\end{minipage}\end{table}']
+lines += r'''\bottomrule\end{tabular*}\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Notes.} Each entry is the change in the trend increment or cycle level, in percentage points, associated with a one-standard-deviation increase in the indicated factor, holding the others fixed. Zeros follow from the restrictions in Section~\ref{sub.sec:tc_model}. Conditional standard errors in parentheses use the same method as in Table~\ref{tab:retained_parameters} and account for uncertainty in the factor standard deviations. This uncertainty also affects loadings whose unstandardized values are fixed by normalization.
+\end{minipage}\end{table}'''.splitlines()
 (r/'Tables/retained_standardized_loadings.tex').write_text('\n'.join(lines)+'\n')
 (r/'Tables/retained_descriptive_sources.json').write_text(json.dumps({'fit_md5':'bcefbc9ed535067dd46807950fabafb2',
  'estimated_parameters':22,'gamma_drivers':4,'states':'full-sample Kalman-RTS smoothed',

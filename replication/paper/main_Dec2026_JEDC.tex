@@ -132,6 +132,9 @@
 \AtBeginDocument{\forcsvlist{\JEDCoalabel}{ARG_OA,App:MatrixRepresent,Appendix:Smoothing,ProofProp10,ProofProp11,ProofProp12,ProofProp13,ProofProp14,ProofProp15,ProofProp16,ProofProp17,ProofProp18,ProofProp2,ProofProp20,ProofProp4,ProofProp8,ProofProp9,Useful_propositions,app:ARG,app:JEDC_diagnostics,app:SmoothingDetails,app:covariance_oos,app:external_lp_design,app:kanzig_lp,app:matrixRepresX,app:matrixRepresentDynY,app:matrixRepresentMathcalY,app:moment_parameterization_JEDC,app:piffer_checks,app:piffer_lp,app:reference_diagnostics,app:reference_fit,app:reference_identification,app:retained_estimates,app:retained_fit,app:survey_illustrations,app:survey_information,def:VARG,def:noncenteredGamma,def_mixture,eq:M0M1,eq:Sigmax,eq:Ydynamics,eq:defY,eq:measurIntro,eq:mixture_smoothing_objective,eq:muxPhix,eq:pdfMixture,eq:transitIntro,fig:JEDC_independence,fig:JEDC_thresholds,fig:correlation,fig:factors_Yt,fig:factors_zt,fig:fit_moments_growth,fig:fit_moments_inflation,fig:gdp_high_uncertainty,fig:illustrSmoothing,fig:infl_high_uncertainty,fig:kanzig_lp_gdp_pre_covid,fig:kanzig_lp_inflation,fig:kanzig_lp_inflation_pre_covid,fig:piffer_event_sensitivity,fig:piffer_lp_gdp_pre_covid,fig:piffer_lp_inflation,fig:piffer_lp_inflation_pre_covid,fig:retained_4q,fig:retained_fit_deflator,fig:retained_fit_output,lem:ABCD,prop:3Cum3Moments,prop:3CumulantsLTC,prop:3rd_cumulant_one_period_ahead,prop:4th_cum,prop:4th_cumulant_one_period_ahead,prop:ARG,prop:Cumulants_gamma,prop:Cumulants_z_t+1,prop:Expectation_h_period_ahead,prop:Expectation_one_period_ahead,prop:Properties.Cumulants,prop:Useful_propositions,prop:Varh,prop:Variance_Cum_4th_h_period_ahead,prop:Variance_one_period_ahead,prop:computeLambdas,prop:compute_Ms,prop:linearityCumulants,prop:logLTnoncentered,sub.sec:factors,sub:MHCumulantXt,sub:MHCumulantgeneralAffine,sub:cumulants,sub:extendedY,sub:robustness,tab:JEDC_stagflation,tab:JEDC_tail_summary,tab:covariance_evaluation_gains,tab:covariance_evaluation_scores,tab:distribution.divergence.VaR,tab:kanzig_lp_checks,tab:modelfactors,tab:piffer_dominant_events,tab:retained_moment_comparison,tab:retained_moment_comparison_convergence}}
 
 
+\newcommand{\MRTvar}{\mathop{\mathbb{V}ar}\nolimits}
+\newcommand{\MRTcov}{\mathop{\mathbb{C}ov}\nolimits}
+\renewcommand{\Pr}{\mathop{\mathbb{P}}\nolimits}
 \begin{document}
 
 
@@ -163,7 +166,7 @@ December\fi, \number \year}
 
 
 \begin{abstract} \normalsize \setstretch{1.15}
-We use the density forecasts of the US Survey of Professional Forecasters to infer smooth predictive distributions for inflation and GDP growth that are consistent across horizons. An affine factor model combines survey moments with realized inflation and growth to estimate their joint distribution at fixed horizons as the time to the survey's calendar-year targets changes. In a pseudo-out-of-sample comparison, the model yields lower mean squared error for one-year inflation-growth covariance forecasts than a VAR-DCC-GARCH benchmark, although the difference is imprecisely estimated. Oil-market and uncertainty surprises are followed by an initial shift toward downside asymmetry in GDP growth.
+We develop an affine model that combines calendar-year survey densities with quarterly data to estimate the term structure of macroeconomic risks. From separate forecasts of inflation and real GDP growth in the US Survey of Professional Forecasters, we infer their joint distribution for any future four-quarter period. The model's one-year covariance forecasts have lower mean squared error than those of VAR--DCC-GARCH in a pseudo-out-of-sample comparison. We use oil supply news to illustrate how risks shift across horizons. Following an unexpected rise in oil futures prices around an OPEC announcement, expected growth falls mainly in the first year, yet growth skewness declines almost as much in the second.
 
 
 
@@ -190,17 +193,310 @@ We use the density forecasts of the US Survey of Professional Forecasters to inf
 
 \newpage
 
-\input{Inputs/introduction_neutral.tex}
+\section{Introduction}\label{sec:intro}
 
-\input{Inputs/data_compact.tex}
+The balance of macroeconomic risks can shift substantially even when expected inflation and output growth change little. A central bank may continue to project falling inflation and steady growth while becoming increasingly concerned about a sharp downturn. For monetary policy, it matters whether inflation is likely to remain high if growth falters and whether the risk of a downturn extends beyond the near term.
 
-\input{Inputs/model_spec_compact.tex}
+We develop a method for using survey density forecasts to study joint risks at horizons that the survey does not cover directly. We apply the method to the US Survey of Professional Forecasters (SPF). From separate calendar-year forecasts and quarterly data, we estimate the joint distribution of inflation and real GDP growth over any future four-quarter period.
 
-\input{Inputs/estimation_compact.tex}
+Two features of the survey make this inference challenging. The SPF asks about calendar years, so the horizon shortens from one survey to the next within each year. A narrowing of the reported distribution may simply reflect the passage of time. The SPF also asks about inflation and growth separately. The marginal probabilities tell us how likely high inflation and a contraction are individually but leave open how likely they are to occur together.
 
-\input{Inputs/results_compact.tex}
+We address both issues with a single affine model for the quarterly paths of prices and output. Consider real GDP. Together with published GDP levels, each path determines growth between successive calendar-year averages, the quantity reported in the SPF. The same path determines growth in the first year ahead, covering quarters one through four starting with the survey quarter, and in the second year, covering quarters five through eight. The factors common to prices and output determine how inflation and growth covary over each period.
 
-\input{Inputs/conclusion_neutral.tex}
+We build on \citet{Grishchenko_Mouabbi_Renne_2019}, who use survey means and variances to estimate the term structure of inflation expectations and uncertainty in the United States and the euro area. We extend their framework to allow for time-varying asymmetry and to model inflation and real activity jointly within the United States. The variance gives equal weight to upside and downside deviations of the same size. The third central moment, or third cumulant, preserves the sign of those deviations and gives particular weight to large ones. We fit a continuous density to each aggregate SPF histogram and treat its first three cumulants as noisy measurements of the corresponding model quantities.
+
+In \citet{Grishchenko_Mouabbi_Renne_2019}, gamma processes govern the volatility of Gaussian shocks. To allow for changes in the direction of asymmetry, we draw on the bad environment--good environment (BEGE) framework of \citet{Bekaert_Engstrom_Ermolov_2015} and \citet{Bekaert_Engstrom_2017}. Each of two cyclical factors depends on the difference between two autoregressive gamma processes. Their contributions to variance add up, while their contributions to the third cumulant offset one another. A change in their relative importance can thus reverse the sign of skewness with little change in variance.
+
+We exploit the affine structure \citep{Duffie_Kan_1996,Dai_Singleton_2000_Affine} to derive recursions for the conditional cumulants of both calendar-year and fixed-horizon growth rates. Under a log-linear approximation to the survey targets, each survey cumulant is affine in the state. As the target year approaches, published quarterly observations enter the calculation of annual averages. Our measurement equations account for the part of each target already known at the survey date. We estimate the quarterly dynamics from the survey cumulants and realized inflation and growth. The fitted model then yields the joint distribution at each fixed horizon without additional parameters.
+
+Our approach complements research on the determinants of downside risk at different horizons \citep{Adrian_Boyarchenko_Giannone_2019,Adrian_Grinberg_Liang_Malik_Yu_2022,DelleMonache_DePolis_Petrella_2024}. Closely related work uses surveys to construct distributions at horizons that respondents do not forecast directly. \citet{Clark_Ganics_Mertens_2025} build fan charts from SPF point forecasts and their historical errors. \citet{Ganics_Rossi_Sekhposyan_2024} combine SPF densities for the current and following calendar years. In our model, the shape of the density reported for one calendar year informs risk assessments at other horizons through the common dynamics of quarterly inflation and growth.
+
+We illustrate two uses of the estimated distributions. First, we assess how much dependence matters for stagflation risk \citep{Corradi_Llorens-Terrazas_2026,Schick_Opschoor_2026}. The product of the marginal probabilities of high inflation and falling output tracks movements in stagflation risk closely, although dependence affects its level at particular dates. Since the SPF reports only marginal densities, we use realized outcomes to evaluate the model's one-year covariance forecasts. Their mean squared error is lower than that of VAR--DCC-GARCH, a benchmark designed to capture time variation in conditional variances and correlations \citep{Engle_2002_DCC_JEDC}. This ranking holds both over the full evaluation period and when we exclude windows that overlap 2020.
+
+Second, we trace how the balance of risks responds to news at different horizons. As an example, we consider oil supply news measured by oil futures price surprises around OPEC announcements \citep{Kanzig_2021}. Following a one-standard-deviation surprise in the direction of higher oil prices, expected inflation rises for both the first and second years ahead. Expected GDP growth falls mainly in the first year. In the second year, the mean and variance of growth change little, yet the balance of risks shifts toward the downside almost as much as in the first.
+
+At the first survey after the news, estimated growth skewness falls by 0.04 for the first year ahead and 0.03 for the second. The decline persists at the next survey and is also evident when we restrict the local projections to pre-pandemic outcomes. We find a similar initial response to the uncertainty proxy of \citet{Piffer_Podstawski_2018_JEDC}.
+
+Section~\ref{sec:data} describes the survey data and forecast targets. Sections~\ref{sec:model} and~\ref{sec:estimation} present the model and its estimation. Section~\ref{sec:results} reports the empirical results, and Section~\ref{sec:conclusion} concludes.
+
+\section{Survey data and forecast targets}\label{sec:data}
+
+Each quarter, participants in the Federal Reserve Bank of Philadelphia's Survey of Professional Forecasters (SPF) assign probabilities to ranges of inflation and real output growth. We combine their histograms for the following calendar year with the quarterly data on GDP-deflator inflation and real GDP growth available at each survey date.\footnote{Previous studies use surveys to examine forecast accuracy \citep{Ang_Bekaert_Wei_2007_JME,Faust_Wright_2013}, density calibration \citep{Diebold_Tay_Wallis_1999}, the term structure of expectations \citep{Grishchenko_Mouabbi_Renne_2019,Aruoba_2020}, and expectation formation \citep{Coibion_Gorodnichenko_2012,Andrade_LeBihan_2013_JME,Andrade_Crump_Eusepi_Moench_2016}. On the dynamics of uncertainty and asymmetry, see \citet{Dew-Becker_Tahbaz-Salehi_Vedolin_2021,Iseringhausen_Petrella_Theodoridis_2023,Bauer_Chernov_2024}.} The sample spans 182 quarters from 1981Q3 to 2026Q4, with 178 aggregate histograms per variable. The survey switched from real GNP to real GDP in 1992Q1.
+
+Successive surveys within a year cover the same target year at progressively shorter horizons. Let $t$ denote the last completed quarter before the survey in $t+1$. The target year ends eight quarters ahead (8Q) in the first-quarter survey and five quarters ahead (5Q) in the fourth-quarter survey.
+
+Two forecasts can end in the same quarter and still refer to different growth rates. In a first-quarter survey, the SPF forecast for the following year and our forecast for the second year ahead both end at 8Q. The SPF compares annual averages, whereas we compare fourth-quarter levels. Suppose real GDP is constant for three quarters, rises in the fourth, and stays at that level throughout the following year. In that year, average GDP rises even though growth from one fourth quarter to the next is zero. The same distinction applies to the GDP deflator.
+
+\subsection{Aggregate densities and survey transformations}\label{sub.sec:survey.data}
+
+We average respondents' probabilities within each bin to obtain an aggregate histogram. The variance of the resulting distribution combines average individual uncertainty with disagreement about the mean. Its third cumulant likewise reflects both individual asymmetry and differences across forecasters. A left-skewed aggregate distribution can therefore arise even when each forecaster reports a symmetric distribution.
+
+The histogram gives the cumulative probability at each finite bin boundary. To recover moments, we also need to know how probability mass is distributed within bins, especially in the two open-ended tails. We use the survey point forecast to guide the treatment of these tails when they contain substantial probability mass (Appendix~\ref{app:exterior_bins}). We then fit a two-component Gaussian mixture to each histogram separately and compute its mean, variance, and third cumulant. Online Appendix~\ref{OA-sub:gaussian_mixture_smoothing} describes the fit, and Online Appendix~\ref{OA-app:survey_illustrations} illustrates it in calm and turbulent periods.
+
+\subsection{Survey beliefs and information sets}
+
+We assume that the aggregate survey cumulants measure, with error, the conditional cumulants of the model's inflation and growth distributions. We represent aggregate beliefs by those of a forecaster who observes the current state and knows the model parameters. Individual respondents can disagree. The econometrician observes realized outcomes and the survey cumulants and uses both to infer the state. Measurement errors allow for discrepancies between the model and survey beliefs, including error from smoothing the reported histograms. Online Appendix~\ref{OA-app:survey_information} gives the information-set argument and the mixture identities.
+
+\section{Model}\label{sec:model}
+
+We model prices and real GDP at a quarterly frequency. Each path of the two series determines both the changes in annual averages measured by the SPF and the four-quarter changes used to study risks at fixed horizons.
+
+Four latent factors drive the trends and cycles of both series. Two of these factors generate time-varying uncertainty and asymmetry through pairs of autoregressive gamma processes. We specify the loadings and factor dynamics before deriving the survey measurement equations.
+
+\subsection{Trends and cycles}\label{sub.sec:tc_model}
+
+Let $p_t=100\log P_t$ and $y_t=100\log \mathrm{GDP}_t$ denote the log GDP deflator and log real GDP, both scaled by 100. For $s<t$, define $\pi_{s,t}=p_t-p_s$ and $\Delta y_{s,t}=y_t-y_s$. These log changes are in percentage points. We decompose each log level into a trend and a stationary cycle.\footnote{Related work decomposes the inflation rate itself \citep{Stock_Watson_2007,Mertens_2016,Bianchi_Nicolo_Song_2023}.}
+\begin{align}
+p_t &= T_t^{(\pi)}+C_t^{(\pi)}, \label{eq:p_TC}\\
+y_t &= T_t^{(\Delta y)}+C_t^{(\Delta y)}. \label{eq:gdp_TC}
+\end{align}
+Write $\boldsymbol{\mathcal Y}_t=(\mathcal Y_{1,t},\ldots,\mathcal Y_{4,t})'$ for the four stationary factors. For $x\in\{\pi,\Delta y\}$, let $\delta_{i,T}^{(x)}$ and $\delta_{i,C}^{(x)}$ denote entry $i$ of the trend and cycle loading vectors, respectively. The trend increments and cycles are
+\begin{align}
+\Delta T_t^{(x)}&=\rho^{(x)}+{\boldsymbol{\delta}_T^{(x)}}'\boldsymbol{\mathcal Y}_t,\label{eq:Trend}\\
+C_t^{(x)}&={\boldsymbol{\delta}_C^{(x)}}'\boldsymbol{\mathcal Y}_t.\label{eq:Cycle}
+\end{align}
+All four factors can enter the cycles. Only $\mathcal Y_3$ and $\mathcal Y_4$ enter the trend increments. Taking first differences of log levels gives
+\begin{align}
+\pi_{t-1,t}
+&=\rho^{(\pi)}+{\boldsymbol{\delta}_T^{(\pi)}}'\boldsymbol{\mathcal Y}_t
+  +{\boldsymbol{\delta}_C^{(\pi)}}'(\boldsymbol{\mathcal Y}_t-\boldsymbol{\mathcal Y}_{t-1}),\label{eq:pi_delta}\\
+\Delta y_{t-1,t}
+&=\rho^{(\Delta y)}+{\boldsymbol{\delta}_T^{(\Delta y)}}'\boldsymbol{\mathcal Y}_t
+  +{\boldsymbol{\delta}_C^{(\Delta y)}}'(\boldsymbol{\mathcal Y}_t-\boldsymbol{\mathcal Y}_{t-1}).\label{eq:dy_delta}
+\end{align}
+The dynamics below center the factors at zero, so $\rho^{(\pi)}$ and $\rho^{(\Delta y)}$ are the unconditional means of quarterly inflation and GDP growth.
+
+\subsection{Factor dynamics}\label{sub.sec:dynamic_y}
+
+We implement the BEGE mechanism \citep{Bekaert_Engstrom_Ermolov_2015,Bekaert_Engstrom_2017} by taking differences of autoregressive gamma drivers. Drivers 1 and 2 enter $\mathcal Y_{1,t}$ with coefficients $\theta_1$ and $-\theta_1$, and drivers 3 and 4 enter $\mathcal Y_{2,t}$ with coefficients $\theta_2$ and $-\theta_2$. Write $d_{j,t}=z_{j,t}-\bar z_j$, where $\bar z_j$ is the unconditional mean of driver $j$. The factor dynamics are
+\begin{align}
+\mathcal Y_{1,t}&=\phi_{1,1}\mathcal Y_{1,t-1}+\theta_1(d_{1,t}-d_{2,t})+\sigma_1\varepsilon_{1,\mathcal Y,t},\label{eq:Y1}\\
+\mathcal Y_{2,t}&=\phi_{2,2}\mathcal Y_{2,t-1}+\theta_2(d_{3,t}-d_{4,t})+\sigma_2\varepsilon_{2,\mathcal Y,t},\label{eq:Y2}\\
+\mathcal Y_{3,t}&=\phi_{3,3}\mathcal Y_{3,t-1}+\sigma_3\varepsilon_{3,\mathcal Y,t},\label{eq:Y3}\\
+\mathcal Y_{4,t}&=\phi_{4,4}\mathcal Y_{4,t-1}+\sigma_4\varepsilon_{4,\mathcal Y,t}.\label{eq:Y4}
+\end{align}
+The $\varepsilon_{j,\mathcal Y,t}$ are independent standard Gaussian draws, independent of the gamma process. The Gaussian innovation variances $\sigma_j^2$ are constant. For the derivations, set $\mathbf G=\operatorname{diag}(\sigma_1^2,\ldots,\sigma_4^2)$ and write the same equations as
+\begin{equation}\label{eq:mathcalYdynamics}
+\boldsymbol{\mathcal Y}_t
+=\boldsymbol{\Phi}_{\mathcal Y}\boldsymbol{\mathcal Y}_{t-1}
++\boldsymbol{\Theta}_{\mathcal Y}(\mathbf z_t-\bar{\mathbf z})
++\mathbf G^{1/2}\boldsymbol{\varepsilon}_{\mathcal Y,t},
+\end{equation}
+where $\boldsymbol{\Phi}_{\mathcal Y}$ is diagonal with entries $\phi_{i,i}$ and $\boldsymbol{\Theta}_{\mathcal Y}$ contains the paired loadings in \eqref{eq:Y1}--\eqref{eq:Y2}.
+
+The four components of $\mathbf z_t=(z_{1,t},\ldots,z_{4,t})'$ are independent conditional on the previous state. Each follows an autoregressive gamma process \citep{Gourieroux_Jasiak_2006,Le_Singleton_Dai_2010,Monfort_Pegoraro_Renne_Roussellet_2017} with scale normalized to one:
+\begin{equation}\label{eq:ARGprocess}
+z_{j,t}\mid\mathbf z_{t-1}\sim\gamma_{\nu_j}(\varphi_{j,j} z_{j,t-1},1),
+\qquad j=1,\ldots,4.
+\end{equation}
+We use $\phi_{i,i}$ for the autoregressive coefficient of factor $i$ and $\varphi_{j,j}$ for that of gamma driver $j$ under the unit-scale normalization. The conditional mean and variance of $z_{j,t}$ are $\nu_j+\varphi_{j,j} z_{j,t-1}$ and $\nu_j+2\varphi_{j,j} z_{j,t-1}$, respectively. For $0\leq \varphi_{j,j}<1$, the unconditional mean is $\bar z_j=\nu_j/(1-\varphi_{j,j})$. The derivation is given in Online Appendix~\ref{OA-app:ARG}. Writing $\MRTvar_{t-1}$ for variance conditional on the previous state, we obtain
+\[
+\MRTvar_{t-1}(\boldsymbol{\mathcal Y}_t)=\mathbf G+\boldsymbol{\Theta}_{\mathcal Y}
+\operatorname{diag}\bigl(\nu_1+2\varphi_{1,1} z_{1,t-1},\ldots,\nu_4+2\varphi_{4,4} z_{4,t-1}\bigr)
+\boldsymbol{\Theta}_{\mathcal Y}'.
+\]
+The opposite signs in \eqref{eq:Y1} play different roles for uncertainty and asymmetry. The conditional variances of the two gamma drivers enter the variance of $\mathcal Y_{1,t}$ as a sum multiplied by $\theta_1^2$. Their conditional third cumulants enter its third cumulant as a difference multiplied by $\theta_1^3$. Thus a change in which driver contributes more to the third cumulant can reverse the sign of skewness even if the variance changes little. The same argument applies to $\mathcal Y_{2,t}$.
+
+\subsection{State-space representation}\label{sub.sec:spec_model}
+
+Let $\mathbf Y_t$ collect the current and previous factor vectors, $\boldsymbol{\mathcal Y}_t$ and $\boldsymbol{\mathcal Y}_{t-1}$, and three lags of each demeaned quarterly growth rate. Together with the gamma drivers, these variables form the state $\mathbf X_t=(\mathbf Y_t',\mathbf z_t')'$. With $m$ factors and $q$ gamma drivers, $\mathbf Y_t$ has dimension $d=2m+6$ and $\mathbf X_t$ has dimension $N=d+q$. In the baseline $m=q=4$, $d=14$, and $N=18$. The factor and gamma dynamics imply the transition equation
+\begin{equation}\label{eq:X}
+\mathbf X_t=\boldsymbol{\mu}_X+\boldsymbol{\Phi}_X\mathbf X_{t-1}
++\boldsymbol{\Sigma}_X(\mathbf z_{t-1})\boldsymbol{\varepsilon}_{X,t},
+\end{equation}
+where $\boldsymbol{\varepsilon}_{X,t}$ has mean zero and identity covariance conditional on $\mathbf X_{t-1}$. Online Appendix~\ref{OA-App:MatrixRepresent} gives the transition matrices.
+
+Quarterly inflation and GDP growth are affine functions of $\mathbf Y_t$ by \eqref{eq:pi_delta}--\eqref{eq:dy_delta}. The three lags in $\mathbf Y_t$ make the corresponding four-quarter rates affine functions of the same state:
+\begin{align}
+\pi_{t-4,t}&=p_t-p_{t-4}=\sum_{i=0}^3\pi_{t-i-1,t-i},\label{eq:yoyInflation}\\
+\Delta y_{t-4,t}&=y_t-y_{t-4}=\sum_{i=0}^3\Delta y_{t-i-1,t-i}.\label{eq:GDPfourq}
+\end{align}
+To match the SPF's calendar-year GDP growth target, define growth between annual averages as
+\begin{equation}\label{eq:GDPtilde}
+\Delta\widetilde y_{t-4,t}=100\log(\widetilde{\mathrm{GDP}}_t/\widetilde{\mathrm{GDP}}_{t-4}),
+\qquad
+\widetilde{\mathrm{GDP}}_t=\tfrac14\sum_{i=0}^3 \mathrm{GDP}_{t-i}.
+\end{equation}
+For a survey target ending in $t+h$, we approximate \eqref{eq:GDPtilde} by the average of four adjacent four-quarter log growth rates, $\tfrac14\sum_{j=0}^3\Delta y_{t+h-j-4,t+h-j}$. We apply the same approximation to the price index. The seven quarterly growth rates ending in $t+h-6,\ldots,t+h$ receive weights $(1,2,3,4,3,2,1)/4$. At 5Q the first two rates are already known, so they shift the conditional mean without contributing to higher conditional cumulants. At 8Q all seven rates are in the future.
+
+Let $\mathbf S_t$ stack the two realized quarterly rates and the first three SPF cumulants for each variable and survey target. For a parameter vector $\boldsymbol{\vartheta}$, the measurement equation is
+\begin{equation}\label{eq:EGFcsters_affine}
+\mathbf S_t=\mathbf A_t(\boldsymbol{\vartheta})+\mathbf B_t(\boldsymbol{\vartheta})'\mathbf X_t
++\operatorname{diag}(\boldsymbol\sigma_t^S)\boldsymbol\eta_t^S,
+\end{equation}
+where $\boldsymbol\sigma_t^S$ contains the measurement-error standard deviations and $\boldsymbol\eta_t^S$ has mean zero and identity covariance. The realized-rate rows use \eqref{eq:pi_delta}--\eqref{eq:dy_delta}. For the survey rows, the affine transform makes each conditional cumulant of the weighted growth rates affine in $\mathbf X_t$ \citep{Darolles_Gourieroux_Jasiak_2006}. The coefficients depend on the calendar weights for the target, and the known contribution from published quarters enters the intercept of the corresponding mean row. Appendices~\ref{app:principal_transform} and \ref{app:principal_cumulants} derive the transform and the recursions for the first three cumulants. Online Appendix~\ref{OA-prop:Useful_propositions} gives the fourth-order extension, related to \citet{Feunou_Okou_2018}.
+
+The same transition law gives the joint distribution of inflation and growth at fixed horizons without additional parameters. By \eqref{eq:yoyInflation} and \eqref{eq:GDPfourq}, the first-year outcomes are $(\pi_{t,t+4},\Delta y_{t,t+4})$ and the second-year outcomes are $(\pi_{t+4,t+8},\Delta y_{t+4,t+8})$. Both windows advance by one quarter at each survey.
+
+\section{Estimation}\label{sec:estimation}
+
+\subsection{Filtering and measurement errors}
+
+We estimate the model using quarterly macroeconomic data and the survey cumulants at horizons 5Q--8Q. We exclude the 40 current-year distributions per variable reported in first-quarter surveys (4Q) from both estimation and filtering to assess fit at a separate maturity (Section~\ref{sub.sec:risks}).
+
+We use only the available rows of the measurement equation~\eqref{eq:EGFcsters_affine}. In 2025Q4 no observation is available, so the filter carries the prediction forward without updating it. We calibrate the measurement-error standard deviation of each survey cumulant separately by variable and horizon, using residuals from a smoothing spline fitted over time. Extending an exterior bin introduces additional uncertainty about dispersion and asymmetry. For those histograms we triple the measurement-error standard deviations of the second and third cumulants and leave the weight on the mean unchanged (Appendix~\ref{app:exterior_bins}).
+
+The Kalman filter yields one-step prediction errors and their covariance matrices. It is approximate because gamma innovations are non-Gaussian and the transition covariance depends on latent gamma drivers \citep{Duan_Simonato_1999,Monfort_Pegoraro_Renne_Roussellet_2017,Duffee_Stanton_2012}. We evaluate this covariance at the previous filtered state and set any negative gamma update to zero. We maximize a Gaussian quasi-likelihood that penalizes both the size of negative updates before projection and the amount by which the sample mean of either filtered cycle exceeds half a percentage point in absolute value. Online Appendix~\ref{OA-sub:filtering_details} specifies the criterion and measurement-error calibration.
+
+The distinction between filtering and smoothing determines how we interpret the results. For forecast evaluation and local projections, we use filtered states based on observations through each survey date. To describe historical distributions and decompose trends and cycles, we use smoothed states that also incorporate subsequent observations.
+
+\subsection{Identification and moment restrictions}\label{sub.sec:identification_JEDC}
+
+The SPF reports separate distributions for inflation and growth. We infer their dependence from the dynamics and loadings of the factors common to both variables. Survey cumulants at different horizons help distinguish the contributions of these factors. For example, $\mathcal Y_1$ and $\mathcal Y_2$ affect growth rates through changes in the cycles, whereas $\mathcal Y_3$ and $\mathcal Y_4$ also affect trend increments. We normalize the gamma scales to one and fix one cycle loading per factor to set its scale and sign (Online Appendix~\ref{OA-app:matrixRepresentMathcalY}).
+
+We fix $\phi_{4,4}=0.9999$, allowing $\mathcal Y_4$ to capture very persistent movements while retaining a finite unconditional variance. We estimate 22 parameters by penalized quasi-maximum likelihood. For each trial value of these parameters, we use five unconditional sample moments to recover the nine quantities labeled \emph{derived} in Table~\ref{tab:retained_parameters}.
+
+The sample means of quarterly inflation and GDP growth give the two drifts, $\rho^{(\pi)}$ and $\rho^{(\Delta y)}$. Matching the two sample variances, allowing for measurement error, yields the unconditional factor variances $v_i=\MRTvar(\mathcal Y_i)$ for $i=3,4$. Equations~\eqref{eq:Y3} and~\eqref{eq:Y4} then give the innovation variances $\sigma_i^2=(1-\phi_{i,i}^2)v_i$.
+
+The final restriction matches the sample kurtosis of quarterly inflation. It separates the loading $\theta_1$ from the shape parameters $\nu_1$ and $\nu_2$. We estimate the two products $A_j=\theta_1^2\nu_j$ for $j=1,2$. Given these products and the other estimated parameters, the kurtosis restriction determines $\theta_1$, from which we recover $\nu_j=A_j/\theta_1^2$. Online Appendix~\ref{OA-app:moment_parameterization_JEDC} reports the moment targets.
+
+\subsection{Parameter estimates and inference}
+
+Table~\ref{tab:retained_parameters} shows that the first two factors have similar autoregressive coefficients, $0.62$ and $0.61$. Their gamma drivers can be considerably more persistent. In particular, the two drivers of $\mathcal Y_1$ have estimated persistence coefficients of $0.74$ and $0.99$. The Gaussian innovation variance $\sigma_1^2$ reaches its lower bound of zero, so innovations to this factor come entirely from the two gamma drivers.
+
+The moment restrictions transmit sampling uncertainty in the five empirical targets to both the estimated and the derived quantities. Our sandwich covariance estimator accounts for this uncertainty and for the covariance of the sample moments with the likelihood scores. We use a Bartlett kernel with four quarterly lags. Inference is conditional on the fixed persistence, the normalizations, the measurement-error specification, and the binding constraint $\sigma_1^2=0$. Online Appendix~\ref{OA-app:retained_estimates} reports numerical sensitivity checks. Allowing for sampling variation in the cycle means used in the penalty changes the reported parameter standard errors by a median of 2.4\% in absolute terms (Online Appendix~\ref{OA-sub:filtering_details}).
+
+\input{Tables/retained_parameters_compact.tex}
+
+The normalizations give each factor a different scale. To compare their contributions, Table~\ref{tab:standardized_loadings} expresses the loadings in equations~\eqref{eq:Trend} and~\eqref{eq:Cycle} per unconditional standard deviation of each factor. The first two factors load primarily on different cycles. For $\mathcal Y_1$, the loadings on the price and output cycles are $-2.52$ and $-0.09$, respectively. For $\mathcal Y_2$, they are $0.10$ and $1.39$.
+
+\input{Tables/retained_standardized_loadings.tex}
+
+The two persistent factors differ in their contributions to trend growth. For a one-standard-deviation increase in $\mathcal Y_3$, the estimated trend increments rise by 0.23 percentage points for prices and 0.04 for real GDP. For $\mathcal Y_4$, the corresponding estimates are $-0.01$ and $0.67$ percentage points.
+
+Both persistent factors also enter the two cycles. The large loadings of opposite signs on $\mathcal Y_4$ refer to cycle levels. Equations~\eqref{eq:pi_delta} and~\eqref{eq:dy_delta} show that what matters for quarterly inflation and growth is the \emph{change} in each cycle. With $\phi_{4,4}=0.9999$, quarter-to-quarter changes in $\mathcal Y_4$ are small relative to its unconditional standard deviation.
+
+\section{Results}\label{sec:results}
+
+We first compare the model's marginal distributions with the SPF densities. We then assess stagflation risk and evaluate inflation--growth covariance forecasts. Finally, we illustrate how to track the response of growth risks to news at fixed horizons.
+
+\subsection{Survey fit and the trend--cycle decomposition}\label{sub.sec:risks}
+
+The SPF reports a distribution for the calendar year ending eight quarters ahead (8Q) only in first-quarter surveys. Figure~\ref{fig:retained_fit} shows how the model uses surveys at shorter horizons and realized inflation and growth to estimate the 8Q cumulants in the intervening quarters. At dates when we observe the 8Q distribution, the fitted means track the survey means closely. The largest discrepancies arise when the survey variance or third cumulant changes sharply.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{Figures_JEDC/retained_fit_main.pdf}
+\caption{Observed and fitted survey cumulants at calendar horizon 8Q}\label{fig:retained_fit}
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Notes.} The columns show GDP-deflator inflation and real GDP growth. The rows show means, variances, and third cumulants in percentage points and their corresponding powers. Open circles denote SPF cumulants from first-quarter surveys. Solid lines show quarterly model estimates based on full-sample smoothed states. Estimation uses calendar horizons 5Q--8Q and excludes 4Q.
+\end{minipage}\end{figure}
+
+Each SPF distribution enters the baseline through the three cumulants in Figure~\ref{fig:retained_fit}. Figure~\ref{fig:retained_densities} compares the full model densities with the survey histograms and their continuous approximations at three dates. In 2017Q4, for example, the model and survey densities nearly coincide for GDP growth, while the survey density for inflation is more sharply peaked.
+
+\begin{figure}[htbp]\centering
+\caption{Fitted inflation and GDP-growth distributions}\label{fig:retained_densities}\label{fig:GDPdistri}\label{fig:Infldistri}
+\includegraphics[width=\linewidth]{Figures_JEDC/retained_density_main.pdf}
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Notes.} Rows show GDP-deflator inflation and real GDP growth for the following calendar year (5Q). Gray bars show SPF histograms, dotted curves the fitted Gaussian mixtures, and solid curves the model densities. We obtain the latter by Fourier inversion of the conditional characteristic function \citep{Duffie_Pan_Singleton_2000} at the full-sample smoothed states used in Figure~\ref{fig:retained_fit}. Under the log-linear approximation to annual-average growth, published quarterly rates enter as a deterministic shift. Open bins have finite bounds for display. Model densities have support on the full real line and exclude observation noise and uncertainty about states and parameters.
+\end{minipage}\end{figure}
+
+To assess tail fit, we compare the model's 5th and 95th percentiles with those of the survey distribution for the same date and target year. Since the SPF reports probabilities for intervals, we recover the survey percentiles from the two-component Gaussian mixture fitted to each histogram (Section~\ref{sub.sec:survey.data}, Appendix~\ref{app:mixture_moments}, and Online Appendix~\ref{OA-sub:gaussian_mixture_smoothing}). Estimation targets the first three cumulants of each mixture, leaving its percentiles as a separate in-sample check.
+
+Across 178 observations per variable at horizons 5Q--8Q, the median absolute errors at the 5th and 95th percentiles are 0.12 and 0.14 percentage points for inflation and 0.26 and 0.17 for GDP growth. The corresponding 90\% survey intervals have median widths of about 3 percentage points for inflation and 4 for growth.
+
+We reestimate the model using two alternative sets of survey measurements. One uses only means and variances. The other uses the first four cumulants. All three specifications allow for time-varying skewness.
+
+The baseline yields the lowest median absolute error at both percentiles of both variables (Online Appendix Table~\ref{OA-tab:retained_moment_comparison}). At the 5th percentile of GDP growth, the median absolute error is 0.26 percentage points in the baseline, 0.35 with two cumulants, and 0.52 with four. The baseline thus reduces the error by 26\% and 50\%, respectively. At the 95th percentile of growth, the corresponding reductions are 36\% and 31\%. All four reductions for growth are statistically significant at the 5\% level conditional on the fitted values.\footnote{We resample survey dates in two-year blocks, holding parameter estimates and smoothed states fixed. At the 5th percentile of GDP growth, the paired bootstrap gives 95\% intervals of $[0.05,0.17]$ and $[0.15,0.39]$ percentage points for the reductions relative to two and four cumulants, respectively. Online Appendix Table~\ref{OA-tab:retained_moment_comparison} reports all pointwise intervals.}
+
+We next consider the 40 current-year distributions per variable reported in first-quarter surveys (4Q), which we excluded from estimation and filtering. For growth, the baseline again has the lowest median errors at both percentiles, although the 95\% intervals for the gains include zero. For inflation, the baseline understates the variance by 0.38 squared percentage points on average. The two-cumulant specification fits the 5th percentile best and the four-cumulant specification fits the 95th best (Online Appendix~\ref{OA-app:retained_fit} and Table~\ref{OA-tab:heldout_tails}).
+
+The persistence of price and output movements links forecasts across horizons. Figure~\ref{fig:trend_cycle_growth} decomposes each log level into a trend and a cycle using \eqref{eq:Trend} and \eqref{eq:Cycle}. The output cycle captures the sharp contraction in 2020 and the subsequent partial recovery. The rise in the price cycle in 2021--2022 indicates that the model attributes part of the price surge to a transitory component.
+
+\begin{figure}[htbp]\centering
+\caption{Trend and cycle in the log GDP deflator and real GDP}\label{fig:trend_cycle_growth}
+\includegraphics[width=\linewidth]{Figures_JEDC/retained_trend_cycle.pdf}
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Notes.} The left panels show the reconstructed log levels (solid) and their trends (dashed). The right panels show the cycles. We cumulate model growth rates evaluated at full-sample smoothed states from 1981Q2 to 2026Q3. Units are 100 times natural logarithms. We normalize each level to zero in 1981Q2 and subtract the same constant from its trend, leaving the cycle unchanged. Online Appendix~\ref{OA-app:reference_diagnostics} describes the construction and reports the factor estimates.
+\end{minipage}\end{figure}
+
+\subsection{Inflation--growth dependence and stagflation risk}\label{sub.sec:decomposition}
+
+We define stagflation as GDP-deflator inflation above 4\% and negative real GDP growth over the same four quarters. To isolate the role of dependence, we compare the model's joint probability with the product of the two marginal probabilities, which gives the risk under independence.
+
+Let $\Pr_t$ denote probabilities conditional on the state at $t$. For an inflation threshold $a$ in percentage points and a window ending at $t+h$, the two probabilities are
+\begin{align*}
+\mathcal P^{\mathrm J}_{t,h}(a)&=\Pr_t\bigl(\pi_{t+h-4,t+h}>a,\,\Delta y_{t+h-4,t+h}<0\bigr),\\
+\mathcal P^{\mathrm I}_{t,h}(a)&=\Pr_t\bigl(\pi_{t+h-4,t+h}>a\bigr)
+              \Pr_t\bigl(\Delta y_{t+h-4,t+h}<0\bigr).
+\end{align*}
+We set $a=4$. For a survey in quarter $t+1$, the three windows cover quarters $t+1$ through $t+4$ ($h=4$), $t+3$ through $t+6$ ($h=6$), and $t+5$ through $t+8$ ($h=8$). We compute both probabilities from the same 10,000 paths per date, conditional on full-sample estimates and smoothed states.
+
+Figure~\ref{fig:proba_stagflation} plots the model's joint probabilities. Online Appendix Figure~\ref{OA-fig:JEDC_independence} adds the independence benchmark. At all three horizons, the time-series correlation between the two probabilities exceeds 0.99.
+
+Dependence matters more for the level of risk at particular dates. For the first year ahead ($h=4$), the absolute gap between the two probabilities averages 0.2 percentage points. The gap peaks at the 2022Q2 survey, when the model assigns an 11.1\% probability to stagflation over 2022Q2--2023Q1, compared with 12.8\% under independence.\footnote{At the 2022Q2 survey, the marginal probabilities of inflation above 4\% and a contraction over 2022Q2--2023Q1 are 26.0\% and 49.4\%, respectively. For 2023Q2--2024Q1 (quarters $t+5$ through $t+8$ at the same survey), they fall to 14.9\% and 10.3\%. Their product is 1.5\%, compared with a joint probability of 1.1\%.}
+
+\begin{figure}[htbp]\centering
+\caption{Stagflation probabilities at three forecast horizons}\label{fig:proba_stagflation}
+\includegraphics[width=\linewidth]{Figures_JEDC/stagflation_main_gray.pdf}
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Notes.} Each line shows the joint probability of inflation above 4\% and negative real GDP growth over the four quarters ending at the indicated horizon. Each series uses 10,000 simulations per date, conditional on full-sample parameter estimates and smoothed states.
+\end{minipage}\end{figure}
+
+The Online Appendix reports conditional correlations between inflation and growth (Figure~\ref{OA-fig:correlation}), results for inflation thresholds of 3\% and 5\% (Figure~\ref{OA-fig:JEDC_thresholds}), and Monte Carlo standard errors for the probability gaps (Table~\ref{OA-tab:JEDC_stagflation}).
+
+\subsection{Forecasting inflation--growth covariance}\label{sub.sec:covariance_oos}
+
+The factors that shape the two marginal distributions also determine the inflation--growth covariance. We compare the resulting one-year covariance forecasts with those of VAR--DCC-GARCH, which models the conditional variances and correlation of the VAR innovations directly \citep{Engle_2002_DCC_JEDC}.\footnote{The DCC model allows the correlation of quarterly innovations to vary over time. Estimation through 2006Q4 yields a constant correlation for these innovations. Annual correlations can still vary as the VAR propagates shocks with changing variances (Online Appendix~\ref{OA-app:covariance_oos}).}
+
+We estimate both models through 2006Q4 and update forecasts with parameters fixed. For the four quarters beginning with each survey, we proxy covariance by the product of the inflation and growth forecast errors. We first compute these errors for both models using mean forecasts from a preliminary survey-model fit through 2006Q4.
+
+Across 71 overlapping windows starting between 2007Q1 and 2024Q3, the survey model lowers mean squared error (MSE) by 34\% relative to VAR--DCC-GARCH, from 28.9 to 19.1. Seven windows that overlap 2020 account for 87\% of the cumulative reduction in squared error. Across the other 64 windows, MSE falls by 15\%, from 9.2 to 7.7.
+
+Covariance is the product of two marginal standard deviations and a correlation. Across all 71 windows, replacing only the benchmark's variances with those of the survey model lowers MSE to 21.8. Replacing only the correlation lowers it to 20.1. In the 64 windows that exclude 2020, replacing the variances lowers MSE from 9.2 to 7.0, whereas replacing the correlation raises it to 11.2.
+
+The survey model retains its advantage when we use the VAR's mean forecasts to compute the errors.\footnote{We estimate a bivariate VAR(1) with an intercept for quarterly GDP-deflator inflation and real GDP growth by least squares through 2006Q4. At each survey, we iterate the VAR forward from the latest published rates and sum the four forecasts for each variable. Both models' covariance forecasts remain fixed.} In the same 64 windows, it lowers MSE by 40\%, from 6.4 to 3.8. Replacing only the variances gives 4.1 and replacing only the correlation gives 6.1.
+
+Thus, outside the windows that overlap 2020, the main gain comes from the survey model's variance forecasts. The contribution of its correlation forecast depends on the choice of means (Online Appendix Tables~\ref{OA-tab:covariance_evaluation_scores} and~\ref{OA-tab:covariance_evaluation_gains}).
+
+\subsection{Oil supply news and the distribution of growth}\label{sub.sec:kanzig_lp}
+
+We illustrate the method with oil supply news. Does the shift in the balance of growth risks extend beyond the first year? We examine growth over quarters one through four and, separately, quarters five through eight, starting with the survey quarter. We use filtered states and full-sample parameter estimates.
+
+We sum oil futures price surprises around OPEC announcements \citep{Kanzig_2021} between successive SPF deadlines. Local projections \citep{Jorda_2005_JEDC} trace the response of each cumulant at the first survey after the news and the next eight surveys, keeping forecast horizons fixed. We control for seasonality and four lags each of the surprise, published inflation, GDP growth, and the cumulant under study.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Figures_JEDC/kanzig_lp_gdp.pdf}
+\caption{Oil supply news and real GDP growth cumulants}\label{fig:kanzig_lp_gdp}
+\begin{minipage}{\textwidth}\footnotesize
+\textit{Notes.} Responses to a one-standard-deviation oil futures surprise in the direction of higher prices. The left and right columns show growth in the first and second years ahead, respectively. Lead zero denotes the first survey whose deadline follows the news. Dark and light shading indicate pointwise 68\% and 90\% confidence intervals conditional on the reconstructed cumulants. We use a Bartlett kernel with eight quarterly lags and Student-$t$ critical values. The sample comprises 125 survey dates from 1991Q4 to 2023Q4. Online Appendix~\ref{OA-app:kanzig_lp} describes the projections and the pre-2020 comparison.
+\end{minipage}
+\end{figure}
+
+Figure~\ref{fig:kanzig_lp_gdp} shows the responses to a one-standard-deviation surprise in the direction of higher oil prices. At the first survey, the estimated response of expected growth is $-0.14$ percentage points for the first year and $0.02$ for the second. While the variance changes little at either horizon, the third cumulant falls by 0.36 percentage points cubed for the first year and by 0.32 for the second. Both responses remain negative one survey later, with pointwise 90\% intervals below zero at both dates and horizons.
+
+The shift toward downside risk is also evident in skewness, the third cumulant divided by the cube of the standard deviation. At the first survey, skewness falls by 0.04 for the first year and 0.03 for the second. The declines are similar when we restrict the projections to outcomes before 2020. Moving the announcement cutoff two weeks earlier also leaves the third-cumulant response negative at both horizons (Online Appendix Table~\ref{OA-tab:kanzig_lp_checks}).
+
+Expected inflation rises at both horizons. The response of the third cumulant of inflation peaks one survey after the news (Online Appendix Figure~\ref{OA-fig:kanzig_lp_inflation}).
+
+\subsection{Uncertainty-related events and forecast distributions}\label{sub.sec:piffer_lp}
+
+We next examine how growth risks change around events that may heighten or resolve uncertainty. When uncertainty rises, investors may seek safety in gold, bidding up its price. \citet{Piffer_Podstawski_2018_JEDC} therefore use the return on gold over a narrow window around each event as a proxy for the change in uncertainty.
+
+To match the timing of the surveys, we assign each return to the first SPF survey for which the post-event gold price was available by the deadline.\footnote{For example, gold rose by 4.1\% between the last London auction before the Brexit referendum result and the first one after it. The latter took place on June 24, 2016, between the May and August SPF deadlines. We assign this return to the 2016Q3 survey. Each interval contains at most one selected event. We record zero if there is none (Online Appendix~\ref{OA-app:piffer_lp}).} The events may also convey news about economic prospects, so the local projections can capture more than changes in uncertainty.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Figures_JEDC/piffer_lp_gdp.pdf}
+\caption{Uncertainty proxy and real GDP growth cumulants}\label{fig:piffer_lp_gdp}
+\begin{minipage}{\textwidth}\footnotesize
+\textit{Notes.} Responses to a one-standard-deviation increase in the Piffer--Podstawski proxy. The left and right columns show growth in the first and second years ahead, respectively. Lead zero denotes the first survey for which the post-event gold price was available by the deadline. Dark and light shading indicate pointwise 68\% and 90\% confidence intervals conditional on the reconstructed cumulants, computed as in Figure~\ref{fig:kanzig_lp_gdp}. The sample comprises 129 survey dates from 1991Q4 to 2024Q4, with 25 nonzero observations of the proxy.
+\end{minipage}
+\end{figure}
+
+At the first survey after a one-standard-deviation increase in the proxy, the third cumulant of GDP growth falls by 0.34 percentage points cubed for the first year and 0.26 for the second (Figure~\ref{fig:piffer_lp_gdp}). Both pointwise 90\% intervals lie below zero. Skewness falls at both horizons. For inflation, the variance and third cumulant rise initially and the mean generally declines thereafter (Online Appendix~\ref{OA-app:piffer_lp}).
+
+Four events account for 88\% of the sum of squared proxy values. The initial response of the third cumulant of growth remains negative at both horizons when we omit any one event or restrict the projections to outcomes before 2020. Omitting the three largest events together reduces the estimated declines to 0.18 and 0.16 percentage points cubed for the first and second years, respectively. Both 90\% confidence intervals then include zero (Online Appendix~\ref{OA-app:piffer_checks}).
+
+At the first survey, skewness of second-year growth falls by 0.03 in both exercises. One survey later, the estimated response is $-0.04$ after oil supply news and close to zero after an increase in the uncertainty proxy.
+
+\section{Conclusion}\label{sec:conclusion}
+
+We have shown how to use survey density forecasts to study macroeconomic risks beyond the horizons and outcomes specified in the questionnaire. In our application, a single model of quarterly price and output dynamics links the separate calendar-year forecasts in the US SPF to the joint distribution of inflation and growth over any future four-quarter period. This lets us track the balance of risks at a constant horizon across surveys even as the time remaining to the target year changes.
+
+The joint distributions allow us to assess how much dependence matters for stagflation risk. The product of the probabilities of high inflation and a contraction tracks movements in that risk closely, although dependence affects its level at particular dates. The model's one-year covariance forecasts have lower mean squared error than those of VAR--DCC-GARCH in our pseudo-out-of-sample comparison.
+
+Oil supply news illustrates what we learn by following the balance of risks at fixed horizons. After an unexpected rise in oil futures prices around an OPEC announcement, expected inflation rises in both years ahead, while expected growth falls mainly in the first. Yet growth skewness declines almost as much in the second year as in the first. For a central bank looking one to two years ahead, the shift toward downside risk in growth would be difficult to detect from the mean and variance alone.
 
 \newpage
 
@@ -210,7 +506,196 @@ We use the density forecasts of the US Survey of Professional Forecasters to inf
 \counterwithin{prop}{section}
 \begin{spacing}{1.2}
 \small
-\input{Inputs/main_principal_appendices.tex}
+\section{Affine transforms and one-period cumulants}\label{app:principal_transform}
+
+Let $\mathbb E_t$ and $\MRTvar_t$ denote expectation and variance conditional on the state $\mathbf X_t$, and write $\kappa_{r,t}$ for the conditional cumulant of order $r$. In particular, $\kappa_{1,t}=\mathbb E_t$ and $\kappa_{2,t}=\MRTvar_t$. We use column vectors throughout. The factor and gamma blocks have dimensions $m$ and $q$, respectively, with $m=q=4$ in the baseline.
+
+The Gaussian covariance in \eqref{eq:mathcalYdynamics} is $\mathbf G$. We retain the gamma scale $\mu_j$ in the transform to make the unit-scale normalization explicit. The noncentrality for $z_{j,t+1}$ is $\lambda_{j,t}=\varphi_{j,j}z_{j,t}$. Its conditional mean is $\mu_j(\nu_j+\lambda_{j,t})$, so the autoregressive coefficient is $\mu_j\varphi_{j,j}$, equal to $\varphi_{j,j}$ when $\mu_j=1$.
+
+\begin{prop}[Affine transform of the factors and gamma drivers]\label{prop:principal_transform}
+For $\mathbf u\in\mathbb R^m$ and $\mathbf v\in\mathbb R^q$, set $\mathbf w=\mathbf v+\boldsymbol{\Theta}_{\mathcal Y}'\mathbf u$. If $\mu_jw_j<1$ for every $j$, the conditional cumulant-generating function is
+\begin{align}
+ K_t(\mathbf u,\mathbf v)
+ &=\log\mathbb E_t\exp(\mathbf u'\boldsymbol{\mathcal Y}_{t+1}+\mathbf v'\mathbf z_{t+1})\nonumber\\
+ &=\mathbf u'\boldsymbol{\Phi}_{\mathcal Y}\boldsymbol{\mathcal Y}_t
+ -\mathbf u'\boldsymbol{\Theta}_{\mathcal Y}\bar{\mathbf z}
+ +\tfrac12\mathbf u'\mathbf G\mathbf u\nonumber\\
+ &\quad+\sum_{j=1}^q\left[-\nu_j\log(1-\mu_jw_j)
+ +\lambda_{j,t}\frac{\mu_jw_j}{1-\mu_jw_j}\right].
+ \label{eq:principal_transform}
+\end{align}
+\end{prop}
+\begin{proof}
+Substituting \eqref{eq:mathcalYdynamics} and integrating out the independent Gaussian shocks gives the three terms outside the sum and leaves $\log\mathbb E_t\exp(\mathbf w'\mathbf z_{t+1})$. Conditional independence of the gamma drivers makes this last term the sum of their log transforms (Online Appendix~\ref{OA-app:ARG}). Each $\lambda_{j,t}$ is linear in $\mathbf z_t$, so the expression is affine in the state.
+\end{proof}
+
+Adding the deterministic lag shifts in $\mathbf Y_{t+1}$ preserves affinity. For a vector $\mathbf b$ near zero, write
+\begin{equation}\label{eq:principal_augmented_transform}
+ \log\mathbb E_t\exp(\mathbf b'\mathbf X_{t+1})
+ =a(\mathbf b)+\mathbf B(\mathbf b)'\mathbf X_t.
+\end{equation}
+For a projection vector $\boldsymbol{\gamma}\in\mathbb R^N$, take the derivative of order $r$ along $\mathbf b=s\boldsymbol{\gamma}$ at $s=0$. Denote the resulting derivatives of $a$ and $\mathbf B$ by $\alpha_{r,1}$ and $\boldsymbol{\beta}_{r,1}$, respectively. Then
+\begin{equation}\label{eq:principal_one_step}
+ \kappa_{r,t}(\boldsymbol{\gamma}'\mathbf X_{t+1})
+ =\alpha_{r,1}(\boldsymbol{\gamma})+\boldsymbol{\beta}_{r,1}(\boldsymbol{\gamma})'\mathbf X_t .
+\end{equation}
+The two coefficient subscripts denote cumulant order and horizon, in that order. Online Appendix~\ref{OA-sub:MHCumulantXt} gives the one-period coefficients through order four.
+
+\section{Conditional cumulants across forecast maturities}\label{app:principal_cumulants}
+
+For a given survey date and target, collect the future state projections in the scalar
+\[
+ S_{t,h}=\sum_{i=1}^h\boldsymbol{\gamma}_i'\mathbf X_{t+i}.
+\]
+The vectors $\boldsymbol{\gamma}_i$ incorporate the calendar weights and the quarterly loadings. The target also contains a known term $c_{t,h}$ comprising published growth rates and deterministic drifts. Adding $c_{t,h}$ shifts only the mean. The scalar $S_{t,h}$ is distinct from the vector of observations $\mathbf S_t$ in \eqref{eq:EGFcsters_affine}.
+
+Write the conditional cumulants as
+\[
+ \kappa_{r,t}(S_{t,h})=\alpha_{r,h}+\boldsymbol{\beta}_{r,h}'\mathbf X_t,
+\]
+suppressing the arguments $(\boldsymbol{\gamma}_1,\ldots,\boldsymbol{\gamma}_h)$ on the right. The initial values are given by \eqref{eq:principal_one_step}. For $h\ge2$, denote the coefficients for the remaining $h-1$ periods by
+\[
+ a_r^-=\alpha_{r,h-1}(\boldsymbol{\gamma}_2,\ldots,\boldsymbol{\gamma}_h),\qquad
+ \mathbf b_r^-=\boldsymbol{\beta}_{r,h-1}(\boldsymbol{\gamma}_2,\ldots,\boldsymbol{\gamma}_h),\qquad
+ \mathbf u=\boldsymbol{\gamma}_1+\mathbf b_1^-.
+\]
+At $t+1$ the first term in the sum is known. Thus, writing $K_r^+=\kappa_{r,t+1}(S_{t,h})$, we have
+\[
+ K_1^+=a_1^-+\mathbf u'\mathbf X_{t+1},\qquad
+ K_r^+=a_r^-+(\mathbf b_r^-)' \mathbf X_{t+1}\quad(r\ge2).
+\]
+The following recursions propagate the coefficients back to $t$.
+
+\begin{prop}[Mean]\label{prop:Expectation}
+\begin{align*}
+ \alpha_{1,h}&=a_1^-+\alpha_{1,1}(\mathbf u),&
+ \boldsymbol{\beta}_{1,h}&=\boldsymbol{\beta}_{1,1}(\mathbf u).
+\end{align*}
+\end{prop}
+\phantomsection\label{ProofProp5}
+\begin{proof}
+By iterated expectations $\mathbb E_t S_{t,h}=\mathbb E_t K_1^+$. Apply \eqref{eq:principal_one_step} to $\mathbf u'\mathbf X_{t+1}$ and add the constant $a_1^-$.
+\end{proof}
+
+\begin{prop}[Variance]\label{prop:Variance}
+\begin{align*}
+ \alpha_{2,h}&=a_2^-+\alpha_{1,1}(\mathbf b_2^-)+\alpha_{2,1}(\mathbf u),\\
+ \boldsymbol{\beta}_{2,h}&=\boldsymbol{\beta}_{1,1}(\mathbf b_2^-)+\boldsymbol{\beta}_{2,1}(\mathbf u).
+\end{align*}
+\end{prop}
+\phantomsection\label{ProofProp6}
+\begin{proof}
+The law of total variance gives
+\[
+ \MRTvar_t(S_{t,h})=\mathbb E_t K_2^++\MRTvar_t(K_1^+)
+ =a_2^-+\mathbb E_t[(\mathbf b_2^-)' \mathbf X_{t+1}]
+ +\MRTvar_t(\mathbf u'\mathbf X_{t+1}).
+\]
+Collect the constant and state coefficients using \eqref{eq:principal_one_step}.
+\end{proof}
+
+For the third cumulant, stack the columns of the conditional covariance matrix using $\operatorname{vec}$ and write
+\begin{equation}\label{eq:Lambdas}
+ \operatorname{vec}\MRTvar_t(\mathbf X_{t+1})
+ =\boldsymbol{\Lambda}_0+\boldsymbol{\Lambda}_1\mathbf X_t.
+\end{equation}
+Online Appendix Proposition~\ref{OA-prop:computeLambdas} gives these coefficients. The symbol $\otimes$ denotes the Kronecker product.
+
+\begin{prop}[Third cumulant]\label{prop:3rd_cum}
+\begin{align*}
+ \alpha_{3,h}&=a_3^-+\alpha_{1,1}(\mathbf b_3^-)+\alpha_{3,1}(\mathbf u)
+ +3(\mathbf b_2^-\otimes\mathbf u)'\boldsymbol{\Lambda}_0,\\
+ \boldsymbol{\beta}_{3,h}&=\boldsymbol{\beta}_{1,1}(\mathbf b_3^-)+\boldsymbol{\beta}_{3,1}(\mathbf u)
+ +3\boldsymbol{\Lambda}_1'(\mathbf b_2^-\otimes\mathbf u).
+\end{align*}
+\end{prop}
+\phantomsection\label{ProofProp7}
+\begin{proof}
+The law of total cumulance (Online Appendix Proposition~\ref{OA-prop:3CumulantsLTC}) gives
+\[
+ \kappa_{3,t}(S_{t,h})=\mathbb E_t K_3^++\kappa_{3,t}(K_1^+)
+ +3\MRTcov_t(K_1^+,K_2^+).
+\]
+The first two terms follow from \eqref{eq:principal_one_step}. For the last term,
+\begin{align*}
+ \MRTcov_t(K_1^+,K_2^+)
+ &=\mathbf u'\MRTvar_t(\mathbf X_{t+1})\mathbf b_2^-\\
+ &=(\mathbf b_2^-\otimes\mathbf u)'(\boldsymbol{\Lambda}_0+\boldsymbol{\Lambda}_1\mathbf X_t).
+\end{align*}
+Collecting terms gives the stated coefficients. Online Appendix~\ref{OA-sub:MHCumulantgeneralAffine} extends the recursion to order four.
+\end{proof}
+
+\clearpage
+\section{Recovering moments from compressed exterior bins}\label{app:exterior_bins}
+
+An open-ended SPF bin identifies a tail probability, but leaves its location beyond the last reported threshold undetermined. When much of the distribution lies in that bin, assigning it an arbitrary short width can distort the variance and third cumulant. This occurs, for example, when inflation rises faster than the survey's upper thresholds are revised. We use the corresponding SPF point forecast to help locate this mass before smoothing the histogram. Figure~\ref{fig:exterior_bin_adjustment} illustrates the procedure.
+
+\subsection{Finite anchors and point-forecast guidance}
+
+Let $\omega_0,\ldots,\omega_K$ be the reported probabilities for bins $(-\infty,b_1],(b_1,b_2],\ldots,(b_K,+\infty)$. Rates and thresholds below are in percentage points. Initialize finite exterior anchors at $b_0^{(0)}=b_1-s$ and $b_{K+1}^{(0)}=b_K+s$, where $s$ is the initial exterior-bin width. For the regular grids in the survey, this equals the adjacent bin width. The preliminary histogram assigns a constant density $\omega_k/(b_{k+1}-b_k)$ to each finite interval. Its midpoint mean is
+\begin{equation}\label{eq:exterior_histogram_mean}
+\mu_{\mathrm{hist}}=\sum_{k=0}^K\omega_km_k,\qquad m_k=\frac{b_k+b_{k+1}}{2}.
+\end{equation}
+When the larger of the two exterior probabilities exceeds 10\% and a point forecast $\mathrm{PE}$ is available, we adjust that exterior bin. Its width can increase from its initial value $s$ to $W=\min(5s,5)$; interior thresholds and all reported probabilities stay fixed. If the upper bin is selected, solving $\mu_{\mathrm{hist}}=\mathrm{PE}$ for its outer endpoint gives
+\begin{align}
+b_{K+1}^{*}&=\frac{2}{\omega_K}\left(\mathrm{PE}-\sum_{k=0}^{K-1}\omega_km_k\right)-b_K,\nonumber\\
+b_{K+1}&=\min\{b_K+W,\max\{b_K+s,b_{K+1}^{*}\}\}.
+\label{eq:exterior_upper}
+\end{align}
+The lower anchor remains at its initial value in this step. If the lower bin is selected, the symmetric calculation is
+\begin{align}
+b_0^{*}&=\frac{2}{\omega_0}\left(\mathrm{PE}-\sum_{k=1}^K\omega_km_k\right)-b_1,\nonumber\\
+b_0&=\max\{b_1-W,\min\{b_1-s,b_0^{*}\}\}.
+\label{eq:exterior_lower}
+\end{align}
+Here the upper anchor stays at its initial value. The selected probability is strictly positive, so these divisions are well defined. The histogram mean matches $\mathrm{PE}$ when the implied endpoint lies inside the admissible interval; otherwise the endpoint is clipped and the match is approximate. Without the probability trigger or an available point forecast, the initial anchors are retained.
+
+The preprocessing also allows a compressed exterior bin on the opposite side to be spread to the height of its neighbouring bin. With probability $\omega_e$ in that exterior bin and probability $\omega_a$ over width $w_a$ in its neighbour, equal heights require width $w_e=\omega_ew_a/\omega_a$ when $\omega_a>0$. This additional adjustment preserves both probabilities but can change the histogram mean. The point forecast therefore guides tail placement rather than imposing an exact mean restriction on the final density.
+
+\clearpage
+\begin{figure}[htbp]\centering
+\caption{Spreading probability mass in an open upper bin}\label{fig:exterior_bin_adjustment}
+\begin{tikzpicture}
+\begin{axis}[
+width=12cm,height=7cm,
+xmin=0.8,xmax=8,ymin=0,ymax=0.56,
+xlabel={Inflation (percentage points)},ylabel={Histogram density},
+xtick={1,2,3,4,5,6,7,8},ytick={0,0.1,0.2,0.3,0.4,0.5},
+axis lines=left,tick align=outside,
+ymajorgrids=true,grid style={gray!20},
+legend style={at={(0.5,-0.22)},anchor=north,draw=none,font=\small},
+legend cell align=left]
+\addplot[draw=black,fill=gray!45,mark=none,forget plot]
+coordinates {(1,0) (1,0.05) (2,0.05) (2,0.10) (3,0.10) (3,0.35) (4,0.35) (4,0)}\closedcycle;
+\addplot[draw=black,dashed,fill=gray!12,mark=none,area legend]
+coordinates {(4,0) (4,0.5) (5,0.5) (5,0)}\closedcycle;
+\addlegendentry{Upper bin with initial width: 1 pp}
+\addplot[draw=black,thick,fill=gray!12,mark=none,area legend]
+coordinates {(4,0) (4,0.1470588235) (7.4,0.1470588235) (7.4,0)}\closedcycle;
+\addlegendentry{Upper bin after adjustment: 3.4 pp}
+\addplot[black,dashed,thick,mark=none] coordinates {(3.8,0) (3.8,0.54)};
+\addlegendentry{Initial histogram mean: 3.8\%}
+\addplot[black,thick,mark=none] coordinates {(4.4,0) (4.4,0.54)};
+\addlegendentry{Point forecast and adjusted mean: 4.4\%}
+\draw[->,black,semithick] (axis cs:5.15,0.47)
+to[bend left=22] (axis cs:6.5,0.17);
+\node[align=center,font=\footnotesize] at (axis cs:6.9,0.43)
+{Same mass\\$\omega_K=0.50$};
+\end{axis}
+\end{tikzpicture}
+
+\vspace{0.2cm}
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Notes.} The intervals $(1,2]$, $(2,3]$, $(3,4]$, and $(4,+\infty)$ contain 5\%, 10\%, 35\%, and 50\% of the probability mass, respectively. Closing the upper bin at 5 gives a mean of 3.8\%. Moving its upper endpoint to 7.4 raises the mean to the point forecast of 4.4\%. The height of the last bar falls from 0.50 to about 0.15 as its width increases, leaving its area unchanged. All other bins remain fixed.
+\end{minipage}
+\end{figure}
+
+\subsection{Smoothing and measurement uncertainty}\label{app:mixture_moments}
+
+The finite anchors supply additional CDF targets, $F(b_0)=0$ and $F(b_{K+1})=1$, alongside the cumulative probabilities at the reported thresholds. A two-component Gaussian mixture is fitted to these targets as detailed in Online Appendix~\ref{OA-app:SmoothingDetails}. These are approximate fitting targets: the resulting mixture has unbounded support. Its five parameters are free within the numerical parameterization; its mean is not constrained to equal $\mathrm{PE}$. We then compute the survey mean, variance, and third cumulant from the fitted mixture.
+
+Tail placement remains less informative than a histogram with well-resolved interior bins. In the retained estimation, observations whose stored exterior bounds were extended receive measurement-error standard deviations multiplied by three for cumulants of orders two and three, equivalent to nine times their usual measurement-error variances. The first-cumulant weight is unchanged. The flags come from the recorded preprocessing bounds, independently of model residuals. This treatment retains the information in these surveys while recognizing the additional uncertainty in their reconstructed dispersion and asymmetry.
+\FloatBarrier
 \end{spacing}
 \normalsize
 \clearpage

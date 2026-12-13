@@ -1,32 +1,40 @@
-The baseline yields the smallest median absolute error for each variable and each percentile. The largest difference across specifications occurs at the 5th percentile of real GDP growth. The median error falls from 0.354 percentage points with two cumulants to 0.261 with three and rises to 0.519 with four. These comparisons concern the fit to survey distributions in sample.
+The three-cumulant specification has the lowest median absolute error in all four comparisons pooled across horizons. For GDP growth, its 5th percentile is closer to the survey than that of the two-cumulant specification on 113 of 178 dates and closer than that of the four-cumulant specification on 140 dates. At the 95th percentile, the corresponding counts are 119 and 111.
 
 \begin{table}[htbp]\centering\small\setstretch{1}
-\caption{First-order checks by number of survey cumulants}\label{tab:retained_moment_comparison_convergence}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrl@{}}\toprule
-SPF cumulants & Criterion & Maximum residual & Local check\\\midrule
-2 & 613.01 & $3.41\times10^{-4}$ & Smaller finite differences\\
-3 & 1,266.26 & $2.51\times10^{-5}$ & Baseline boundary check\\
-4 & 3,542.59 & $1.56\times10^{-4}$ & Eight adjacent regions\\
+\caption{Gamma state constraints and first-order checks by specification}\label{tab:retained_moment_comparison_convergence}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrl@{}}\toprule
+& & \multicolumn{2}{c}{Negative updates} & & \\
+\cmidrule(lr){3-4}
+Cumulants & Criterion & Dates & Penalty & Max.\ residual & Local check\\\midrule
+2 & 613.0 & 8 & $<0.01$ & $3.41\times10^{-4}$ & Smaller steps\\
+3 & 1,266.3 & 5 & 0.16 & $2.51\times10^{-5}$ & Boundary check\\
+4 & 3,542.6 & 102 & 106.6 & $1.56\times10^{-4}$ & Eight regions\\
 \bottomrule\end{tabular*}\par\smallskip
 \begin{minipage}{\linewidth}\footnotesize
-All specifications have four gamma drivers and 22 free parameters. The criterion includes the penalties for negative state updates and nonzero cycle means. Its level depends on the set of measurements and cannot be compared across rows. The last two columns report the largest absolute first-order residual in optimizer coordinates and the method used to account for binding constraints. The first Gaussian innovation variance is zero in all three fits. The tolerance is $10^{-3}$.
+\textit{Notes.} Each specification has four gamma drivers and 22 free parameters. The criterion includes penalties for negative gamma updates and absolute cycle means above 0.5 percentage points. Its level depends on the measurements used and cannot be compared across rows. The third and fourth columns give the number of dates with at least one negative gamma update and the total penalty for such updates. The last two columns report the maximum absolute first-order residual in optimizer coordinates and the local check used. The tolerance is $10^{-3}$. The first Gaussian innovation variance is zero in all three fits.
 \end{minipage}\end{table}
 
-The filter sets negative updates of the gamma states to zero. A finite difference that crosses zero can therefore combine derivatives from different regions of the criterion. For the two- and four-cumulant fits, the maximum absolute scores at a step of $10^{-5}$ are 0.037 and 19.22, respectively. Both exceed the tolerance in Table~\ref{tab:retained_moment_comparison_convergence}.
+The filter sets at least one negative gamma update to zero on 102 of 182 dates with four cumulants, compared with 5 in the baseline and 8 with two cumulants (Table~\ref{tab:retained_moment_comparison_convergence}). The comparison of tail fit alone cannot separate the effects of adding the fourth cumulant from those of the more frequent corrections.
 
-With two cumulants, steps of $10^{-6}$ and $5\times10^{-7}$ preserve the sign of every update. The resulting scores agree to within $6\times10^{-6}$. With four cumulants, three updates lie at zero to numerical precision. We check the first-order conditions separately in each of the eight adjacent regions. Within each region, we express the gradient as a linear combination of the inward normals to the binding constraints plus a residual. All multipliers are positive, and the maximum absolute residual across regions and step sizes ($4\times10^{-6}$ and $2\times10^{-6}$) is below the tolerance. These checks assess local optimality.
+The projection makes the criterion piecewise smooth. A finite difference that crosses zero can combine derivatives from different regions. At a step of $10^{-5}$, the maximum absolute scores are 0.037 and 19.2 for the two- and four-cumulant fits, respectively.
+
+With two cumulants, steps of $10^{-6}$ and $5\times10^{-7}$ preserve the sign of every update. The scores agree to within $6\times10^{-6}$. With four cumulants, three updates lie at zero to numerical precision before projection. In each of the eight adjacent regions, we express the gradient as a linear combination of the inward normals to the binding constraints plus a residual. All multipliers are positive and all residuals are below the tolerance at steps of $4\times10^{-6}$ and $2\times10^{-6}$.
 
 \begin{table}[htbp]\centering\small\setstretch{1}
-\caption{Survey-tail agreement under the retained four-driver architecture}\label{tab:JEDC_tail_summary}\label{tab:retained_moment_comparison}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}\toprule
-Variable & Percentile & Two cumulants & Three cumulants & Four cumulants\\\midrule
-GDP-deflator inflation & 5th & 0.176 & 0.118 & 0.188\\
-GDP-deflator inflation & 95th & 0.178 & 0.138 & 0.185\\
-Real GDP growth & 5th & 0.354 & 0.261 & 0.519\\
-Real GDP growth & 95th & 0.266 & 0.171 & 0.249\\
+\caption{Median absolute percentile errors at horizons 5Q--8Q}\label{tab:JEDC_tail_summary}\label{tab:retained_moment_comparison}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrcc@{}}\toprule
+ & & \multicolumn{3}{c}{Median absolute error} & \multicolumn{2}{c}{95\% interval for reduction}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-7}
+Variable & Percentile & Two & Three & Four & Two minus three & Four minus three\\\midrule
+GDP-deflator inflation & 5th & 0.18 & 0.12 & 0.19 & $[0.008,0.090]$ & $[0.029,0.109]$\\
+GDP-deflator inflation & 95th & 0.18 & 0.14 & 0.19 & $[-0.004,0.065]$ & $[0.004,0.079]$\\
+Real GDP growth & 5th & 0.35 & 0.26 & 0.52 & $[0.048,0.170]$ & $[0.146,0.394]$\\
+Real GDP growth & 95th & 0.27 & 0.17 & 0.25 & $[0.033,0.204]$ & $[0.025,0.126]$\\
 \bottomrule\end{tabular*}\par\smallskip
 \begin{minipage}{\linewidth}\footnotesize
-Median absolute differences in percentage points between model percentiles and the corresponding percentiles of the smoothed SPF distributions. Each cell pools 178 observations at horizons 5Q--8Q through 2026Q4. All specifications use the same calendar weights, realized growth to date, and measurement-error adjustments. We compute model percentiles by Fourier inversion conditional on full-sample smoothed states, excluding observation noise and uncertainty about states and parameters. Table~\ref{tab:retained_moment_comparison_convergence} reports the numerical checks.
+\textit{Notes.} Two, three, and four refer to the number of survey cumulants used in estimation. Errors are absolute differences in percentage points between model and survey percentiles, pooled over 178 observations at 5Q--8Q. Each interval concerns the reduction in median error obtained by using three cumulants instead of the indicated alternative. Positive values favor the baseline. The paired bootstrap holds the estimated parameters and smoothed states fixed. The model percentiles use Fourier inversion without observation noise. Table~\ref{tab:retained_moment_comparison_convergence} reports the first-order checks.
 \end{minipage}\end{table}
 \begin{table}[p]\centering\small\setstretch{1}
 \caption{Distribution of absolute survey-percentile errors: GDP-deflator inflation}

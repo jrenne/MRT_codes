@@ -157,9 +157,9 @@ names={
  'Theta30':r'\theta_2','Theta1':r'\theta_1',
  'Amplitude.z1':r'10^4 A_1','Amplitude.z2':r'10^4 A_2',
  'nu1':r'\nu_1','nu2':r'\nu_2','nu3':r'\nu_3','nu4':r'\nu_4',
- 'phi1':r'p_1','phi7':r'p_2','phi13':r'p_3','phi19':r'p_4',
+ 'phi1':r'\varphi_{1,1}','phi7':r'\varphi_{2,2}','phi13':r'\varphi_{3,3}','phi19':r'\varphi_{4,4}',
  'pi.bar1':r'\rho^{(\pi)}','pi.bar2':r'\rho^{(\Delta y)}',
- 'Var.Y3':r'\mathbb V(\mathcal Y_3)','Var.Y4':r'\mathbb V(\mathcal Y_4)'}
+ 'Var.Y3':r'\MRTvar(\mathcal Y_3)','Var.Y4':r'\MRTvar(\mathcal Y_4)'}
 for i,j in enumerate([1,6,11,16],1):names[f'Phi.Y.r{j}']=rf'\phi_{{{i},{i}}}'
 for i in range(1,5):names[f'Gamma.Y0.r{i}']=rf'\sigma_{i}^2'
 free={v['parameter'] for v in read(fit/'parameters.csv') if v['estimated']=='TRUE'}
@@ -169,14 +169,20 @@ tex=['\\begin{table}[ph]\\centering\\small\\setstretch{1}','\\caption{Baseline p
 for v in se:
     key=v['parameter'];scale=1e4 if key.startswith('Amplitude.') else 1
     val=float(v['estimate'])*scale
-    error='--' if v['se_hac4_targets_estimated']=='NA' else f"{float(v['se_hac4_targets_estimated'])*scale:.4g}"
+    # Estimates and standard errors use the same precision within each row.
+    decimals = {'delta.t4':4,'delta.c7':2,'Phi.Y.r16':4,'Gamma.Y0.r1':0,
+                'Amplitude.z1':1,'Amplitude.z2':2,'nu3':4,'Theta1':4,
+                'nu1':2,'Gamma.Y0.r3':4,'Var.Y4':0}.get(key,3)
+    se_value=v['se_hac4_targets_estimated']
+    error='--' if se_value=='NA' else f"{float(se_value)*scale:.{decimals}f}"
     status='estimated' if key in free else 'derived'
     if key=='Phi.Y.r16':status='fixed'
     if key=='Gamma.Y0.r1':status='boundary'
-    tex.append(f"${names[key]}$ & ${val:.4g}$ & ${error}$ & {status}\\\\")
-tex += [r'\bottomrule\end{tabular*}\par\smallskip',r'\begin{minipage}{\textwidth}\footnotesize',
- '\\textit{Notes.} The estimates and standard errors for $A_j=\\theta_1^2\\nu_j$ ($j=1,2$) are multiplied by $10^4$. Online Appendix~\\ref{OA-app:matrixRepresentMathcalY} gives the loading and scale normalizations. HAC standard errors use a Bartlett kernel with four quarterly lags and account for uncertainty in the sample moments and their covariance with the likelihood scores. Inference is conditional on $\\sigma_1^2=0$. Dashes indicate that no symmetric standard error is reported. Of the 22 parameters estimated by quasi-maximum likelihood, 21 have interior estimates (\\emph{estimated}) and one reaches its lower bound (\\emph{boundary}). We set $\\phi_{4,4}$ before estimation (\\emph{fixed}). Section~\\ref{sub.sec:identification_JEDC} explains how the five sample moments and the estimated parameters determine the nine quantities labeled \\emph{derived}.',
- r'\end{minipage}\end{table}']
+    tex.append(f"${names[key]}$ & ${val:.{decimals}f}$ & ${error}$ & {status}\\\\")
+tex += r'''\bottomrule\end{tabular*}\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize
+\textit{Notes.} $\phi_{i,i}$ and $\varphi_{j,j}$ denote factor and gamma persistence, respectively. The estimates and standard errors for $A_j=\theta_1^2\nu_j$ ($j=1,2$) are multiplied by $10^4$. Online Appendix~\ref{OA-app:matrixRepresentMathcalY} gives the loading and scale normalizations. HAC standard errors use a Bartlett kernel with four quarterly lags and account for uncertainty in the sample moments and their covariance with the likelihood scores. Inference is conditional on $\sigma_1^2=0$. Dashes indicate that no symmetric standard error is reported. Of the 22 parameters estimated by quasi-maximum likelihood, 21 have interior estimates (\emph{estimated}) and one reaches its lower bound (\emph{boundary}). We set $\phi_{4,4}$ before estimation (\emph{fixed}). Section~\ref{sub.sec:identification_JEDC} explains how the five sample moments and the estimated parameters determine the nine quantities labeled \emph{derived}.
+\end{minipage}\end{table}'''.splitlines()
 (r/'Tables/retained_parameters_compact.tex').write_text('\n'.join(tex)+'\n')
 assert hashlib.md5((fit/'fit.rds').read_bytes()).hexdigest()=='bcefbc9ed535067dd46807950fabafb2'
 (r/'Tables/grayscale_figure_sources.json').write_text(json.dumps({'engine':'Matplotlib','palette':'grayscale','estimation_rerun':False,'input_sha256':inputs},indent=2)+'\n')

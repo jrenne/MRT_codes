@@ -3,8 +3,11 @@
 **Inflation and Growth Risk: Balancing the Scales with Surveys**  
 Sarah Mouabbi, Jean-Paul Renne, and Adrien Tschopp
 
-This package reproduces the paper and its Online Appendix. The model combines
-GDP-deflator inflation, real GDP growth, and the means, variances, and asymmetry
+**13 December 2026.** The [paper](reference/main_Dec2026_JEDC.pdf) and
+[Online Appendix](reference/main_Dec2026_OnlineAppendix_JEDC.pdf) use a single
+quarterly model to infer joint forecast distributions at fixed horizons from
+separate calendar-year survey densities. Estimation combines
+GDP-deflator inflation, real GDP growth, and the means, variances, and third cumulants
 of SPF density forecasts across calendar horizons 5Q–8Q. Calendar 4Q is used as
 a diagnostic and enters neither estimation nor filtering.
 
@@ -22,8 +25,10 @@ python3 reproduce.py
 
 The default run regenerates all numerical figure and table assets from the
 saved estimates and numerical outputs. Results go to `output/`. It requires no
-downloads, API keys, R installation, or parameter estimation. Analytical tables
-and the two TikZ illustrations are supplied as LaTeX sources.
+downloads, API keys, R installation, or parameter estimation. The two main LaTeX files contain the full text of the respective documents.
+The eight numerical table files are in `paper/Tables/`. The 4Q table is embedded
+in the appendix and its four rows are regenerated and checked against the source.
+The two TikZ illustrations are supplied as LaTeX sources.
 
 ```sh
 python3 reproduce.py --check       # Verify all packaged input checksums
@@ -42,6 +47,7 @@ Install R 4.5.1 and a C++ compiler with RcppEigen support, then run:
 Rscript install_R_packages.R
 python3 reproduce.py --recompute
 python3 reproduce.py --inference
+python3 reproduce.py --diagnostics
 python3 reproduce.py --estimate --seconds 600
 ```
 
@@ -93,10 +99,42 @@ MRT_SURVEY_MOMENTS=2 Rscript --vanilla code/R/JEDC/refine_variant.R
 MRT_SURVEY_MOMENTS=4 Rscript --vanilla code/R/JEDC/refine_variant.R
 ```
 
+## Additional diagnostics in Online Appendices G, H and J
+
+Run `python3 reproduce.py --diagnostics` to recreate the nine files in
+`estimates/diagnostics/` and check them against the saved results. The command
+runs the R programs in `code/diagnostics/` inside a separate working copy in
+`output/diagnostics/`. Move this folder before another run. Checks use a
+numerical tolerance of 1e-6 and write a summary to `verify.log` in that folder.
+
+| Output | Calculation |
+|---|---|
+| `coverage.csv` | Available survey targets by variable and horizon |
+| `audit_sensitivity.csv`, `audit_loadings.csv` | Standard errors accounting for sampling variation in the cycle penalties |
+| `projections.csv` | Dates with at least one negative gamma update and the corresponding penalty (H.1) |
+| `heldout.csv` | Median absolute errors for all three specifications at 4Q |
+| `paired.csv` | Differences in median errors and paired bootstrap intervals (H.2 and H.4) |
+| `means.csv`, `covariance_gains.csv` | Covariance losses and paired gains using three common mean forecasts (J.1 and J.2) |
+| `rolling.csv` | Sensitivity to historical correlations over 20, 40 and 60 quarters |
+
+The diagnostic run recomputes 712 baseline quantiles at 5Q–8Q and all 4Q
+quantiles at the three saved fits. Use `--variants` for the two alternative
+fits at 5Q–8Q. The bootstrap uses the saved 5Q–8Q quantiles and the recomputed
+4Q quantiles. It resamples calendar years in circular blocks with seed
+20261212 and 29,999 draws for each block length from one to five. The tables
+use two-year blocks, holding estimates and smoothed states fixed.
+
+For covariance evaluation, `preliminary` and `final` use the preliminary and
+final survey-model estimates through 2006Q4. `VAR` uses the benchmark means
+from the same training period. All three comparisons keep the covariance
+forecasts fixed. The 64-window sample excludes forecast windows overlapping
+2020. In the component comparisons, D and S identify the forecast held fixed
+at the benchmark or survey-model value. Intervals use Bartlett HAC with eight
+quarterly lags and preserve calendar gaps.
+
 ## Interpretation
 
-Parameter inference is
-conditional on the fixed persistence, active boundary and measurement design.
+Parameter inference is conditional on the fixed persistence, active boundary and measurement design.
 LP bands condition on reconstructed cumulants. Descriptive plots use smoothed
 states; the covariance evaluation and LPs use filtered states.
 

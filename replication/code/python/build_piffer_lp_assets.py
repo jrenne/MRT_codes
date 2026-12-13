@@ -18,7 +18,7 @@ lines = [r'\begin{table}[H]',r'\centering',
  r' & & & (\%) & (\%) \\',r'\hline']
 for label,row in zip(labels,events):
     lines.append(f"{label} & {row['date']} & {row['assigned_survey']} & "
-                 f"{100*float(row['gold_return']):.2f} & {100*float(row['event_energy_share']):.1f}"+r' \\')
+                 f"{100*float(row['gold_return']):.1f} & {100*float(row['event_energy_share']):.1f}"+r' \\')
 total = 100*sum(float(row['event_energy_share']) for row in events)
 lines += [r'\hline',f'Total & & & & {total:.1f}'+r' \\',r'\hline',r'\end{tabular*}',
  r'\endgroup',r'\par\medskip',r'\begin{minipage}{\textwidth}\footnotesize',

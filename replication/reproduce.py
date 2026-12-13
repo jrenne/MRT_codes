@@ -64,10 +64,15 @@ def paper():
         subprocess.run(['bibtex',name],cwd=dest,env=env,check=True,stdout=subprocess.DEVNULL)
     for _ in range(3):
         for name in names:latex(name)
+    for name in names:
+        log=(dest/(name+'.log')).read_text(errors='replace')
+        if any(s in log for s in ('There were undefined references','There were undefined citations','Rerun to get cross-references right')):
+            raise SystemExit('Unresolved LaTeX references in '+name+'.log')
     print('Both documents compiled in output/paper.',flush=True)
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--variants',action='store_true',help='recompute the two alternative fits’ local diagnostics and all Appendix H tail errors at saved parameters')
+    parser.add_argument('--diagnostics',action='store_true',help='recompute and check the supplementary results in Online Appendices G, H and J')
+    parser.add_argument('--variants',action='store_true',help='check the two alternative fits and their percentile errors at 5Q-8Q')
     parser.add_argument('--check',action='store_true',help='verify package completeness only (no external dependencies)')
     parser.add_argument('--recompute',action='store_true',help='replay filtering, densities, joint-risk simulation, LPs and covariance scoring at saved estimates')
     parser.add_argument('--inference',action='store_true',help='recompute conditional standard errors at the saved estimate')
@@ -80,13 +85,18 @@ def main():
         if any(importlib.util.find_spec(p) is None for p in ['numpy','matplotlib']):
             raise SystemExit('Install dependencies first: python3 -m pip install -r requirements.txt')
     if args.seconds<=0:parser.error('--seconds must be positive')
+    if args.diagnostics:
+        if not shutil.which('Rscript'):raise SystemExit('Rscript is required for --diagnostics.')
+        run([sys.executable,ROOT/'code/python/replay_diagnostics.py'])
     if args.variants:
         run(['Rscript',ROOT/'code/check_variants.R','variants'])
     if args.recompute or args.inference or args.estimate:
         if not shutil.which('Rscript'):raise SystemExit('Rscript is required for numerical replay.')
         mode='estimate' if args.estimate else 'inference' if args.inference else 'recompute'
         run(['Rscript',ROOT/'code/run_numerics.R',mode,args.seconds])
-        if args.estimate or args.inference:return
+        if args.estimate or args.inference:
+            verify()
+            return
     outputs()
     if args.paper:paper()
     verify()

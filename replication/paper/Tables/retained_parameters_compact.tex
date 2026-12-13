@@ -2,39 +2,39 @@
 \caption{Baseline parameter estimates and conditional standard errors}\label{tab:retained_parameters}
 \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}rrl@{}}\toprule
 Parameter & Estimate & HAC standard error & Status\\\midrule
-$\delta_{3,T}^{(\pi)}$ & $0.4901$ & $0.3941$ & estimated\\
-$\delta_{4,T}^{(\pi)}$ & $-0.0006818$ & $0.00236$ & estimated\\
-$\delta_{3,T}^{(\Delta y)}$ & $0.07653$ & $0.1096$ & estimated\\
-$\delta_{4,T}^{(\Delta y)}$ & $0.03364$ & $0.03157$ & estimated\\
-$\delta_{2,C}^{(\pi)}$ & $0.07024$ & $0.04891$ & estimated\\
-$\delta_{3,C}^{(\Delta y)}$ & $1.698$ & $1.299$ & estimated\\
-$\delta_{4,C}^{(\pi)}$ & $-0.4432$ & $0.1834$ & estimated\\
-$\delta_{1,C}^{(\Delta y)}$ & $-0.03529$ & $0.1503$ & estimated\\
-$\phi_{1,1}$ & $0.6194$ & $0.04968$ & estimated\\
-$\phi_{2,2}$ & $0.6131$ & $0.103$ & estimated\\
-$\phi_{3,3}$ & $0.9856$ & $0.01012$ & estimated\\
+$\delta_{3,T}^{(\pi)}$ & $0.490$ & $0.394$ & estimated\\
+$\delta_{4,T}^{(\pi)}$ & $-0.0007$ & $0.0024$ & estimated\\
+$\delta_{3,T}^{(\Delta y)}$ & $0.077$ & $0.110$ & estimated\\
+$\delta_{4,T}^{(\Delta y)}$ & $0.034$ & $0.032$ & estimated\\
+$\delta_{2,C}^{(\pi)}$ & $0.070$ & $0.049$ & estimated\\
+$\delta_{3,C}^{(\Delta y)}$ & $1.70$ & $1.30$ & estimated\\
+$\delta_{4,C}^{(\pi)}$ & $-0.443$ & $0.183$ & estimated\\
+$\delta_{1,C}^{(\Delta y)}$ & $-0.035$ & $0.150$ & estimated\\
+$\phi_{1,1}$ & $0.619$ & $0.050$ & estimated\\
+$\phi_{2,2}$ & $0.613$ & $0.103$ & estimated\\
+$\phi_{3,3}$ & $0.986$ & $0.010$ & estimated\\
 $\phi_{4,4}$ & $0.9999$ & $--$ & fixed\\
-$\theta_2$ & $0.1668$ & $0.01878$ & estimated\\
+$\theta_2$ & $0.167$ & $0.019$ & estimated\\
 $\sigma_1^2$ & $0$ & $--$ & boundary\\
-$\sigma_2^2$ & $0.4218$ & $0.167$ & estimated\\
-$10^4 A_1$ & $37.39$ & $22.28$ & estimated\\
-$10^4 A_2$ & $0.8477$ & $1.352$ & estimated\\
-$\nu_3$ & $0.006363$ & $0.01647$ & estimated\\
-$\nu_4$ & $0.0843$ & $0.09252$ & estimated\\
-$p_1$ & $0.7352$ & $0.02654$ & estimated\\
-$p_2$ & $0.9903$ & $0.007559$ & estimated\\
-$p_3$ & $0.9174$ & $0.08558$ & estimated\\
-$p_4$ & $0.8921$ & $0.0368$ & estimated\\
-$\theta_1$ & $0.04851$ & $0.00593$ & derived\\
-$\nu_1$ & $1.589$ & $0.8326$ & derived\\
-$\nu_2$ & $0.03602$ & $0.06184$ & derived\\
-$\sigma_3^2$ & $0.00648$ & $0.009308$ & derived\\
-$\sigma_4^2$ & $0.079$ & $0.03849$ & derived\\
-$\rho^{(\pi)}$ & $0.6275$ & $0.05371$ & derived\\
-$\rho^{(\Delta y)}$ & $0.5682$ & $0.07509$ & derived\\
-$\mathbb V(\mathcal Y_3)$ & $0.2264$ & $0.4347$ & derived\\
-$\mathbb V(\mathcal Y_4)$ & $395$ & $192.5$ & derived\\
+$\sigma_2^2$ & $0.422$ & $0.167$ & estimated\\
+$10^4 A_1$ & $37.4$ & $22.3$ & estimated\\
+$10^4 A_2$ & $0.85$ & $1.35$ & estimated\\
+$\nu_3$ & $0.0064$ & $0.0165$ & estimated\\
+$\nu_4$ & $0.084$ & $0.093$ & estimated\\
+$\varphi_{1,1}$ & $0.735$ & $0.027$ & estimated\\
+$\varphi_{2,2}$ & $0.990$ & $0.008$ & estimated\\
+$\varphi_{3,3}$ & $0.917$ & $0.086$ & estimated\\
+$\varphi_{4,4}$ & $0.892$ & $0.037$ & estimated\\
+$\theta_1$ & $0.0485$ & $0.0059$ & derived\\
+$\nu_1$ & $1.59$ & $0.83$ & derived\\
+$\nu_2$ & $0.036$ & $0.062$ & derived\\
+$\sigma_3^2$ & $0.0065$ & $0.0093$ & derived\\
+$\sigma_4^2$ & $0.079$ & $0.038$ & derived\\
+$\rho^{(\pi)}$ & $0.628$ & $0.054$ & derived\\
+$\rho^{(\Delta y)}$ & $0.568$ & $0.075$ & derived\\
+$\MRTvar(\mathcal Y_3)$ & $0.226$ & $0.435$ & derived\\
+$\MRTvar(\mathcal Y_4)$ & $395$ & $192$ & derived\\
 \bottomrule\end{tabular*}\par\smallskip
 \begin{minipage}{\textwidth}\footnotesize
-\textit{Notes.} The estimates and standard errors for $A_j=\theta_1^2\nu_j$ ($j=1,2$) are multiplied by $10^4$. Online Appendix~\ref{OA-app:matrixRepresentMathcalY} gives the loading and scale normalizations. HAC standard errors use a Bartlett kernel with four quarterly lags and account for uncertainty in the sample moments and their covariance with the likelihood scores. Inference is conditional on $\sigma_1^2=0$. Dashes indicate that no symmetric standard error is reported. Of the 22 parameters estimated by quasi-maximum likelihood, 21 have interior estimates (\emph{estimated}) and one reaches its lower bound (\emph{boundary}). We set $\phi_{4,4}$ before estimation (\emph{fixed}). Section~\ref{sub.sec:identification_JEDC} explains how the five sample moments and the estimated parameters determine the nine quantities labeled \emph{derived}.
+\textit{Notes.} $\phi_{i,i}$ and $\varphi_{j,j}$ denote factor and gamma persistence, respectively. The estimates and standard errors for $A_j=\theta_1^2\nu_j$ ($j=1,2$) are multiplied by $10^4$. Online Appendix~\ref{OA-app:matrixRepresentMathcalY} gives the loading and scale normalizations. HAC standard errors use a Bartlett kernel with four quarterly lags and account for uncertainty in the sample moments and their covariance with the likelihood scores. Inference is conditional on $\sigma_1^2=0$. Dashes indicate that no symmetric standard error is reported. Of the 22 parameters estimated by quasi-maximum likelihood, 21 have interior estimates (\emph{estimated}) and one reaches its lower bound (\emph{boundary}). We set $\phi_{4,4}$ before estimation (\emph{fixed}). Section~\ref{sub.sec:identification_JEDC} explains how the five sample moments and the estimated parameters determine the nine quantities labeled \emph{derived}.
 \end{minipage}\end{table}
