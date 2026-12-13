@@ -1110,7 +1110,9 @@ For a common mean forecast $\boldsymbol{\mu}_Q$ and error $\mathbf e_Q=\mathbf R
 \end{align*}
 Table~\ref{tab:covariance_evaluation_scores} evaluates all four matrices against the same outcomes and mean forecasts within each panel. The means come from a preliminary survey-model fit or from the VAR, both estimated through 2006Q4. We use the same preliminary means before and after refining the covariance parameters so that changes in the loss reflect changes in the covariance forecasts alone.
 
-Summing quarterly realizations from their contemporary vintages gives 71 forecast origins from 2007Q1 through 2024Q3. Excluding windows that overlap 2020 removes seven origins (2019Q2--2020Q4). Observations from 2020 remain in the filters for later forecasts. Using the terminal verification vintage throughout gives 73 and 66 windows, respectively, with similar results for the variance and correlation contributions.
+For each variable, we sum four quarterly rates, taking each rate from the data vintage available at the following survey. The 2025Q4 and 2026Q1 vintages lack the observations needed to compute the rates for 2025Q3 and 2025Q4, respectively. The last complete window therefore runs from 2024Q3 to 2025Q2.
+
+This gives 71 forecast origins from 2007Q1 through 2024Q3. Excluding the seven windows that overlap 2020 (origins 2019Q2--2020Q4) leaves 64. Both filters still use observations from 2020 for later forecasts. As a check, we take all four rates from a single vintage, the one available at the first survey after each window. This gives 73 windows overall and 66 excluding 2020, with similar results for the variance and correlation contributions.
 
 \input{Tables/covariance_evaluation_scores.tex}
 
