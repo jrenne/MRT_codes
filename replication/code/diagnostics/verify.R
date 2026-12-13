@@ -5,7 +5,7 @@ stopifnot(nrow(new)==712,identical(old[1:5],new[1:5]))
 tailerr <- max(abs(as.matrix(old[6:8])-as.matrix(new[6:8])))
 stopifnot(tailerr<1e-7)
 print(c(baseline_max_error=tailerr))
-for (nm in c("audit_sensitivity","audit_loadings","coverage","heldout","means","covariance_gains","paired","projections","rolling")){
+for (nm in c("audit_sensitivity","audit_loadings","coverage","heldout","means","covariance_gains","variance_scores","paired","projections","rolling")){
  path <- paste0(nm,".csv")
  ref <- read.csv(file.path("expected",path))
  val <- read.csv(path)

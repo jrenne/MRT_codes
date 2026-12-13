@@ -1,0 +1,35 @@
+\begin{table}[htbp]
+\centering
+\caption{One-year variance and covariance forecasts}
+\label{tab:variance_evaluation}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+\multicolumn{8}{l}{\textit{A. Mean squared error of the variance forecasts}}\\[0.3em]
+& & \multicolumn{3}{c}{Inflation} & \multicolumn{3}{c}{GDP growth}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Windows & $N$ & DCC & Survey & Gain (\%) & DCC & Survey & Gain (\%)\\
+\midrule
+All & 71 & $17.5$ & $18.5$ & $-5.8$ & $957.4$ & $394.6$ & $58.8$ \\
+Excluding 2020 & 64 & $18.1$ & $19.1$ & $-5.4$ & $277.5$ & $18.0$ & $93.5$ \\
+Before 2020 & 49 & $1.6$ & $0.7$ & $55.2$ & $20.9$ & $20.4$ & $2.1$ \\
+\midrule
+\end{tabular*}
+\par\nobreak\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\multicolumn{6}{l}{\textit{B. Mean squared error of the covariance forecast at the benchmark correlation}}\\[0.3em]
+& & \multicolumn{4}{c}{Variances taken from the survey model}\\
+\cmidrule(lr){3-6}
+Windows & $N$ & Neither & Inflation only & GDP growth only & Both\\
+\midrule
+All & 71 & $28.9$ & $27.2$ & $22.0$ & $21.8$ \\
+Excluding 2020 & 64 & $9.2$ & $7.9$ & $7.1$ & $7.0$ \\
+Before 2020 & 49 & $1.8$ & $1.7$ & $1.8$ & $1.7$ \\
+\bottomrule
+\end{tabular*}
+\par\medskip
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Notes.} The four-quarter windows start between 2007Q1 and 2024Q3. The second row excludes windows overlapping 2020 and the third retains those ending by 2019Q4. Forecast errors use common means from the preliminary survey-model fit. Panel A evaluates the variance forecasts against squared forecast errors. Gains are percentage reductions in MSE relative to VAR--DCC-GARCH (DCC), computed before rounding. Panel B evaluates covariance forecasts against the product of forecast errors. DCC supplies the correlation and any variance not taken from the survey model.
+\end{minipage}
+\end{table}

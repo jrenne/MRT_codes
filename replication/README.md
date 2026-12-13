@@ -24,7 +24,7 @@ python3 -m pip install -r requirements.txt
 python3 reproduce.py
 ```
 
-The default run rebuilds 29 figures in `output/Figures_JEDC/` and eight
+The default run rebuilds 29 figures in `output/Figures_JEDC/` and nine
 numerical tables in `output/Tables/` from the saved results. It checks each
 table against its LaTeX source and verifies the four rows of the 4Q diagnostic
 embedded in the Online Appendix. The two TikZ illustrations are in the
@@ -109,7 +109,7 @@ MRT_SURVEY_MOMENTS=4 Rscript --vanilla code/R/JEDC/refine_variant.R
 
 ## Additional diagnostics in Online Appendices G, H and J
 
-Run `python3 reproduce.py --diagnostics` to recreate the nine files in
+Run `python3 reproduce.py --diagnostics` to recreate the ten files in
 `estimates/diagnostics/` and check them against the saved results. The command
 runs the R programs in `code/diagnostics/` inside a separate working copy in
 `output/diagnostics/`. Move this folder before another run. Checks use a
@@ -123,6 +123,7 @@ numerical tolerance of 1e-6 and write a summary to `verify.log` in that folder.
 | `heldout.csv` | Median absolute errors for all three specifications at 4Q |
 | `paired.csv` | Differences in median errors and paired bootstrap intervals (H.2 and H.4) |
 | `means.csv`, `covariance_gains.csv` | Covariance losses and paired gains using three common mean forecasts (J.1 and J.2) |
+| `variance_scores.csv` | Marginal variance losses and covariance MSE when replacing each variance separately (J.3) |
 | `rolling.csv` | Sensitivity to historical correlations over 20, 40 and 60 quarters |
 
 The diagnostic run recomputes 712 baseline quantiles at 5Q–8Q and all 4Q
@@ -132,13 +133,23 @@ fits at 5Q–8Q. The bootstrap uses the saved 5Q–8Q quantiles and the recomput
 20261212 and 29,999 draws for each block length from one to five. The tables
 use two-year blocks, holding estimates and smoothed states fixed.
 
-For covariance evaluation, `preliminary` and `final` use the preliminary and
+For variance and covariance evaluation, `preliminary` and `final` use the preliminary and
 final survey-model estimates through 2006Q4. `VAR` uses the benchmark means
 from the same training period. All three comparisons keep the covariance
 forecasts fixed. The 64-window sample excludes forecast windows overlapping
 2020. In the component comparisons, D and S identify the forecast held fixed
 at the benchmark or survey-model value. Intervals use Bartlett HAC with eight
 quarterly lags and preserve calendar gaps.
+
+Table J.3 uses the preliminary means. In `variance_scores.csv`, the variance
+target is the squared one-year forecast error using the same mean for both
+models. The file reports MSE and the univariate Gaussian loss
+`log(v) + e^2/v` for variance forecast `v` and forecast error `e`.
+For `covariance_mse`, the alternative replaces the indicated variance or
+both variances and retains the benchmark correlation. Gains subtract the
+alternative loss from the benchmark loss. The column `share_2021_pct` gives
+the share of the cumulative gain attributable to the four forecasts made
+in 2021. The 49 windows in `before_2020` end by 2019Q4.
 
 ## Interpretation
 

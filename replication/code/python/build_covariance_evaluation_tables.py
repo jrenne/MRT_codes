@@ -98,11 +98,71 @@ def main():
 \end{table}'''.splitlines()
     (TABLES / 'covariance_evaluation_gains.tex').write_text('\n'.join(lines)+'\n', encoding='ascii')
 
+    variance_file = ROOT / 'estimates/diagnostics/variance_scores.csv'
+    with variance_file.open() as handle:
+        variances = list(csv.DictReader(handle))
+    samples = [('all', 'All', 71), ('excluding_2020', r'Excluding 2020', 64),
+               ('before_2020', 'Before 2020', 49)]
+
+    def score(period, n, metric, component):
+        row = choose(variances, common='preliminary', period=period,
+                     metric=metric, component=component)
+        assert int(row['n']) == n
+        return row
+
+    lines = r'''\begin{table}[htbp]
+\centering
+\caption{One-year variance and covariance forecasts}
+\label{tab:variance_evaluation}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+\multicolumn{8}{l}{\textit{A. Mean squared error of the variance forecasts}}\\[0.3em]
+& & \multicolumn{3}{c}{Inflation} & \multicolumn{3}{c}{GDP growth}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Windows & $N$ & DCC & Survey & Gain (\%) & DCC & Survey & Gain (\%)\\
+\midrule'''.splitlines()
+    for period, label, n in samples:
+        cells = [label, str(n)]
+        for variable in ('inflation', 'growth'):
+            row = score(period, n, 'variance_mse', variable)
+            cells.extend(f"${float(row[k]):.1f}$" for k in ('benchmark', 'alternative', 'gain_pct'))
+        lines.append(' & '.join(cells) + r' \\')
+    lines += r'''\midrule
+\end{tabular*}
+\par\nobreak\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\multicolumn{6}{l}{\textit{B. Mean squared error of the covariance forecast at the benchmark correlation}}\\[0.3em]
+& & \multicolumn{4}{c}{Variances taken from the survey model}\\
+\cmidrule(lr){3-6}
+Windows & $N$ & Neither & Inflation only & GDP growth only & Both\\
+\midrule'''.splitlines()
+    for period, label, n in samples:
+        rows = [score(period, n, 'covariance_mse', v) for v in ('inflation', 'growth', 'both')]
+        values = [rows[0]['benchmark']] + [r['alternative'] for r in rows]
+        if period != 'before_2020':
+            group = 'all_windows' if period == 'all' else 'exclude_2020'
+            for model, value in [('DCC', values[0]), (MODELS[1][0], values[-1])]:
+                ref = choose(scores, group=group, target_type='sum_quarterly_vintages',
+                             mean_source='MRT', model=model)
+                assert abs(float(ref['covariance_mse']) - float(value)) < 1e-8
+        cells = [label, str(n)] + [f"${float(value):.1f}$" for value in values]
+        lines.append(' & '.join(cells) + r' \\')
+    lines += r'''\bottomrule
+\end{tabular*}
+\par\medskip
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Notes.} The four-quarter windows start between 2007Q1 and 2024Q3. The second row excludes windows overlapping 2020 and the third retains those ending by 2019Q4. Forecast errors use common means from the preliminary survey-model fit. Panel A evaluates the variance forecasts against squared forecast errors. Gains are percentage reductions in MSE relative to VAR--DCC-GARCH (DCC), computed before rounding. Panel B evaluates covariance forecasts against the product of forecast errors. DCC supplies the correlation and any variance not taken from the survey model.
+\end{minipage}
+\end{table}'''.splitlines()
+    (TABLES / 'variance_evaluation.tex').write_text('\n'.join(lines)+'\n', encoding='ascii')
+
     files = [RESULTS / n for n in ['scores.csv', 'score_comparisons.csv', 'gain_contributions.csv', 'comparison.rds']]
-    files += [gain_file, Path(__file__).resolve()] + [TABLES / n for n in ['covariance_evaluation_scores.tex', 'covariance_evaluation_gains.tex']]
+    files += [variance_file, gain_file, Path(__file__).resolve()] + [TABLES / n for n in ['covariance_evaluation_scores.tex', 'covariance_evaluation_gains.tex', 'variance_evaluation.tex']]
     manifest = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
     (TABLES / 'covariance_evaluation_sources.json').write_text(json.dumps(manifest, indent=2) + '\n')
-    print('Generated two appendix tables directly from the frozen evaluation outputs.')
+    print('Generated Tables J.1-J.3 from the saved covariance and variance scores.')
 
 if __name__ == '__main__':
     main()

@@ -2,7 +2,7 @@
   "package_date": "2026-12-13",
   "retained_fit_md5": "bcefbc9ed535067dd46807950fabafb2",
   "figures_with_identical_drawing_streams": 29,
-  "table_sources_matching_paper": 8,
+  "table_sources_matching_paper": 9,
   "numerical_replay": [
     {
       "file": "output/recomputed/descriptives/states.csv",
@@ -82,7 +82,7 @@
       "pages": 31
     },
     "main_Dec2026_OnlineAppendix_JEDC": {
-      "pages": 55
+      "pages": 56
     }
   },
   "checks_ran_without_downloading_data": true,
@@ -157,7 +157,8 @@
       "means.csv",
       "paired.csv",
       "projections.csv",
-      "rolling.csv"
+      "rolling.csv",
+      "variance_scores.csv"
     ],
     "paired_bootstrap_replications": 29999,
     "paired_bootstrap_seed": 20261212,

@@ -156,9 +156,9 @@
 \renewcommand{\subsection}[1]{%
   \refstepcounter{subsection}%
   \par\medskip
-  \phantomsection
+  \noindent\phantomsection%
   \addcontentsline{toc}{subsection}{\thesubsection.\ #1}%
-  \noindent{\normalfont\bfseries \thesubsection.\ #1}\par\nobreak\smallskip}
+  {\normalfont\bfseries \thesubsection.\ #1}\par\nobreak\smallskip}
 \renewcommand{\l@section}[2]{%
   \par\noindent\bfseries #1\hfill #2\par}
 \renewcommand{\l@subsection}[2]{%
@@ -1086,7 +1086,7 @@ The same paths yield all marginals, joint probabilities, and inflation-threshold
 \includegraphics[width=\linewidth]{Figures_JEDC/stagflation_thresholds_JEDC.pdf}
 {\footnotesize\textit{Notes.} Joint event probabilities for inflation thresholds of 3\%, 4\%, and 5\%, always requiring negative year-on-year GDP growth. All variants use the same simulation draws, baseline parameter estimates, and starting state estimates.}
 \end{figure}
-\section{Predictive covariance evaluation}\label{app:covariance_oos}
+\section{Evaluating variance and covariance forecasts}\label{app:covariance_oos}
 \setcounter{table}{0}
 
 \subsection{Specification, timing, and benchmark}
@@ -1121,6 +1121,17 @@ We also recompute forecast errors using the final estimates of the survey model 
 \input{Tables/covariance_evaluation_gains.tex}
 
 Replacing the survey model's correlation with the sample correlation of annual rates over the preceding 40 quarters gives MSEs of 19.6 overall and 7.4 excluding 2020, compared with 19.1 and 7.7 using the model correlation. We use preliminary survey-model means and omit incomplete pairs. For windows of 20, 40, and 60 quarters, the 95\% intervals for paired differences include zero with both preliminary survey-model and VAR means.
+
+\subsection{One-year variance forecasts}
+
+We proxy each conditional variance by the squared error of the common mean forecast. The loss for the inflation variance forecast is $(e_{\pi,Q}^2-H_{11,Q})^2$. Over all 71 windows, the survey model reduces MSE by 59\% for GDP growth and increases it by 6\% for inflation (Table~\ref{tab:variance_evaluation}, Panel~A). Before 2020, the models perform similarly for growth and the survey model is more accurate for inflation.
+
+The sharp movements in output in 2020 kept the benchmark's volatility forecasts elevated in 2021. At the 2021Q1 survey, the two variance forecasts for growth over 2021Q1--2021Q4 implied standard deviations of 10.4 percentage points for VAR--DCC-GARCH and 1.5 for the survey model. The absolute forecast error was 3.1 percentage points. Among the 64 windows excluding 2020, the four forecasts made in 2021 account for 97\% of the cumulative reduction in squared errors for the growth variance.
+
+Panel~B holds the benchmark correlation fixed. In these 64 windows, replacing only the growth variance lowers covariance MSE from 9.2 to 7.1, close to the 7.0 obtained by replacing both variances. Replacing only the inflation variance lowers it to 7.9. A less accurate variance forecast can improve the covariance forecast by offsetting errors in the other components.
+
+\input{Tables/variance_evaluation.tex}
+
 \section{Local projections of forecast cumulants on external news}\label{app:kanzig_lp}
 \setcounter{table}{0}
 \setcounter{figure}{0}
