@@ -143,11 +143,18 @@ quarterly lags and preserve calendar gaps.
 ## Interpretation
 
 Parameter inference is conditional on the fixed persistence, active boundary and measurement design.
-LP bands condition on reconstructed cumulants. Descriptive plots use smoothed
+Local projections use pointwise 68% and 90% intervals based on standard normal
+critical values, conditional on the reconstructed outcomes. The Bartlett HAC
+covariance estimator uses eight quarterly lags, preserves calendar gaps and
+includes the factor n/(n-k). For the oil surprise, `--recompute` writes the
+checks for 4, 8, 12 and 16 lags discussed in Online Appendix K.2 to
+`output/recomputed/oil_news/hac_sensitivity.csv`.
+
+Descriptive plots use smoothed
 states; the covariance evaluation and LPs use filtered states.
 
 The [MIT license](LICENSE) applies to the code. Third-party data retain their
 providers' terms. [`MANIFEST.csv`](MANIFEST.csv) lists input checksums and
 [`SOURCE_MAP.csv`](SOURCE_MAP.csv) records the source paths of imported files.
-The [full archive](https://github.com/jrenne/MRT_codes/tree/9b6c48474daa8ec7702f10192d7445ed86f4e605/replication)
-also contains the separate reference figures and intermediate optimization files.
+An [earlier archive](https://github.com/jrenne/MRT_codes/tree/9b6c48474daa8ec7702f10192d7445ed86f4e605/replication)
+contains intermediate optimization files and figures from before the switch to normal critical values.

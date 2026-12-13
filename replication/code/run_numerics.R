@@ -50,11 +50,6 @@ Sys.unsetenv('MRT_REPLICATION_OUTPUT')
 source('code/R/US/run_kanzig_cumulant_lp.R')
 source('code/R/US/robustness_kanzig_cumulant_lp.R')
 oil<-file.path(base,'oil_news');run_kanzig_cumulant_lp(oil,fit_file);robustness_kanzig_cumulant_lp(oil)
-for(name in c('lp_responses','robustness_responses')) {
-  d<-read.csv(file.path(oil,paste0(name,'.csv')))
-  d$lower90<-d$estimate-qt(.95,d$df)*d$se;d$upper90<-d$estimate+qt(.95,d$df)*d$se
-  write.csv(d,file.path(oil,paste0(name,'_68_90.csv')),row.names=FALSE)
-}
 source('code/R/US/run_piffer_cumulant_lp.R');run_piffer_cumulant_lp(file.path(base,'uncertainty_news'))
 source('code/R/US/repeat_frozen_annual_comparison.R')
 repeat_frozen_annual_comparison('estimates/covariance/training_fit.rds',file.path(base,'covariance_forecasts'),
@@ -95,10 +90,9 @@ checks<-list(
  compare(file.path(base,'descriptives/densities/densities.csv'),'data/derived/descriptives/densities/densities.csv'),
  compare(file.path(base,'joint_risk/conditional_correlations.csv'),'data/derived/joint_risk/conditional_correlations.csv'),
  compare(file.path(base,'joint_risk/stagflation_diagnostics.csv'),'data/derived/joint_risk/stagflation_diagnostics.csv'),
- compare(file.path(base,'oil_news/lp_responses_68_90.csv'),'estimates/oil_news/lp_responses_68_90.csv',
-  c('estimate','se','lower68','upper68','lower90','upper90')),
- compare(file.path(base,'oil_news/robustness_responses_68_90.csv'),'estimates/oil_news/robustness_responses_68_90.csv',
-  c('estimate','se','lower68','upper68','lower90','upper90')),
+ compare(file.path(base,'oil_news/lp_responses_68_90.csv'),'estimates/oil_news/lp_responses_68_90.csv'),
+ compare(file.path(base,'oil_news/robustness_responses_68_90.csv'),'estimates/oil_news/robustness_responses_68_90.csv'),
+ compare(file.path(base,'uncertainty_news/leave_event_out_summary.csv'),'estimates/uncertainty_news/leave_event_out_summary.csv'),
  compare(file.path(base,'uncertainty_news/lp_responses_68_90.csv'),'estimates/uncertainty_news/lp_responses_68_90.csv'),
  compare(file.path(base,'uncertainty_news/leave_event_out_68_90.csv'),'estimates/uncertainty_news/leave_event_out_68_90.csv'),
  compare(file.path(base,'covariance_forecasts/forecasts.csv'),'estimates/covariance/annual_comparison_converged/forecasts.csv'),

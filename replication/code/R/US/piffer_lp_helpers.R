@@ -70,9 +70,5 @@ piffer_controls <- function(shock,macro,qcode,y) {
 }
 
 piffer_projection <- function(y,shock,controls,origins,qcode) {
- ans <- kanzig_local_projection(y,shock,controls,origins,qcode,8L)
- critical <- qt(.95,ans$df)
- ans$lower90 <- ans$estimate-critical*ans$se
- ans$upper90 <- ans$estimate+critical*ans$se
- ans
+ kanzig_local_projection(y,shock,controls,origins,qcode,8L)
 }

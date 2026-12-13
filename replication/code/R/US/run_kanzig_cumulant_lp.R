@@ -97,7 +97,7 @@ run_kanzig_cumulant_lp <- function(output='estimates/oil_news',
   alignments[[as.character(cut)]]<-exposure
  }
  responses<-do.call(rbind,responses);samples<-do.call(rbind,sample_rows)
- write.csv(responses,file.path(output,'lp_responses.csv'),row.names=FALSE)
+ write.csv(responses,file.path(output,'lp_responses_68_90.csv'),row.names=FALSE)
  write.csv(samples,file.path(output,'sample_summary.csv'),row.names=FALSE)
  for(name in names(data_sets))write.csv(data_sets[[name]],file.path(output,paste0('regression_calendar_',name,'days.csv')),row.names=FALSE)
  for(name in names(alignments))write.csv(alignments[[name]],file.path(output,paste0('shock_exposure_',name,'days.csv')),row.names=FALSE)
@@ -111,7 +111,7 @@ run_kanzig_cumulant_lp <- function(output='estimates/oil_news',
   outcome='annual four-quarter growth ending at horizons 4 and 8 from state quarter Q-1',
   cumulants='affine conditional cumulants evaluated at filtered means; economic-signal moments',
   shock='one standard deviation of OPEC oil-supply surprise exposure; reduced-form LP, not a 1% oil-price-normalized LP-IV',
-  inference='pointwise Student-t 68/95 intervals, calendar HAC8, n/(n-k) adjustment; conditional on reconstructed outcomes and fixed model',
+  inference='pointwise normal 68/90/95 intervals, calendar HAC8, n/(n-k) adjustment; conditional on reconstructed outcomes and fixed model',
   sample=samples,responses=responses,checks=checks),file.path(output,'experiment.rds'))
  print(samples);print(checks)
  invisible(output)

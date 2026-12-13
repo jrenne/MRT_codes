@@ -15,7 +15,7 @@
       "assets": [
         {
           "path": "Figures_JEDC/retained_fit_main.pdf",
-          "sha256": "ef075cc37e889f79b630f3bef93bbe7a9ba4459419b247e07542891fe8fcb5b5",
+          "sha256": "51a26cef850eeb0867f0ab590d72bfbfcf71df6bf0137bd46aaf4f71eb685718",
           "drawing_stream_sha256": "0d6cee92fecf5b6ea511f7cbf3861fb6db2da0f1de10336de140b229890f5f2d"
         }
       ]
@@ -34,7 +34,7 @@
       "assets": [
         {
           "path": "Figures_JEDC/retained_density_main.pdf",
-          "sha256": "fd3f7cd32676c8a8503f5b07e8ebee9aa4a1ba7ad00be547599c05d8edd6dd00",
+          "sha256": "f82d3563d8b70980f0cf8bbd53b26656a7040f1981eb3d7084bdaba281b92289",
           "drawing_stream_sha256": "9d05acbf62ffea021e0f4c29111b3d62e1bf11beb7d0857d03c0ab7182b6b282"
         }
       ]
@@ -51,7 +51,7 @@
       "assets": [
         {
           "path": "Figures_JEDC/retained_trend_cycle.pdf",
-          "sha256": "a7c4c6f8446168dee52d607dc0f8b18ec64d1571cf81ca55af68a54e6d50c4c0",
+          "sha256": "c6bbbb7abc8c26d459eb5ca6e3af8846b894782f3482eed8d602a1e59ca22018",
           "drawing_stream_sha256": "1dbc2b8ea835ba9ae101cf3e8bc2a1f2483a9f14e9db4e86ba3285a116eaa208"
         }
       ]
@@ -68,7 +68,7 @@
       "assets": [
         {
           "path": "Figures_JEDC/stagflation_main_gray.pdf",
-          "sha256": "7df461e01a792c89938bee9579c8d422c78937a8708dd595e794a7e0de05ac5a",
+          "sha256": "57df99b53797987d75feff37d63da0954dda45ed6062c5db11ceb3e20e5d1681",
           "drawing_stream_sha256": "8f2d9b808a02baebb30f1af7be82f7ddd90b075198c34eb364ff30d065083631"
         }
       ]
@@ -85,8 +85,8 @@
       "assets": [
         {
           "path": "Figures_JEDC/kanzig_lp_gdp.pdf",
-          "sha256": "c275abba05886e4e741522eccac368e69fe49b7668d4a8333d9c492780e8890c",
-          "drawing_stream_sha256": "1aa8113eba371c12145a3cfe6d04ee506899208f80976b57327ca45e89b290a9"
+          "sha256": "a34a239663a586ae76e44eeb659eee9d0af82c16ee53c2d68ae4bf48edfb5769",
+          "drawing_stream_sha256": "deb7b3e8229c5c1c292199555dd0637331162647644544c7793f3cce7c2ef07f"
         }
       ]
     },
@@ -102,8 +102,8 @@
       "assets": [
         {
           "path": "Figures_JEDC/piffer_lp_gdp.pdf",
-          "sha256": "5c6b23764ede0b4b5830d5483e1ea60e18a349d5b7973bbf2b4a8f6404a1f01c",
-          "drawing_stream_sha256": "6f108ebc84c791e50d9d6a0bedc00ae01903d4738eed3d2eb46bc3ca35a3bf4f"
+          "sha256": "e3702c161c06204edc541445fa115fad66c068352fa3908f9eb6a97061643837",
+          "drawing_stream_sha256": "38c243e11631dbe01cb1c5013716c4cc9a67070396dff578a11a58971d5989d1"
         }
       ]
     },
@@ -163,12 +163,12 @@
       "assets": [
         {
           "path": "Figures_JEDC/survey_density_gdp_low.pdf",
-          "sha256": "21ef8d9e5b3b5d356175ba6b4a4be7f1a76365a8854191fa383db1ea41a194a6",
+          "sha256": "6939d8eacb369365bcbb9511562630f5e1ad5d63470ac6f803156cdf7c619d59",
           "drawing_stream_sha256": "e281290fec7b1e0916d7a0a39c78fec5c76dfdd7ebf2f6d3ce1320b07e2016e9"
         },
         {
           "path": "Figures_JEDC/survey_density_gdp_high.pdf",
-          "sha256": "cd46152581e8a9d6058502be46d6a5339c7675e5905f8cc49523e9014a0c7400",
+          "sha256": "76888253e3f6141665a65979949ca94ab91730d9879b61037249dc19e9d864be",
           "drawing_stream_sha256": "86815f6e2d4373a565b7dcb34eb4fdc9ecf9208c9b226f82730dd3d5624efaec"
         }
       ]
@@ -185,12 +185,12 @@
       "assets": [
         {
           "path": "Figures_JEDC/survey_density_deflator_low.pdf",
-          "sha256": "54573d298af38d645ecbf276861eb3f76da61029a1b0c5559a3ba9ffc7aea8c4",
+          "sha256": "75985764369faaa9c57d1d0dc26277b23524f4ecfc153d84a065f9425eabddcc",
           "drawing_stream_sha256": "afb38d490f667f75e44c03999d84282d87eadb4bce08fb7e0101c30789db77ab"
         },
         {
           "path": "Figures_JEDC/survey_density_deflator_high.pdf",
-          "sha256": "e951717de8fcf2f384f2371195a3b4a3af08ebc794d5a6d5f12978b6533e6c95",
+          "sha256": "c1b6a18557ca761f1bccdb6d2bed6e9c86ba67946c054a44b8fd5b35832cc333",
           "drawing_stream_sha256": "c1e210d1848b3e0904b9ea56521695292bf109f228b606f50f9cc4b56018b317"
         }
       ]
@@ -207,7 +207,7 @@
       "assets": [
         {
           "path": "Figures_JEDC/retained_fit_deflator.pdf",
-          "sha256": "fb4c40e1df3626ba6a125d4c44d6bcad7fb738bfe69259beddef6a69e4383e6b",
+          "sha256": "2601e18841f16ee70684eb26fb007f64682bf96f628a2a910871c8f0234476e4",
           "drawing_stream_sha256": "87e2556db5f528e101180f17d88f142ff79df882c4effcf4678bc04d687486d8"
         }
       ]
@@ -222,7 +222,7 @@
       "assets": [
         {
           "path": "Figures_JEDC/retained_fit_deflator_continued.pdf",
-          "sha256": "a4060d23d8311e1fc32e953f4c4ed9ca707ec81c7b55522d76e818dba14155f3",
+          "sha256": "9a3d939c2bbff62ab9790365b3f29236010a5d7a9f2f4edf8eb56bddb0b3c839",
           "drawing_stream_sha256": "53cb183459f8c143f46c5771f8fd4679340235371dc0019c2e81060487b86dce"
         }
       ]
@@ -239,7 +239,7 @@
       "assets": [
         {
           "path": "Figures_JEDC/retained_fit_output.pdf",
-          "sha256": "1414c8b2a085ce5a21842bec5e20573dd22b93784ae42e0e49ca6dbd7001334f",
+          "sha256": "722cdb2679275d87448a79f3522a024815dc08a218448ffaf1567c5f474e014b",
           "drawing_stream_sha256": "493a47d57bb006bc6369568d80c7f6b505e191d6322fc87f01febd084935ea5c"
         }
       ]
@@ -254,7 +254,7 @@
       "assets": [
         {
           "path": "Figures_JEDC/retained_fit_output_continued.pdf",
-          "sha256": "d824fc49cf359df1454efe8ec6e816e939e649e3c6298c749069b0eb5f718317",
+          "sha256": "c90a9ed55c21c7c05a77ce7ce87bb96280a249d9b57984307bc12d5c90929e2a",
           "drawing_stream_sha256": "d42497a2ffed006ca9b2c063b2c3ff6ef9fcbcff8ec411a0475f95b89d6f9300"
         }
       ]
@@ -271,7 +271,7 @@
       "assets": [
         {
           "path": "Figures_JEDC/retained_fit_4q.pdf",
-          "sha256": "f3d65ff96a88275b577e4e40dd7bfd5e3a93aa61c724728b6f59f2d012909720",
+          "sha256": "3145d615cf431c4eb8d33d710fe889d64d38b2cca2d9a6340b5bf67b09be439e",
           "drawing_stream_sha256": "6792bb92735216c9f90f8247b54043ead4554e894b98400ef58c44a0e1f49bf8"
         }
       ]
@@ -299,7 +299,7 @@
       "assets": [
         {
           "path": "Figures_JEDC/retained_Y_factors.pdf",
-          "sha256": "0e4004f1498913105c065bc330cf4e3ff167df19b4eeefcd757fc50fbfe383bf",
+          "sha256": "cfcfb1f7a2fe5a74ec23ddd179e4e57ee0d047674844bb4a2a5bfd3af0466b49",
           "drawing_stream_sha256": "1de9e0aaf1c9fb986ca6b81682e1298ce47ad21d2126281fd614dfef7c2055ff"
         }
       ]
@@ -316,7 +316,7 @@
       "assets": [
         {
           "path": "Figures_JEDC/retained_z_factors.pdf",
-          "sha256": "06408dce6c531a51af084061f017933753ec8893f97af268c4ecd94be5239079",
+          "sha256": "722ed99cac6874a760224812a7a2944688629c1399e4e7f06a13c5f16df3271e",
           "drawing_stream_sha256": "a5fb0c0f1ac5608d9bac2607fd3efe974f4920639bb31c5650b6635fd2808008"
         }
       ]
@@ -333,7 +333,7 @@
       "assets": [
         {
           "path": "Figures_JEDC/retained_moment_skewness_gdp.pdf",
-          "sha256": "aa03834a71a307bfaa03fa63b6e10ddea689b5201c4f74a18da0a70dd093eb17",
+          "sha256": "b61da48f3327308c8e9d2633a8f9c9690c5b9fca902246b0e7f38996f038d3c3",
           "drawing_stream_sha256": "2bd18a1967cf1e4ff954b486bdbf29e683b213f07bdf838598b2fdb9a0e01c0a"
         }
       ]
@@ -350,7 +350,7 @@
       "assets": [
         {
           "path": "Figures_JEDC/retained_moment_skewness_deflator.pdf",
-          "sha256": "8cb494b8e61fd93d1074088c88197a28d0d3ee2eea7b973a21e328f13247f4b3",
+          "sha256": "546085a07bee6fb31ee54ca22474650edbd27efbfe43a766362e5e86db223896",
           "drawing_stream_sha256": "102b1a210691d48f233d505d444d0f4b41c099e36ce86cd5058be08359444e91"
         }
       ]
@@ -367,7 +367,7 @@
       "assets": [
         {
           "path": "Figures_JEDC/retained_correlations_gray.pdf",
-          "sha256": "967594793db822c6b24b6f1be233c0cb04d56dd06f7eb26a3adc9bab25943de8",
+          "sha256": "0e1f5d3ce8f8b9c585fadb2193eef652c1c40bcd5d854ce3d4fde3479f12c88d",
           "drawing_stream_sha256": "ece7d0f82ce39634ca521c6de20946b366f8e52805b427fd2c730367218b8c78"
         }
       ]
@@ -455,7 +455,7 @@
       "assets": [
         {
           "path": "Figures_JEDC/stagflation_independence_JEDC.pdf",
-          "sha256": "85cf9e0fd063cd311cc33c82965a10f43a28c138a4cb0033935f311bc777d003",
+          "sha256": "95a228c4fa31a9bb74d9a70a18f647fbc77d0e8f64ef256b8c30cfc901c13e1d",
           "drawing_stream_sha256": "63909932fe96a6a2e83efd83aca6bf1aed0d97f4465272f0eed57fcc8d35dfaf"
         }
       ]
@@ -472,7 +472,7 @@
       "assets": [
         {
           "path": "Figures_JEDC/stagflation_thresholds_JEDC.pdf",
-          "sha256": "e8192caa4f29d16d7bd78c43718cfcf5a66f10e08c20a9986d0bcdc823bb7f89",
+          "sha256": "7dd51d68f0e84d61a6d410ffe14ef8bfdf2c8fcfdfcb217efc7a7c8ea9a40a96",
           "drawing_stream_sha256": "e7e28b7f9425a71f1672ecac9f2bd1e5b53edaa42b2ef3ea50d662795dfb6198"
         }
       ]
@@ -513,8 +513,8 @@
       "assets": [
         {
           "path": "Figures_JEDC/kanzig_lp_inflation.pdf",
-          "sha256": "0b29572c9c72f2621e40e8ffa9b96304c7cf6de462c920dac4f18cebb2f57f43",
-          "drawing_stream_sha256": "c04a648b6f245c08d3ab77d2c589d052a90dfabd02d3884c06db947728704604"
+          "sha256": "a28802e3acc5d6c80bf100332c67ceca75be0f718a514ef1035fd631a8ad2557",
+          "drawing_stream_sha256": "b1cd0e54fe497172f98e01cfe00741f2f2520e479354dc325e18c824a2adf00a"
         }
       ]
     },
@@ -541,8 +541,8 @@
       "assets": [
         {
           "path": "Figures_JEDC/kanzig_lp_gdp_pre_covid.pdf",
-          "sha256": "812891257b6a0d064e63b4f53f226181c8f5c330fb8712230b562dc1b7dcfab4",
-          "drawing_stream_sha256": "2a59c65646a10055e1c6cf20d53eec4f2b5a7068ccd73e9f8a831d3bf87d198f"
+          "sha256": "2a78453ef37cbb47551c32d2d4c7f1615ec5f39f9cd322e42f6f183e5b6a3d86",
+          "drawing_stream_sha256": "74e655a6a827efe89f1df642a642e9babd475401b992df32d882f620de20b528"
         }
       ]
     },
@@ -558,8 +558,8 @@
       "assets": [
         {
           "path": "Figures_JEDC/kanzig_lp_inflation_pre_covid.pdf",
-          "sha256": "894e7c7c78c985e7a99a5c41b5d1ead07bdee59b40ab3af3084ed78beae4db24",
-          "drawing_stream_sha256": "01b3ab617cda8d80db1771285e78c57ad97e44d6b77d2d61c7460cb7901498d7"
+          "sha256": "fd814804aba239b6eb6ff29f8b2ca8f3da857d4c7e0e47ae9bbf27e580d703d9",
+          "drawing_stream_sha256": "bdcfdbc8af4d2956a9b5a1ceadce242e3fa9328f01721fb9398ebfe3eb889f77"
         }
       ]
     },
@@ -575,8 +575,8 @@
       "assets": [
         {
           "path": "Figures_JEDC/piffer_lp_inflation.pdf",
-          "sha256": "95b300499c0706da21efd77be8047dbaf45ea282c189551d3b9655acad929f50",
-          "drawing_stream_sha256": "8054e6b5bfb8d20e8109d3b515a2ebd3ea8ee6f525933ad1612bff7b74145032"
+          "sha256": "c16815faf920e2acae862386a94806e65ae59ad2107b08dba779f051ee9cb35e",
+          "drawing_stream_sha256": "76f336b2f30af7967f96698c029cd1b26a54e2136806ef62c9f09e2bb13d115e"
         }
       ]
     },
@@ -603,8 +603,8 @@
       "assets": [
         {
           "path": "Figures_JEDC/piffer_lp_gdp_pre_covid.pdf",
-          "sha256": "20f31fab5ff9920d4e4e37ae484b1ed78e79635f08060092e85e9bccbd24c46c",
-          "drawing_stream_sha256": "5330c8b22f766d585119bca1706e933a1e688f6dfcba72a14fbcda69091fefc7"
+          "sha256": "f32710946afd07047cfcebd2afba5667ec563ed029e65f41017daa769f683122",
+          "drawing_stream_sha256": "d76358fb5f0e6eb58f69ae11f322a5af15014b7f30eaf517b0c1432e62e16e33"
         }
       ]
     },
@@ -620,8 +620,8 @@
       "assets": [
         {
           "path": "Figures_JEDC/piffer_lp_inflation_pre_covid.pdf",
-          "sha256": "63dd03dd3e1047993752b11907ed9e3c7c87ca3605091572daf97019187f551d",
-          "drawing_stream_sha256": "61ebadb29dd9dc9de8c64af812a4ad5749cc26916eda52bf38dfeff294690719"
+          "sha256": "10e12d97cb89158fde58d969979b09e5f874369eef3c8d23f31b709310a190a8",
+          "drawing_stream_sha256": "12e9f9d6442a61b456d0c054bc094db096826b9dd7531533b1c5c5f57005e043"
         }
       ]
     },
@@ -637,8 +637,8 @@
       "assets": [
         {
           "path": "Figures_JEDC/piffer_lp_event_sensitivity.pdf",
-          "sha256": "c29dc4ab007a9c76eacccac510376586bc0cd8ec26a71376206eedcb0e8cb0f8",
-          "drawing_stream_sha256": "9a21fb2f969a56974e953525823aed81a48cfebfad5c78cdf48a16a29d625759"
+          "sha256": "5873cfe68ab9b3c70f7af78e20079306e00eb761b825e896047e9da8fa4795bc",
+          "drawing_stream_sha256": "4e52f690da2c3740d1601abbf9eb4b460b0d2dada8997d451def165741463525"
         }
       ]
     }
@@ -685,17 +685,16 @@
   "paper_source_sha256": {
     "paper/Tables/covariance_evaluation_gains.tex": "c602b0d4de5b94785dfd0fc887ebd824ef87fd9cbff3b29fdf073095d899a28b",
     "paper/Tables/covariance_evaluation_scores.tex": "b736022d703f50439ba96e36074bd08122336750139d2aa7d3800f9babd96c25",
-    "paper/Tables/kanzig_lp_robustness.tex": "ab97cc6246e27b6dc7760ee92d2f2544212c81dd6f592e260ce409d8e0b841b0",
+    "paper/Tables/kanzig_lp_robustness.tex": "35c044b5001d52ef7b77e885f06303a901869e79aeb1b9dcc2e9fb6c75980ed4",
     "paper/Tables/piffer_lp_dominant_events.tex": "67cbcf8c13d186ca6f109612aff46752a0ee41fcd05ab38e3d3b0975de3b64d8",
     "paper/Tables/retained_moment_comparison.tex": "b426e421b1e749acd956fb0ef2c5920196a34451c80c6247ace7277a30b3657a",
     "paper/Tables/retained_parameters_compact.tex": "dfa6bc7f2c166a1740c70a94ece8faf112053372372a614d164dcbaa6580d412",
     "paper/Tables/retained_stagflation_summary.tex": "2af2e4f7b9b34bb2bd887612281853ee5ead379065d03a3c83dc8f9460508468",
     "paper/Tables/retained_standardized_loadings.tex": "e81edac114e42043be332c8b999df9d678cf4001b2ffc16043aefd28bbfc0420",
-    "paper/main_Dec2026_JEDC.tex": "679c12c43884e77b196b39176e543fedb89bbe4693c1d00f4c0bdc1a17e5785f",
-    "paper/main_Dec2026_OnlineAppendix_JEDC.tex": "2f16110ac816e1b189d4cd803476a65de00240b669ba07cb6d0fc3102c1f19fe",
+    "paper/main_Dec2026_JEDC.tex": "f7c6babafd6de98e1b26a2f011ca2cf127bceef09df77804335a798aa252d96c",
+    "paper/main_Dec2026_OnlineAppendix_JEDC.tex": "a593dcc4570b20ce8c164916519160b02a7f32bdc0f451104f93d67696fee85b",
     "paper/references_JEDC_additions.bib": "01d5c1ea455574ef872c6c8f06da327a28a392ff9ce2fec968c1b946400f195f",
     "paper/references_MRT.bib": "85d7168c96472574a9fef01a595bff1217248ebccd8d5fc8680b9ad1444fe631"
   },
-  "asset_root": "output/",
-  "reference_figures": "https://github.com/jrenne/MRT_codes/tree/9b6c48474daa8ec7702f10192d7445ed86f4e605/replication/reference/Figures_JEDC"
+  "asset_root": "output/"
 }

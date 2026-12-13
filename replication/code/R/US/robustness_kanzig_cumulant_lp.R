@@ -6,7 +6,7 @@ robustness_kanzig_cumulant_lp <- function(folder='estimates/oil_news') {
  stopifnot(length(pre)>90L)
  macro<-as.matrix(d[c('US.infl','US.growth')]);controls<-model.matrix(~factor(qc%%4L+1L))[, -1,drop=FALSE]
  for(lag in 1:4)controls<-cbind(controls,kanzig_lag(shock,lag),apply(macro,2,kanzig_lag,k=lag))
- records<-list()
+ records<-list();bandwidth_checks<-list()
  for(variable in c('deflator','real_output'))for(horizon in c(4L,8L)) {
   take<-function(r)subset(c,variable==variable & horizon==horizon) # explicit indexing below avoids data-mask name ambiguity.
   block<-c[c$variable==variable&c$horizon==horizon,]
@@ -14,6 +14,15 @@ robustness_kanzig_cumulant_lp <- function(folder='estimates/oil_news') {
   ys[[4]]<-ys[[3]]/ys[[2]]^1.5
   for(r in 1:4) {
    y<-ys[[r]];Z<-cbind(controls,sapply(1:4,function(lag)kanzig_lag(y,lag)))
+   # Full-sample responses at the first two surveys, holding the LP design fixed.
+   if(variable=='real_output' && r %in% 3:4) {
+    for(lead in 0:1) for(L in c(4L,8L,12L,16L)) {
+     a<-kanzig_local_projection(kanzig_lead(y,lead),shock,Z,common,qc,L)
+     bandwidth_checks[[length(bandwidth_checks)+1L]]<-data.frame(
+      horizon=horizon,lp_lead=lead,outcome=if(r==3)'cumulant_3' else 'standardized_skewness',
+      hac_lag=L,estimate=a$estimate,se=a$se,lower90=a$lower90,upper90=a$upper90)
+    }
+   }
    for(sample in if(r<4)'pre_covid' else c('full','pre_covid'))for(lead in 0:8) {
     at<-if(sample=='pre_covid')pre else common
     ans<-kanzig_local_projection(kanzig_lead(y,lead),shock,Z,at,qc,8L)
@@ -22,7 +31,11 @@ robustness_kanzig_cumulant_lp <- function(folder='estimates/oil_news') {
    }
   }
  }
- out<-do.call(rbind,records);write.csv(out,file.path(folder,'robustness_responses.csv'),row.names=FALSE)
+ out<-do.call(rbind,records);write.csv(out,file.path(folder,'robustness_responses_68_90.csv'),row.names=FALSE)
+ sensitivity<-do.call(rbind,bandwidth_checks)
+ stopifnot(nrow(sensitivity)==32L,all(is.finite(sensitivity$se)),
+  all(sensitivity$lower90<=sensitivity$estimate),all(sensitivity$estimate<=sensitivity$upper90))
+ write.csv(sensitivity,file.path(folder,'hac_sensitivity.csv'),row.names=FALSE)
  write.csv(d[pre,],file.path(folder,'pre_covid_origins.csv'),row.names=FALSE)
  saveRDS(list(common_shock_scale=experiment$sample$shock_sd[1],sample='LP origins and all responses before 2020; same full-sample model parameters',
   n=length(pre),first=kanzig_qlabel(min(qc[pre])),last=kanzig_qlabel(max(qc[pre])),last_response=kanzig_qlabel(max(qc[pre])+8L)),file.path(folder,'pre_covid_metadata.rds'))

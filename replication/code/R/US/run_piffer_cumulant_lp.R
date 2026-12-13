@@ -161,6 +161,24 @@ run_piffer_cumulant_lp <- function(output='estimates/uncertainty_news') {
    allocation_error,max(c(responses$fwl_error,influence$fwl_error)),max(c(responses$calendar_hac_error,influence$calendar_hac_error))))
  write.csv(responses,file.path(output,'lp_responses_68_90.csv'),row.names=FALSE)
  write.csv(influence,file.path(output,'leave_event_out_68_90.csv'),row.names=FALSE)
+ # Compare the same set of responses across the 25 separate event deletions.
+ baseline <- subset(responses, specification=='baseline' & sample=='full')
+ case_id <- function(d) with(d,paste(variable,horizon,cumulant,lp_lead))
+ groups <- split(influence,paste(influence$method,case_id(influence)))
+ summaries <- lapply(unique(influence$method),function(m) {
+  do.call(rbind,lapply(seq_len(nrow(baseline)),function(i) {
+   ref <- baseline[i,]
+   block <- groups[[paste(m,case_id(ref))]]
+   stopifnot(nrow(block)==nrow(origin_events))
+   change <- abs(block$estimate-ref$estimate)
+   data.frame(method=m,ref[c('variable','horizon','cumulant','lp_lead')],baseline=ref$estimate,
+    min_estimate=min(block$estimate),max_estimate=max(block$estimate),
+    negative_estimates=sum(block$estimate<0),positive_estimates=sum(block$estimate>0),
+    intervals_exclude_zero_negative=sum(block$upper90<0),intervals_exclude_zero_positive=sum(block$lower90>0),
+    most_influential_event=block$event[which.max(change)],max_absolute_coefficient_change=max(change))
+  }))
+ })
+ write.csv(do.call(rbind,summaries),file.path(output,'leave_event_out_summary.csv'),row.names=FALSE)
  write.csv(samples,file.path(output,'sample_summary.csv'),row.names=FALSE)
  write.csv(do.call(rbind,omitted),file.path(output,'omitted_dominant_events.csv'),row.names=FALSE)
  write.csv(checks,file.path(output,'numerical_checks.csv'),row.names=FALSE)
@@ -174,7 +192,7 @@ run_piffer_cumulant_lp <- function(output='estimates/uncertainty_news') {
   normalization=list(sd=scale,center=center,fixed_across_samples=TRUE),
   timing='After previous SPF deadline through current deadline inclusive; post-event quote must be observed',
   outcome='Four-quarter growth ending at horizons 4 and 8 from state quarter Q-1',
-  inference='Pointwise Student-t 68/90, calendar Bartlett HAC8, n/(n-k); conditional on fixed reconstructed cumulants',
+  inference='Pointwise normal 68/90/95, calendar Bartlett HAC8, n/(n-k); conditional on fixed reconstructed cumulants',
   influence='Drop event origin, or origin plus four shock-lag observations; fixed scale and control rows',
   sample=samples,checks=checks),file.path(output,'experiment.rds'))
  print(samples);print(head(origin_events[,c('event','assigned_survey','gold_return','event_energy_share')],6));print(checks)

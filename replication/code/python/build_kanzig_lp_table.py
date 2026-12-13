@@ -21,7 +21,7 @@ def pick(rows, horizon, lead, **criteria):
 def cell(r):
     digits = 3 if r.get("outcome") == "standardized_skewness" else 2
     return f"{float(r['estimate']):.{digits}f} [{float(r['lower90']):.{digits}f}, {float(r['upper90']):.{digits}f}]"
-lines = r'''\begin{table}[p]
+lines = r'''\begin{table}[htbp]
 \centering
 \caption{Robustness of the initial responses of GDP growth asymmetry}
 \label{tab:kanzig_lp_checks}
@@ -49,14 +49,14 @@ lines.extend(r'''\hline
 \endgroup
 \par\medskip
 \begin{minipage}{\textwidth}\footnotesize
-\textit{Notes.} Brackets give pointwise 90\% confidence intervals. The first and second forecast years cover quarters one through four and five through eight, counting the survey quarter as quarter one. Lead zero denotes the first survey after the news. Baseline and earlier-cutoff projections use 125 origins, 1991Q4--2023Q4. Pre-Covid projections use 101 origins, 1991Q4--2017Q4, with all response dates before 2020. The pre-Covid regressions use the baseline surprise scale. The earlier-cutoff exposure uses its own standard deviation. All retain the same full-sample affine-model parameters. Calendar HAC8 standard errors and Student-$t$ critical values are conditional on reconstructed outcomes.
+\textit{Notes.} Brackets give pointwise 90\% confidence intervals. The first and second forecast years cover quarters one through four and five through eight, counting the survey quarter as quarter one. Lead zero denotes the first survey after the news. Baseline and earlier-cutoff projections use 125 origins, 1991Q4--2023Q4. Pre-Covid projections use 101 origins, 1991Q4--2017Q4, with all response dates before 2020. The pre-Covid regressions use the baseline surprise scale. The earlier-cutoff exposure uses its own standard deviation. All retain the same full-sample affine-model parameters. Intervals use standard normal critical values and Bartlett HAC standard errors with eight quarterly lags, conditional on the reconstructed outcomes.
 \end{minipage}
 \end{table}'''.splitlines())
 (revision/'Tables/kanzig_lp_robustness.tex').write_text('\n'.join(lines)+'\n')
 inputs = ['lp_responses_68_90.csv','robustness_responses_68_90.csv','numerical_checks.csv']
 manifest = {'experiment':str(source),'estimation_rerun':False,
  'inputs':{n:hashlib.sha256((source/n).read_bytes()).hexdigest() for n in inputs},
- 'confidence_levels':[0.68,0.90], 'bands':'pointwise, conditional on reconstructed cumulants',
+ 'confidence_levels':[0.68,0.90], 'bands':'pointwise normal, calendar Bartlett HAC8, n/(n-k), conditional on reconstructed cumulants',
  'scripts':['code/python/draw_paper_grayscale.py',
             'code/python/build_kanzig_lp_table.py']}
 (revision/'Tables/kanzig_lp_sources.json').write_text(json.dumps(manifest,indent=2)+'\n')

@@ -31,7 +31,7 @@ inputs = ['lp_responses_68_90.csv','sample_summary.csv','event_dominance.csv',
 manifest = {'experiment':str(source),'estimation_rerun':False,
  'input_sha256':{n:hashlib.sha256((source/n).read_bytes()).hexdigest() for n in inputs},
  'confidence_levels':[0.68,0.90],
- 'inference':'pointwise Student-t, calendar Bartlett HAC8, n/(n-k); fixed reconstructed cumulants',
+ 'inference':'pointwise normal, calendar Bartlett HAC8, n/(n-k); fixed reconstructed cumulants',
  'scripts':['code/python/draw_paper_grayscale.py',
             'code/python/build_piffer_lp_assets.py']}
 (revision/'Tables/piffer_lp_sources.json').write_text(json.dumps(manifest,indent=2)+'\n')

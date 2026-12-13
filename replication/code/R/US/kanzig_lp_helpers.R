@@ -51,7 +51,7 @@ kanzig_survey_exposures <- function(calendar,events,vintage_end,cutoff_days=0L) 
 }
 
 # FWL coefficient and calendar-preserving Bartlett HAC, with finite sample
-# n/(n-k) adjustment and Student-t pointwise 68%/95% confidence intervals.
+# n/(n-k) adjustment and pointwise normal intervals conditional on the reconstructed outcomes.
 kanzig_local_projection <- function(y,shock,controls,origins,qcode,lag=8L) {
  Z<-cbind(intercept=1,controls[origins,,drop=FALSE]);Y<-y[origins];S<-shock[origins]
  stopifnot(all(is.finite(c(Y,S,Z))),!anyDuplicated(qcode[origins]))
@@ -74,9 +74,10 @@ kanzig_local_projection <- function(y,shock,controls,origins,qcode,lag=8L) {
  direct<-c(t(influence)%*%pmax(1-distance/(lag+1),0)%*%influence)
  stopifnot(abs(covariance-direct)<1e-8*max(1,abs(direct)))
  se<-sqrt(max(0,covariance)*n/df)
- critical68<-qt(.84,df);critical95<-qt(.975,df)
+ critical68<-qnorm(.84);critical90<-qnorm(.95);critical95<-qnorm(.975)
  data.frame(estimate=beta,se=se,lower68=beta-critical68*se,upper68=beta+critical68*se,
   lower95=beta-critical95*se,upper95=beta+critical95*se,n=n,regressors=k,df=df,hac_lag=lag,
   shock_partial_sd=sqrt(mean(s^2)),residual_sd=sqrt(mean(residual^2)),
-  fwl_error=abs(tail(full,1)-beta),calendar_hac_error=abs(covariance-direct))
+  fwl_error=abs(tail(full,1)-beta),calendar_hac_error=abs(covariance-direct),
+  lower90=beta-critical90*se,upper90=beta+critical90*se)
 }
